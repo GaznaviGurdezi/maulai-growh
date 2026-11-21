@@ -16,6 +16,7 @@ export function ContactFooter() {
     { name: ft.linkMission, path: 'about#mission' },
     { name: ft.linkLeadership, path: 'leadership' },
     { name: ft.linkGallery, path: 'gallery' },
+    { name: ft.linkPrivacyPolicy, path: 'privacy-policy' },
   ];
 
   return (
@@ -233,8 +234,17 @@ export function ContactFooter() {
       {/* Extreme Bottom Bar */}
       <div className="relative z-30 bg-[#0a0a0a] border-t border-brand-gold/10 py-6 px-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] md:text-[12px] font-sans tracking-wide">
-          <div className="text-gray-500 text-center md:text-left">
-            {ft.copyRight}
+          <div className="text-gray-500 text-center md:text-left flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1">
+            <span>{ft.copyRight}</span>
+            <span className="text-brand-gold/30">•</span>
+            <Link
+              reloadDocument
+              to="privacy-policy"
+              className="text-gray-400 hover:text-brand-gold underline underline-offset-4 transition-colors"
+              onClick={() => window.scrollTo(0, 0)}
+            >
+              {ft.linkPrivacyPolicy}
+            </Link>
           </div>
           <div className="text-brand-gold/70 text-center tracking-widest uppercase">
             {ft.designedFor}

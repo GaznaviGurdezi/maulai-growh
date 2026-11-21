@@ -27,6 +27,7 @@ import { HussainiLangar } from './components/HussainiLangar';
 import { useEffect } from 'react';
 
 import { ContactUs } from './components/ContactUs';
+import { PrivacyPolicy } from './components/PrivacyPolicy';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -103,6 +104,7 @@ export default function App() {
             <Route path="chishty" element={<div className="pt-24 min-h-screen"><KhwajaMoinuddin /></div>} />
             <Route path="contact" element={<ContactUs />} />
             <Route path="donate" element={<DonationPage />} />
+            <Route path="privacy-policy" element={<PrivacyPolicy />} />
           </Route>
         </Routes>
       </LanguageProvider>

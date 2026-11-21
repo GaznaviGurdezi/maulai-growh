@@ -6191,6 +6191,7 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(1),
   div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(2),
   div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(3),
+  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(4),
   div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div {
     display: grid !important;
     grid-template-columns: auto 1fr !important;
@@ -6213,6 +6214,7 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(1) > div:nth-of-type(7),
   div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(2) > div:nth-of-type(7),
   div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(3) > div:nth-of-type(7),
+  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(4) > div:nth-of-type(7),
   div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div > div:nth-of-type(7) {
     grid-column: 1 / 2 !important;
     grid-row: 1 / 4 !important;
@@ -6225,12 +6227,13 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
     align-self: center !important;
   }
 
-  /* Selected CSS selector 1, 2 & 3: Profile Images inside Image Box on Tablet */
+  /* Selected CSS selector 1, 2, 3 & 4: Profile Images inside Image Box on Tablet */
   .leadership-img-box img,
   div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div > div:nth-of-type(7) > img,
   div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(2) > div:nth-of-type(7) > img:nth-of-type(1),
   div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(1) > div:nth-of-type(7) > img:nth-of-type(1),
-  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(3) > div:nth-of-type(7) > img:nth-of-type(1) {
+  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(3) > div:nth-of-type(7) > img:nth-of-type(1),
+  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(4) > div:nth-of-type(7) > img:nth-of-type(1) {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
@@ -6306,20 +6309,23 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
 
   html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > span:nth-of-type(1),
   html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > span:nth-of-type(1),
-  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1) {
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > span:nth-of-type(1) {
     font-size: 18px !important;
   }
 
   html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > h4:nth-of-type(1),
   html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > h4:nth-of-type(1),
-  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1) {
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > h4:nth-of-type(1) {
     font-family: Amita !important;
     font-size: 33px !important;
   }
 
   html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > p:nth-of-type(1),
   html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > p:nth-of-type(1),
-  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1) {
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > p:nth-of-type(1) {
     font-size: 18px !important;
     line-height: 35.5px !important;
   }
@@ -6352,7 +6358,8 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   html[lang="hi"] .leadership-title,
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > span:nth-of-type(1),
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > span:nth-of-type(1),
-  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1) {
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > span:nth-of-type(1) {
     font-size: 21px !important;
   }
 
@@ -6360,7 +6367,8 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   html[lang="hi"] .leadership-name,
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > h4:nth-of-type(1),
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > h4:nth-of-type(1),
-  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1) {
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > h4:nth-of-type(1) {
     font-size: 35px !important;
     line-height: 53.5px !important;
   }
@@ -6369,7 +6377,8 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   html[lang="hi"] .leadership-card .leadership-content p,
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > p:nth-of-type(1),
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > p:nth-of-type(1),
-  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1) {
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > p:nth-of-type(1) {
     font-size: 20px !important;
     line-height: 1.8 !important;
   }
@@ -6394,6 +6403,7 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > span:nth-of-type(1),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > span:nth-of-type(1),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > span:nth-of-type(1),
   html[lang="ur"] .leadership-card span.leadership-title,
   html[lang="ur"] .leadership-title {
     font-size: 25px !important;
@@ -6406,6 +6416,7 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > h4:nth-of-type(1),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > h4:nth-of-type(1),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > h4:nth-of-type(1),
   html[lang="ur"] .leadership-card h4,
   html[lang="ur"] .leadership-name {
     font-size: 40px !important;
@@ -6419,6 +6430,7 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > p:nth-of-type(1),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > p:nth-of-type(1),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > p:nth-of-type(1),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div > div:nth-of-type(8) > p:nth-of-type(1),
   html[lang="ur"] .leadership-card p.leadership-bio,
   html[lang="ur"] .leadership-card .leadership-content p,
@@ -6434,6 +6446,7 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(1),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(2),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(3),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div:nth-of-type(4),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).leadership-cards-container > div {
     display: grid !important;
     grid-template-columns: auto 1fr !important;
@@ -11086,8 +11099,9 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   /* --- Focus Mode: Leadership Page English Laptop Only (min-width: 1025px) --- */
   /* ========================================================================= */
 
-  /* CSS selector 1: Leadership Card 3 Bio Paragraph */
-  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1) {
+  /* CSS selector 1: Leadership Card 3 & 4 Bio Paragraph */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > p:nth-of-type(1) {
     font-size: 20px !important;
     line-height: 35.5px !important;
   }
@@ -11116,8 +11130,9 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
     font-size: 30px !important;
   }
 
-  /* CSS selector 6: Leadership Card 3 Name Heading */
-  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1) {
+  /* CSS selector 6: Leadership Card 3 & 4 Name Heading */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > h4:nth-of-type(1) {
     font-family: Amita !important;
     font-size: 30px !important;
   }
@@ -11137,8 +11152,10 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
     font-size: 20px !important;
   }
 
-  /* CSS selector 10: Leadership Card 2 Role Title Span */
-  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > span:nth-of-type(1) {
+  /* CSS selector 10: Leadership Card 2, 3 & 4 Role Title Span */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > span:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > span:nth-of-type(1) {
     font-size: 20px !important;
   }
 
@@ -11192,20 +11209,23 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
     line-height: 45.25px !important;
   }
 
-  /* CSS selector 9: Leadership Card 3 Role Title Span */
-  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1) {
+  /* CSS selector 9: Leadership Card 3 & 4 Role Title Span */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > span:nth-of-type(1) {
     font-size: 24px !important;
   }
 
-  /* CSS selector 10: Leadership Card 3 Name Heading */
-  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1) {
+  /* CSS selector 10: Leadership Card 3 & 4 Name Heading */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > h4:nth-of-type(1) {
     font-size: 35px !important;
     margin-top: 8px !important;
     font-weight: normal !important;
   }
 
-  /* CSS selector 11: Leadership Card 3 Bio Paragraph */
-  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1) {
+  /* CSS selector 11: Leadership Card 3 & 4 Bio Paragraph */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > p:nth-of-type(1) {
     font-size: 22px !important;
     line-height: 45.25px !important;
   }
@@ -11254,18 +11274,21 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
     font-size: 21px !important;
   }
 
-  /* CSS selector 9: Leadership Card 3 Bio Paragraph */
-  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1) {
+  /* CSS selector 9: Leadership Card 3 & 4 Bio Paragraph */
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > p:nth-of-type(1) {
     font-size: 21px !important;
   }
 
-  /* CSS selector 10: Leadership Card 3 Name Heading */
-  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1) {
+  /* CSS selector 10: Leadership Card 3 & 4 Name Heading */
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > h4:nth-of-type(1) {
     font-size: 35px !important;
   }
 
-  /* CSS selector 11: Leadership Card 3 Role Title Span */
-  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1) {
+  /* CSS selector 11: Leadership Card 3 & 4 Role Title Span */
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > span:nth-of-type(1) {
     font-size: 21px !important;
   }
 }
@@ -11673,17 +11696,19 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
     font-size: 70px !important;
   }
 
-  /* CSS selectors 2, 3, 4: Leadership Cards 3, 2, 1 Bio Paragraphs */
+  /* CSS selectors 2, 3, 4: Leadership Cards 4, 3, 2, 1 Bio Paragraphs */
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > p:nth-of-type(1),
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1),
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > p:nth-of-type(1),
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > p:nth-of-type(1) {
     font-size: 20px !important;
   }
 
-  /* CSS selectors 5, 7, 9: Leadership Cards 1, 2, 3 Names (h4) */
+  /* CSS selectors 5, 7, 9: Leadership Cards 1, 2, 3, 4 Names (h4) */
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > h4:nth-of-type(1),
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > h4:nth-of-type(1),
-  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1) {
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > h4:nth-of-type(1) {
     line-height: 53.5px !important;
   }
 
@@ -12036,7 +12061,8 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   /* CSS selector 3, 6 & 8: Leadership Card Role Title span */
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > span:nth-of-type(1),
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > span:nth-of-type(1),
-  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1) {
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > span:nth-of-type(1) {
     font-size: 18px !important;
   }
 
@@ -12047,16 +12073,18 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
     line-height: 40.75px !important;
   }
 
-  /* CSS selector 10: Leadership Card 3 Name h4 */
-  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1) {
+  /* CSS selector 10: Leadership Card 3 & 4 Name h4 */
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > h4:nth-of-type(1) {
     font-size: 30px !important;
     line-height: 40.4px !important;
   }
 
-  /* CSS selector 5, 6 & 10: Leadership Card 1, 2 & 3 Bio p */
+  /* CSS selector 5, 6 & 10: Leadership Card 1, 2, 3 & 4 Bio p */
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > p:nth-of-type(1),
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > p:nth-of-type(1),
-  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1) {
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > p:nth-of-type(1) {
     font-size: 18px !important;
   }
 
@@ -12098,11 +12126,12 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   /* ------------------------------------------------------------------------- */
   /* LEADERSHIP PAGE ENGLISH MOBILE ONLY */
   /* ------------------------------------------------------------------------- */
-  /* CSS selector 1, 2, 3 & 4: Leadership Subtitle & Card 1, 2, 3 Bio Paragraphs */
+  /* CSS selector 1, 2, 3 & 4: Leadership Subtitle & Card 1, 2, 3, 4 Bio Paragraphs */
   html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > p:nth-of-type(1),
   html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
   html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > p:nth-of-type(1),
-  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1) {
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > p:nth-of-type(1) {
     font-size: 17px !important;
   }
 
@@ -12119,9 +12148,10 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
     font-size: 22px !important;
   }
 
-  /* CSS selector 3 & 11: Leadership Card 1 & 3 Name h4 */
+  /* CSS selector 3 & 11: Leadership Card 1, 3 & 4 Name h4 */
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > h4:nth-of-type(1),
-  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1) {
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > h4:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > h4:nth-of-type(1) {
     font-weight: normal !important;
     font-size: 35px !important;
     margin-top: 5px !important;
@@ -12138,10 +12168,11 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
     line-height: 40.6px !important;
   }
 
-  /* CSS selector 4, 8 & 10: Leadership Card 1, 2 & 3 Role Title span */
+  /* CSS selector 4, 8 & 10: Leadership Card 1, 2, 3 & 4 Role Title span */
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(8) > span:nth-of-type(1),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(8) > span:nth-of-type(1),
-  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1) {
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > span:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > span:nth-of-type(1) {
     font-size: 20px !important;
   }
 
@@ -12158,8 +12189,9 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
     font-family: 'Noto Nastaliq Urdu', serif !important;
   }
 
-  /* CSS selector 9: Leadership Card 3 Bio p */
-  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1) {
+  /* CSS selector 9: Leadership Card 3 & 4 Bio p */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(8) > p:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(8) > p:nth-of-type(1) {
     font-size: 17px !important;
     line-height: 36px !important;
     font-family: 'Noto Nastaliq Urdu', serif !important;
@@ -17240,4 +17272,1818 @@ html div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth
 html div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2).payment-modal-card > div:nth-of-type(1).payment-modal-header.is-scrolled > div:nth-of-type(2) > span:nth-of-type(2).payment-modal-total-val {
   font-size: 21px !important;
 }
+
+/* ========================================================================= */
+/* --- Focus Mode: Privacy Policy Page Urdu Laptop Only (min-width: 1025px)  */
+/* ========================================================================= */
+@media (min-width: 1025px) {
+  /* Selector 1: Header Container */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) {
+    margin-top: 60px !important;
+  }
+
+  /* Selector 2: Eyebrow Paragraph */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 26px !important;
+    font-family: 'Noto Naskh Arabic', serif !important;
+  }
+
+  /* Selector 3: Main Title h1 */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1) {
+    font-family: 'Amiri', serif !important;
+    font-size: 60px !important;
+  }
+
+  /* Selector 4: Subtitle Paragraph */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 20px !important;
+    line-height: 45px !important;
+    margin-left: 112px !important;
+    margin-top: 0px !important;
+    margin-bottom: 24px !important;
+    padding-top: 15px !important;
+  }
+
+  /* Selector 5: Last Updated Badge */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) {
+    font-size: 20px !important;
+  }
+
+  /* Selector 6: Intro Statement Card Paragraph */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    font-size: 20px !important;
+    line-height: 50px !important;
+  }
+
+  /* Selectors 8, 15, 23, 33/34, 35, 40: All 7 Policy Section Headings (h2) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1) {
+    font-size: 35px !important;
+    font-family: Georgia, serif !important;
+  }
+
+  /* Selectors 9, 16, 22, 24, 27, 31, 32, 36, 41, 42, 43, 44: All 7 Policy Section Paragraphs */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p,
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p {
+    font-size: 20px !important;
+    line-height: 50px !important;
+  }
+
+  /* Selectors 10-14, 17-19, 21, 25-26, 28-30, 37-39: All Policy Section Bullet Items */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2) {
+    font-size: 20px !important;
+    line-height: 50px !important;
+  }
+
+  /* Selector 45: Contact / Grievance Card Heading (h2) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1) {
+    font-size: 35px !important;
+    font-family: Georgia, serif !important;
+  }
+
+  /* Selector 46: Contact / Grievance Card Description Paragraph */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1) {
+    font-size: 20px !important;
+    line-height: 50px !important;
+  }
+
+  /* Contact Card Box 1: Org Name (Selector 2) & Address (Selector 3) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 20px !important;
+  }
+
+  /* Contact Card Box 2: Phone Label (Selector 4) & Phone Link (Selector 5) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 22px !important;
+  }
+
+  /* Contact Card Box 3: Email Label (Selector 6) & Email Link (Selector 7) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 18px !important;
+  }
+
+  /* Bottom Bar: Back Home Link Span (Selector 10) & Support CTA Button (Selector 8) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1) {
+    font-size: 22px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2) {
+    font-size: 23px !important;
+    font-family: 'Noto Nastaliq Urdu', serif !important;
+    margin-top: 0px !important;
+    padding-top: 10px !important;
+    padding-bottom: 18px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Privacy Policy Page English Laptop Only (min-width: 1025px) */
+/* ========================================================================= */
+@media (min-width: 1025px) {
+  /* Selector 1: Header Container */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) {
+    margin-top: 60px !important;
+  }
+
+  /* Selector 2: Eyebrow Paragraph */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 16px !important;
+  }
+
+  /* Selector 3: Main Title h1 */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1) {
+    font-size: 55px !important;
+  }
+
+  /* Selector 4: Subtitle Paragraph */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 18px !important;
+    width: 679px !important;
+    padding-left: 0px !important;
+  }
+
+  /* Selector 6: Last Updated Badge */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) {
+    font-size: 18px !important;
+  }
+
+  /* Selector 7: Intro Statement Card Paragraph */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    text-align: center !important;
+    font-size: 20px !important;
+  }
+
+  /* Selectors 8, 15, 21, 26, 32, 35, 40: All 7 Policy Section Headings (h2) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1) {
+    font-size: 30px !important;
+  }
+
+  /* Selectors 9, 16, 22, 23, 27, 28, 33, 34, 36, 41, 42, 43: All 7 Policy Section Paragraphs */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p,
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p {
+    font-size: 20px !important;
+    line-height: 30.1875px !important;
+  }
+
+  /* Selectors 11-14, 17-20, 24-25, 29-31, 37-39: All Policy Section Bullet Items */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2) {
+    font-size: 20px !important;
+    line-height: 35.375px !important;
+  }
+
+  /* Selector 10: Section 1 First Bullet Item Exact Line Height */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section#information-we-collect:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(2),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section#information-we-collect:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(2) {
+    font-size: 20px !important;
+    line-height: 30.375px !important;
+  }
+
+  /* Selector 44: Contact / Grievance Card Heading (h2) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1) {
+    font-size: 30px !important;
+  }
+
+  /* Selector 45: Contact / Grievance Card Description Paragraph */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1) {
+    font-size: 20px !important;
+    line-height: 30.1875px !important;
+  }
+
+  /* Contact Card Box 1: Org Name (Selector 1) & Address (Selector 2) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 18px !important;
+  }
+
+  /* Contact Card Box 2: Phone Label (Selector 4) & Phone Link (Selector 5) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  /* Contact Card Box 3: Email Label (Selector 6) & Email Link (Selector 7) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 19px !important;
+  }
+
+  /* Bottom Bar: Back Home Link Span (Selector 9) & Support CTA Button (Selector 8) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1) {
+    font-size: 17px !important;
+  }
+
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2) {
+    font-size: 18px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Privacy Policy Page Hindi Laptop Only (min-width: 1025px) - */
+/* ========================================================================= */
+@media (min-width: 1025px) {
+  /* Selector 1: Header Container */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) {
+    margin-top: 60px !important;
+  }
+
+  /* Selector 2: Eyebrow Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 23px !important;
+    font-family: 'Asar', serif !important;
+  }
+
+  /* Selector 3: Main Title h1 */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1) {
+    font-size: 50px !important;
+    margin-top: 0px !important;
+    margin-bottom: 22px !important;
+    margin-left: 0px !important;
+    padding-top: 13px !important;
+  }
+
+  /* Selector 4: Subtitle Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-family: Arial, sans-serif !important;
+    font-size: 19px !important;
+  }
+
+  /* Selector 7: Last Updated Badge */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) {
+    font-size: 20px !important;
+  }
+
+  /* Selector 8: Intro Statement Card Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    text-align: center !important;
+    font-size: 20px !important;
+    font-family: Arial, sans-serif !important;
+    width: 831.667px !important;
+    margin-left: -1px !important;
+  }
+
+  /* Selectors 9, 16, 22, 27, 33, 36, 41: All 7 Policy Section Headings (h2) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1) {
+    font-size: 35px !important;
+  }
+
+  /* Selectors 10, 17, 23-24, 28-29, 34-35, 37, 42-43, 45: All 7 Policy Section Paragraphs */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p,
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p {
+    font-family: Arial, sans-serif !important;
+    font-size: 21px !important;
+    line-height: 35.125px !important;
+  }
+
+  /* Selectors 11-15, 18-21, 25-26, 30-32, 38-40: All Policy Section Bullet Items */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2) {
+    font-size: 21px !important;
+    font-family: Arial, sans-serif !important;
+    line-height: 35.125px !important;
+  }
+
+  /* Selector 46: Contact / Grievance Card Heading (h2) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1) {
+    font-size: 35px !important;
+  }
+
+  /* Selector 47: Contact / Grievance Card Description Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1) {
+    font-family: Arial, sans-serif !important;
+    font-size: 21px !important;
+    line-height: 35.125px !important;
+  }
+
+  /* Contact Card Box 1: Org Name (Selector 1) & Address (Selector 2) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 21px !important;
+  }
+
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 19px !important;
+    font-family: Arial, sans-serif !important;
+  }
+
+  /* Contact Card Box 2: Phone Label (Selector 3) & Phone Link (Selector 4) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  /* Contact Card Box 3: Email Label (Selector 6) & Email Link (Selector 7) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 19px !important;
+  }
+
+  /* Bottom Bar: Back Home Link Span (Selector 9) & Support CTA Button (Selector 8) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1) {
+    font-size: 16px !important;
+  }
+
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2) {
+    font-size: 25px !important;
+    font-family: 'Amita', serif !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Privacy Policy Page Hindi Mobile Only (max-width: 579px) -- */
+/* ========================================================================= */
+@media (max-width: 579px) {
+  /* Selector 1: Eyebrow Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 17px !important;
+    font-family: 'Asar', serif !important;
+  }
+
+  /* Selector 2: Main Title h1 */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1) {
+    font-size: 32px !important;
+    padding-top: 7px !important;
+    margin-bottom: 21px !important;
+  }
+
+  /* Selector 3: Subtitle Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-family: Arial, sans-serif !important;
+    font-size: 18px !important;
+  }
+
+  /* Selector 4: Last Updated Badge */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) {
+    font-size: 18px !important;
+  }
+
+  /* Selector 5: Intro Statement Card Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    text-align: center !important;
+    font-size: 18px !important;
+    font-family: Arial, sans-serif !important;
+    width: 303px !important;
+    padding-left: 0px !important;
+    margin-left: -8px !important;
+  }
+
+  /* Selectors 6, 13, 19, 24, 30, 33, 38: All 7 Policy Section Headings (h2) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1) {
+    font-size: 24px !important;
+    line-height: 38px !important;
+  }
+
+  /* Selectors 7, 14, 20-21, 25-26, 31-32, 34, 39-41: All 7 Policy Section Paragraphs */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p,
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p {
+    font-size: 18px !important;
+    font-family: Arial, sans-serif !important;
+    line-height: 30.75px !important;
+  }
+
+  /* Selectors 8-12, 15-18, 22-23, 27-29, 35-37: All Policy Section Bullet Items */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2) {
+    font-size: 18px !important;
+    font-family: Arial, sans-serif !important;
+    line-height: 30.75px !important;
+  }
+
+  /* Selector 42: Contact / Grievance Card Heading (h2) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1) {
+    font-size: 24px !important;
+    line-height: 38px !important;
+  }
+
+  /* Selector 43: Contact / Grievance Card Description Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1) {
+    font-size: 18px !important;
+    font-family: Arial, sans-serif !important;
+    line-height: 30.75px !important;
+  }
+
+  /* Contact Card Box 1: Org Name (Selector 1) & Address (Selector 2) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 19px !important;
+    line-height: 30.5px !important;
+    font-family: Arial, sans-serif !important;
+  }
+
+  /* Contact Card Box 2: Phone Label (Selector 3) & Phone Link (Selector 4) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  /* Contact Card Box 3: Email Label (Selector 6) & Email Link (Selector 7) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  /* Bottom Bar: Back Home Link Span (Selector 8) & Support CTA Button (Selector 9) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1) {
+    font-size: 14px !important;
+  }
+
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2) {
+    font-size: 20px !important;
+    font-family: 'Amita', serif !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Privacy Policy Page Urdu Mobile Only (max-width: 579px) --- */
+/* ========================================================================= */
+@media (max-width: 579px) {
+  /* Selector 1: Eyebrow Paragraph */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-family: 'Noto Naskh Arabic', serif !important;
+    font-size: 22px !important;
+  }
+
+  /* Selector 2: Main Title h1 */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1) {
+    font-family: 'Amiri', serif !important;
+    font-size: 45px !important;
+  }
+
+  /* Selector 3: Subtitle Paragraph */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 17px !important;
+    line-height: 45px !important;
+  }
+
+  /* Selector 4: Last Updated Badge */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) {
+    font-size: 19px !important;
+  }
+
+  /* Selector 5 / Updated Selector 10: Intro Statement Card Paragraph */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    text-align: center !important;
+    font-size: 17px !important;
+    line-height: 40px !important;
+  }
+
+  /* Selectors 6, 13, 19, 24, 30, 33, 38: All 7 Policy Section Headings (h2) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1) {
+    font-size: 29px !important;
+    font-family: Georgia, serif !important;
+  }
+
+  /* Selectors 7, 14, 20-21, 25-26, 31-32, 34, 39-41: All 7 Policy Section Paragraphs */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p,
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p {
+    font-size: 17px !important;
+    line-height: 40px !important;
+  }
+
+  /* Selectors 8-12, 15-18, 22-23, 27-29, 35-37: All Policy Section Bullet Items */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2) {
+    font-size: 17px !important;
+    line-height: 40px !important;
+  }
+
+  /* Selector 42: Contact / Grievance Card Heading (h2) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1) {
+    font-size: 29px !important;
+    font-family: Georgia, serif !important;
+  }
+
+  /* Selector 43: Contact / Grievance Card Description Paragraph */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1) {
+    font-size: 17px !important;
+    line-height: 40px !important;
+  }
+
+  /* Contact Card Box 1: Org Name (Selector 1) & Address (Selector 2) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 17px !important;
+  }
+
+  /* Contact Card Box 2: Phone Label (Selector 3) & Phone Link (Selector 5) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  /* Contact Card Box 3: Email Label (Selector 6) & Email Link (Selector 7) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  /* Bottom Bar: Back Home Link Span (Selector 8) & Support CTA Button (Selector 9) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1) {
+    font-size: 15px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2) {
+    font-size: 20px !important;
+    font-family: 'Noto Nastaliq Urdu', serif !important;
+    padding-top: 9px !important;
+    padding-bottom: 16px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Privacy Policy Page English Mobile Only (max-width: 579px) */
+/* ========================================================================= */
+@media (max-width: 579px) {
+  /* Selector 1: Last Updated Badge */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) {
+    font-size: 14px !important;
+  }
+
+  /* Selector 2: Intro Statement Card Paragraph */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    font-size: 17px !important;
+    text-align: center !important;
+    width: 307px !important;
+    margin-left: -10px !important;
+  }
+
+  /* Selectors 3, 10, 16, 21, 27, 30, 35: All 7 Policy Section Headings (h2) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1) {
+    font-size: 25px !important;
+  }
+
+  /* Selectors 4, 11, 17-18, 22-23, 28-29, 31, 36-38: All 7 Policy Section Paragraphs */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p,
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p {
+    font-size: 17px !important;
+  }
+
+  /* Selectors 5-9, 12-15, 19-20, 24-26, 32-34: All Policy Section Bullet Items */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2) {
+    font-size: 17px !important;
+  }
+
+  /* Selector 39: Contact / Grievance Card Heading (h2) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1) {
+    font-size: 25px !important;
+  }
+
+  /* Selector 40: Contact / Grievance Card Description Paragraph */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1) {
+    font-size: 17px !important;
+  }
+
+  /* Contact Card Box 1: Org Name (Selector 1) & Address (Selector 2) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 17px !important;
+  }
+
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 17px !important;
+  }
+
+  /* Contact Card Box 2: Phone Label (Selector 3) & Phone Link (Selector 4) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 17px !important;
+  }
+
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 17px !important;
+  }
+
+  /* Contact Card Box 3: Email Label (Selector 5) & Email Link (Selector 6) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 17px !important;
+  }
+
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 17px !important;
+  }
+
+  /* Bottom Bar: Back Home Link Span (Selector 8) & Support CTA Button (Selector 7) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1) {
+    font-size: 16px !important;
+  }
+
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2) {
+    font-size: 16px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Privacy Policy Page English Tablet Only (580px–1024px) --- */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* Selector 1: Intro Statement Card Paragraph */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    font-size: 17px !important;
+    text-align: center !important;
+  }
+
+  /* Selectors 2, 9, 15, 20, 26, 29, 34: All 7 Policy Section Headings (h2) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1) {
+    font-size: 28px !important;
+  }
+
+  /* Selectors 3, 10, 16-17, 21-22, 27-28, 30, 35-37: All 7 Policy Section Paragraphs */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p,
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p {
+    font-size: 18px !important;
+  }
+
+  /* Selectors 4-8, 11-14, 18-19, 23-25, 31-33: All Policy Section Bullet Items */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2) {
+    font-size: 18px !important;
+  }
+
+  /* Selector 38: Contact / Grievance Card Heading (h2) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1) {
+    font-size: 28px !important;
+  }
+
+  /* Selector 39: Contact / Grievance Card Description Paragraph */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1) {
+    font-size: 18px !important;
+  }
+
+  /* Stack the 3 Contact Card Boxes Vertically (1 Column) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+
+  /* Contact Card Box 1: Org Name (Selector 1) & Address (Selector 2) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 18px !important;
+  }
+
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 17px !important;
+  }
+
+  /* Contact Card Box 2: Phone Label (Selector 3) & Phone Link (Selector 4) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 18px !important;
+  }
+
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 17px !important;
+  }
+
+  /* Contact Card Box 3: Email Label (Selector 5) & Email Link (Selector 6) */
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 18px !important;
+  }
+
+  html[lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="en"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 19px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Privacy Policy Page Urdu Tablet Only (580px–1024px) ------ */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* Selector 1: Eyebrow Paragraph */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-family: 'Noto Naskh Arabic', serif !important;
+    font-size: 23px !important;
+  }
+
+  /* Selector 2: Main Title h1 */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1) {
+    font-family: 'Amiri', serif !important;
+    font-size: 55px !important;
+    margin-top: 0px !important;
+    margin-bottom: 25px !important;
+    padding-top: 6px !important;
+  }
+
+  /* Selector 3: Subtitle Paragraph */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 20px !important;
+    line-height: 45px !important;
+    margin-left: 0px !important;
+    margin-top: 0px !important;
+  }
+
+  /* Selector 5: Last Updated Badge */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) {
+    font-size: 20px !important;
+  }
+
+  /* Selector 6: Intro Statement Card Paragraph */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    text-align: center !important;
+    line-height: 45px !important;
+    font-size: 20px !important;
+  }
+
+  /* Selectors 7, 13, 20, 25, 31, 34, 39: All 7 Policy Section Headings (h2) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1) {
+    font-family: Georgia, serif !important;
+    font-size: 32px !important;
+  }
+
+  /* Selectors 8, 14, 21-22, 26-27, 32-33, 35, 40-42: All 7 Policy Section Paragraphs */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p,
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p {
+    font-size: 20px !important;
+    line-height: 45px !important;
+  }
+
+  /* Selectors 9-12, 15-19, 23-24, 28-30, 36-38: All Policy Section Bullet Items */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2) {
+    font-size: 20px !important;
+    line-height: 45px !important;
+  }
+
+  /* Selector 43: Contact / Grievance Card Heading (h2) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1) {
+    font-family: Georgia, serif !important;
+    font-size: 32px !important;
+  }
+
+  /* Selector 44: Contact / Grievance Card Description Paragraph */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1) {
+    font-size: 20px !important;
+    line-height: 45px !important;
+  }
+
+  /* Urdu & Hindi Tablet Only: Stack the 3 Contact Card Boxes Vertically (1 Column) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1),
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+
+  /* Urdu & Hindi Tablet Only: Contact Card Box 1 — Org Name (Selector 1) & Address (Selector 6) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 17px !important;
+  }
+
+  /* Urdu & Hindi Tablet Only: Contact Card Box 2 — Phone Label (Selector 5) & Phone Link (Selector 7) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 17px !important;
+  }
+
+  /* Urdu & Hindi Tablet Only: Contact Card Box 3 — Email Label (Selector 9) & Email Link (Selector 8) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 17px !important;
+  }
+
+  /* Urdu Tablet Only: Contact Card Box 1 Address (Selector 3), Phone Link (Selector 4), Email Link (Selector 5) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 17px !important;
+    margin-top: 0px !important;
+    padding-top: 5px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1) {
+    padding-top: 5px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1) {
+    padding-top: 5px !important;
+  }
+
+  /* Urdu Tablet Only: Bottom Bar Back Home Link Span (Selector 1) & Support CTA Button (Selector 2) */
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1) {
+    font-size: 16px !important;
+  }
+
+  html[lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2),
+  html[data-lang="ur"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2) {
+    font-size: 21px !important;
+    font-family: 'Noto Nastaliq Urdu', serif !important;
+    margin-top: 0px !important;
+    padding-top: 7px !important;
+    padding-bottom: 16px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Privacy Policy Page Hindi Tablet Only (580px–1024px) ----- */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* Selector 1: Eyebrow Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 21px !important;
+  }
+
+  /* Selector 2: Main Title h1 */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1) {
+    font-size: 50px !important;
+    width: 500px !important;
+    padding-top: 12px !important;
+    padding-left: 0px !important;
+    margin-left: 80px !important;
+    margin-top: 0px !important;
+    padding-bottom: 7px !important;
+  }
+
+  /* Selector 3: Subtitle Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 20px !important;
+    font-family: Arial, sans-serif !important;
+    line-height: 35.25px !important;
+    width: 657px !important;
+  }
+
+  /* Selector 4: Last Updated Badge */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) {
+    font-size: 18px !important;
+  }
+
+  /* Selector 5: Intro Statement Card Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    text-align: center !important;
+    font-size: 20px !important;
+    font-family: Arial, sans-serif !important;
+  }
+
+  /* Selectors 6, 13, 19, 24, 30, 33, 38: All 7 Policy Section Headings (h2) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(1) > h2:nth-of-type(1) {
+    font-size: 30px !important;
+  }
+
+  /* Selectors 7, 14, 20-21, 25-26, 31-32, 34, 39-41: All 7 Policy Section Paragraphs */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p,
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > div:nth-of-type(2) > p {
+    font-size: 20px !important;
+    font-family: Arial, sans-serif !important;
+    line-height: 33.1875px !important;
+  }
+
+  /* Selectors 8-12, 15-18, 22-23, 27-29, 35-37: All Policy Section Bullet Items */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(3) > section > ul:nth-of-type(1) > li > span:nth-of-type(2) {
+    font-size: 20px !important;
+    font-family: Arial, sans-serif !important;
+    line-height: 33.1875px !important;
+  }
+
+  /* Selector 42: Contact / Grievance Card Heading (h2) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > h2:nth-of-type(1) {
+    font-size: 30px !important;
+  }
+
+  /* Selector 43: Contact / Grievance Card Description Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > p:nth-of-type(1) {
+    font-size: 20px !important;
+    font-family: Arial, sans-serif !important;
+    line-height: 33.1875px !important;
+  }
+
+  /* Selector 44: Contact Card Box 1 Address Paragraph */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 20px !important;
+    font-family: Arial, sans-serif !important;
+    line-height: 33.1875px !important;
+  }
+
+  /* Contact Card Box 2 Phone Link (Selector 1) & Box 3 Email Link (Selector 2) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > a:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  /* Bottom Bar: Back Home Link Span (Selector 5) & Support CTA Button (Selector 4) */
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(1) > span:nth-of-type(1) {
+    font-size: 17px !important;
+  }
+
+  html[lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2),
+  html[data-lang="hi"] #privacy-policy-page > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > a:nth-of-type(2) {
+    font-size: 23px !important;
+    font-family: 'Amita', serif !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Deg Page Hindi Tablet Only (580px–1024px) --------------- */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* Historical Card Container Height & Centered Paragraph */
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) {
+    height: 500px !important;
+  }
+
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > p:nth-of-type(1) {
+    text-align: center !important;
+  }
+
+  /* Selector 1: Historical Year Block Container */
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) {
+    margin-left: 0px !important;
+    margin-right: -20px !important;
+  }
+
+  /* Selectors 2, 3, 6, 8, 10, 12: Both Deg Cards — All 6 Metric Values */
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) {
+    font-size: 35px !important;
+  }
+
+  /* Selectors 4, 5, 7, 9, 11, 13: Both Deg Cards — All 6 Metric Labels */
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) {
+    font-size: 17px !important;
+    width: 188px !important;
+    padding-left: 0px !important;
+    margin-left: -15px !important;
+  }
+
+  /* Selectors 14 & 15: Both Deg Card CTA Buttons */
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > button:nth-of-type(1),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > button:nth-of-type(1) {
+    width: 210.333px !important;
+    padding-top: 12px !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Deg Page Urdu Tablet Only (580px–1024px) ---------------- */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* Selector 1: Deg Hero Badge Span */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) {
+    font-size: 24px !important;
+  }
+
+  /* Selector 2: Deg Hero Main Heading h2 */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > h2:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > h2:nth-of-type(1) {
+    font-size: 135px !important;
+    font-family: 'Amiri', serif !important;
+  }
+
+  /* Selector 4: Historical Card Container */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) {
+    height: 550px !important;
+  }
+
+  /* Selector 5: Historical Card Paragraph */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(4) > p:nth-of-type(1) {
+    padding-top: 0px !important;
+    padding-right: 0px !important;
+    margin-right: -30px !important;
+  }
+
+  /* Selector 3: Historical Year Block Container */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(5) {
+    margin-left: -20px !important;
+    padding-left: 40px !important;
+    margin-right: 0px !important;
+  }
+
+  /* Selectors 8, 9, 13, 16, 20, 23: Both Deg Cards — All 6 Metric Box Containers */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) {
+    width: 225.333px !important;
+    margin-right: -8px !important;
+  }
+
+  /* Selectors 6, 10, 12, 15, 18, 21: Both Deg Cards — All 6 Metric Values */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) {
+    font-size: 30px !important;
+  }
+
+  /* Selectors 7, 11, 14, 17, 19, 22: Both Deg Cards — All 6 Metric Labels */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(3) {
+    font-size: 18px !important;
+    width: 198px !important;
+    margin-left: 0px !important;
+    margin-right: -11px !important;
+  }
+
+  /* Selectors 24 & 25: Both Deg Card CTA Buttons */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > button:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > button:nth-of-type(1) {
+    font-size: 19px !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+    width: 215.333px !important;
+  }
+
+  /* Selector 26: Bari Deg Card Content Wrapper */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) {
+    height: 882.75px !important;
+  }
+
+  /* Updated Selector 1: Chhoti Deg Card Content Wrapper */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) {
+    height: 855px !important;
+  }
+
+  /* Selector 27: Bari Deg Card Overlay / Inner Layer */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) {
+    height: 906.75px !important;
+  }
+
+  /* Updated Selector 2: Bari Deg Card Outer Wrapper */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) {
+    height: 855.073px !important;
+  }
+
+  /* Selector 30: Bottom Section CTA Button */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(7) > div:nth-of-type(2) > button:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#sacred-degs-section:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(7) > div:nth-of-type(2) > button:nth-of-type(1) {
+    font-size: 27px !important;
+    width: 295.25px !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+    height: 60px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Home Page Tablet Only (580px–1024px) -------------------- */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(4) > p:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(4) > p:nth-of-type(1) {
+    width: 569.333px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: About / Mission Page Tablet Only (580px–1024px) --------- */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* CSS selector 1: About Section Intro Paragraph */
+  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#about:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#about:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#about:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#about:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(2) > p:nth-of-type(1) {
+    font-size: 20px !important;
+  }
+
+  /* CSS selector 3: Mission Quote Subtitle */
+  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2) {
+    width: 361.333px !important;
+  }
+
+  /* CSS selector 4: Mission Callout Outer Container */
+  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) {
+    width: 585px !important;
+    margin-right: -21px !important;
+    margin-left: -19px !important;
+  }
+
+  /* CSS selector 5: Mission Quote Main Text */
+  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    font-size: 29px !important;
+    width: 501.667px !important;
+    margin-right: 0px !important;
+  }
+
+  /* CSS selector 6: Mission Quote Inner Card */
+  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) {
+    padding-left: 25px !important;
+    padding-right: 25px !important;
+    width: 550px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: About / Mission Page English Tablet Only (580px–1024px) - */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* CSS selector 1: About Section Intro Paragraph (English Tablet Only) */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#about:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#about:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(2) > p:nth-of-type(1) {
+    font-size: 18px !important;
+  }
+
+  /* CSS selector 2: Mission Quote Main Text (English Tablet Only) */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    font-size: 28px !important;
+    margin-left: 0px !important;
+    width: 450px !important;
+  }
+
+  /* CSS selector 3: Mission Quote Subtitle (English Tablet Only) */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2) {
+    font-size: 13px !important;
+    width: 500px !important;
+    padding-left: 0px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: About / Mission Page Urdu Tablet Only (580px–1024px) ---- */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* CSS selector 1: About Section Intro Paragraph (Urdu Tablet Only) */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#about:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#about:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(2) > p:nth-of-type(1) {
+    line-height: 42.4px !important;
+  }
+
+  /* CSS selector 2: Mission Quote Subtitle (Urdu Tablet Only) */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2) {
+    padding-top: 15px !important;
+    font-size: 17px !important;
+  }
+
+  /* CSS selector 3: Mission Quote Main Text (Urdu Tablet Only) */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#mission:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    font-size: 31px !important;
+    font-family: 'Noto Nastaliq Urdu', serif !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Khwaja Page Urdu Tablet Only (580px–1024px) ------------- */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* CSS selector 2 */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) {
+    font-family: 'Amiri', serif !important;
+    font-size: 33px !important;
+  }
+
+  /* CSS selector 3 */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) {
+    font-family: 'Amiri', serif !important;
+    font-size: 28px !important;
+  }
+
+  /* CSS selector 4 */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) {
+    height: 96.375px !important;
+    width: 340.292px !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+    padding-top: 15px !important;
+    margin-top: 0px !important;
+    padding-bottom: 17px !important;
+  }
+
+  /* CSS selector 5 */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(8) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) {
+    height: 80.531px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Khwaja Page English Tablet Only (580px–1024px) ---------- */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* CSS selectors 1 & 2: Heading Spans */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(3),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(3),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > h2:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1) {
+    font-size: 30px !important;
+  }
+
+  /* CSS selector 3 */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(8) > div:nth-of-type(3) > p:nth-of-type(1),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(8) > div:nth-of-type(3) > p:nth-of-type(1) {
+    width: 570px !important;
+    margin-left: -4px !important;
+  }
+
+  /* CSS selector 4 */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#chishty-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1) {
+    width: 602px !important;
+    margin-left: -4px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Langar Page English Tablet Only (580px–1024px) ---------- */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* CSS selector 1 */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    margin-top: 0px !important;
+    margin-left: -26px !important;
+  }
+
+  /* CSS selector 2 */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) {
+    width: 625.333px !important;
+    margin-left: -5px !important;
+  }
+
+  /* CSS selectors 4 & 5 */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1) > span:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1) > span:nth-of-type(2),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1) > span:nth-of-type(2) {
+    font-size: 18px !important;
+  }
+
+  /* CSS selector 7 */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) {
+    width: 630.333px !important;
+    margin-left: -7px !important;
+  }
+
+  /* CSS selector 9 */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7) > div:nth-of-type(1),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7) > div:nth-of-type(1) {
+    width: 581.323px !important;
+    margin-left: -12px !important;
+  }
+
+  /* CSS selector 10 */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7) {
+    width: 640.333px !important;
+  }
+
+  /* CSS selector 11 */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) {
+    text-align: center !important;
+  }
+
+  /* CSS selector 12 */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > button:nth-of-type(1),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > button:nth-of-type(1) {
+    height: 90.1771px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Langar Page Urdu Tablet Only (580px–1024px) ------------- */
+/* ========================================================================= */
+.langar-ur-tablet-br {
+  display: none;
+}
+
+@media (min-width: 580px) and (max-width: 1024px) {
+  html[lang="ur"] .langar-ur-tablet-br,
+  html[data-lang="ur"] .langar-ur-tablet-br {
+    display: inline !important;
+  }
+
+  /* CSS selector 1: Discontinued Notice Paragraph (Urdu Tablet Only, 2 lines) */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 25px !important;
+    width: 506.333px !important;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+    margin-left: 0px !important;
+    white-space: normal !important;
+  }
+
+  /* CSS selector 2: Vision Paragraph (Urdu Tablet Only) */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) {
+    text-align: center !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Langar Page Hindi Tablet Only (580px–1024px) ------------ */
+/* ========================================================================= */
+.langar-hi-tablet-br {
+  display: none;
+}
+
+@media (min-width: 580px) and (max-width: 1024px) {
+  html[lang="hi"] .langar-hi-tablet-br,
+  html[data-lang="hi"] .langar-hi-tablet-br {
+    display: inline !important;
+  }
+
+  /* CSS selector 1: Discontinued Notice Paragraph (Hindi Tablet Only, 2 lines) */
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(6) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 22px !important;
+    width: 603.604px !important;
+    white-space: normal !important;
+  }
+
+  /* CSS selector 2: Vision Paragraph (Hindi Tablet Only) */
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#hussaini-langar-section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(7) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 20px !important;
+    text-align: center !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Gallery Page Urdu Tablet Only (580px–1024px) ------------ */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* CSS selector 1: Active Album Folder Heading (Applies to all 3 folders) */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#gallery:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h3:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#gallery:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > h3:nth-of-type(1) {
+    font-size: 75px !important;
+  }
+
+  /* CSS selector 2: Back to Albums Button (Applies to all 3 folders) */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#gallery:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#gallery:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1) {
+    font-size: 16px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Donate Page Tablet Only (580px–1024px) ------------------ */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* CSS selector 1: Verify Receipt Heading h3 */
+  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(2):not([id]) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > h3:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(2):not([id]) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > h3:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(2):not([id]) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > h3:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(2):not([id]) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > h3:nth-of-type(1) {
+    font-size: 23px !important;
+  }
+
+  /* CSS selector 2: Verify Receipt Subtitle p */
+  div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(2):not([id]) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(2):not([id]) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(2):not([id]) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(2):not([id]) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 17px !important;
+  }
+
+  /* CSS selector 1 (English Tablet Only): Donate Page Hero Heading h1 */
+  html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1):not([id]) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1),
+  html[data-lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(1):not([id]) > div:nth-of-type(2) > div:nth-of-type(1) > h1:nth-of-type(1) {
+    font-size: 43px !important;
+  }
+}
+
+/* ========================================================================= */
+/* --- Focus Mode: Donate Modal UPI & Bank Tabs Urdu Tablet Only ----------- */
+/* ========================================================================= */
+@media (min-width: 580px) and (max-width: 1024px) {
+  /* Selected Tab Buttons 1, 2 & 3 (UPI QR, Bank Transfer, Online Gateway) */
+  html[lang="ur"] .payment-modal-card > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="ur"] .payment-modal-card > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1),
+  html[lang="ur"] .payment-modal-card > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(2) > span:nth-of-type(1),
+  html[data-lang="ur"] .payment-modal-card > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(2) > span:nth-of-type(1),
+  html[lang="ur"] .payment-modal-card > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(3),
+  html[data-lang="ur"] .payment-modal-card > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(3),
+  html[lang="ur"] .payment-modal-card > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(3) > span:nth-of-type(1),
+  html[data-lang="ur"] .payment-modal-card > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(3) > span:nth-of-type(1) {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* UPI & Bank Tabs: Main Card Headings (h4) */
+  html[lang="ur"] .payment-modal-card .payment-tab-upi h4,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-upi h4,
+  html[lang="ur"] .payment-modal-card .payment-tab-bank h4,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-bank h4 {
+    font-size: 22px !important;
+    line-height: 1.65 !important;
+  }
+
+  /* UPI Tab: Scan Description & Open UPI App Button */
+  html[lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > p {
+    font-size: 17px !important;
+    line-height: 1.8 !important;
+  }
+
+  html[lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1),
+  html[data-lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1) {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+
+  html[lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2),
+  html[data-lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2) {
+    font-size: 16px !important;
+  }
+
+  html[lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(1) > div:nth-of-type(2) > a,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(1) > div:nth-of-type(2) > a {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Bank Tab: Row Labels & Values */
+  html[lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(1) > div > div > p:nth-of-type(1),
+  html[data-lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(1) > div > div > p:nth-of-type(1) {
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+  }
+
+  html[lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(1) > div > div > p:nth-of-type(2),
+  html[data-lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(1) > div > div > p:nth-of-type(2) {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* UPI & Bank Tabs: Copy Buttons */
+  html[lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(1) button,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(1) button,
+  html[lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(1) button,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(1) button {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* UPI & Bank Tabs: UTR Confirmation Section (Heading, Helper, Label, Input, Buttons) */
+  html[lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(2) h5,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(2) h5,
+  html[lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(2) h5,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(2) h5 {
+    font-size: 19px !important;
+    line-height: 1.65 !important;
+  }
+
+  html[lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(2) > p,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(2) > p {
+    font-size: 17px !important;
+    line-height: 1.9 !important;
+  }
+
+  html[lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(2) label,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(2) label,
+  html[lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(2) label,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(2) label {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+  }
+
+  html[lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(2) input,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(2) input,
+  html[lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(2) input,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(2) input {
+    font-size: 16px !important;
+  }
+
+  html[lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(2) > button,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(2) > button,
+  html[lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(2) > button,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(2) > button {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+  }
+
+  html[lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(2) > a,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-upi > div:nth-of-type(2) > a,
+  html[lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(2) > a,
+  html[data-lang="ur"] .payment-modal-card .payment-tab-bank > div:nth-of-type(2) > a {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Donate Page Step 2 Submit Button (Match Step 1 Button Size — Urdu Tablet Only) */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(2):not([id]) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(4) > button:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(2):not([id]) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(4) > button:nth-of-type(1) {
+    width: 100% !important;
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+  }
+
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(2):not([id]) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(4) > button:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section:nth-of-type(2):not([id]) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(4) > button:nth-of-type(1) > span:nth-of-type(1) {
+    font-size: 25px !important;
+    font-family: 'Noto Nastaliq Urdu', serif !important;
+    margin-top: 0px !important;
+  }
+
+  /* ========================================================================= */
+  /* --- Focus Mode: Contact Page Urdu & Hindi Tablet Only (580px to 1024px) --- */
+  /* ========================================================================= */
+
+  /* CSS selector 1: Contact Hero Action Link 2 Span */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#contact-hero:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > a:nth-of-type(2) > span:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#contact-hero:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > a:nth-of-type(2) > span:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#contact-hero:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > a:nth-of-type(2) > span:nth-of-type(1),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#contact-hero:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > a:nth-of-type(2) > span:nth-of-type(1) {
+    font-size: 15px !important;
+  }
+
+  /* CSS selector 2: Contact Hero Action Link 1 Span */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#contact-hero:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > a:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#contact-hero:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > a:nth-of-type(1) > span:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#contact-hero:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > a:nth-of-type(1) > span:nth-of-type(1),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#contact-hero:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > a:nth-of-type(1) > span:nth-of-type(1) {
+    font-size: 23px !important;
+  }
+
+  /* CSS selector 3: Contact Hero Action Link 3 Span */
+  html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#contact-hero:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > a:nth-of-type(3) > span:nth-of-type(1),
+  html[data-lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#contact-hero:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > a:nth-of-type(3) > span:nth-of-type(1),
+  html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#contact-hero:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > a:nth-of-type(3) > span:nth-of-type(1),
+  html[data-lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > section#contact-hero:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > a:nth-of-type(3) > span:nth-of-type(1) {
+    font-size: 16px !important;
+  }
+}
+
+
 

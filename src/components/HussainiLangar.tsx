@@ -313,6 +313,18 @@ export function HussainiLangar() {
                   <span className="block whitespace-normal md:whitespace-nowrap">Due to unavoidable<br className="md:hidden" /> circumstances,</span>
                   <span className="block whitespace-normal md:whitespace-nowrap">this noble service was<br className="md:hidden" /> discontinued in 2016.</span>
                 </>
+              ) : language === 'ur' ? (
+                <>
+                  ناگزیر حالات کی وجہ سے،{' '}
+                  <br className="langar-ur-tablet-br" />
+                  یہ عظیم خدمت 2016 میں موقوف کر دی گئی۔
+                </>
+              ) : language === 'hi' ? (
+                <>
+                  अपरिहार्य परिस्थितियों के कारण,{' '}
+                  <br className="langar-hi-tablet-br" />
+                  यह नेक सेवा 2016 में बंद कर दी गई थी।
+                </>
               ) : (
                 lt.discontinued
               )}

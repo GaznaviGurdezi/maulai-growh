@@ -1434,7 +1434,7 @@ export function DonationPage() {
 
                     {/* UPI QR & App Instant Payment */}
                     {activePayTab === 'upi' && (
-                      <div className="space-y-5">
+                      <div className="payment-tab-upi space-y-5">
                         <div className="bg-black/60 border border-brand-gold/25 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-5">
                           <div className="bg-white p-2.5 rounded-xl border-2 border-brand-gold/40 shrink-0 shadow-lg">
                             <img
@@ -1525,7 +1525,7 @@ export function DonationPage() {
 
                     {/* Direct Bank Transfer (IMPS / NEFT / RTGS) */}
                     {activePayTab === 'bank' && (
-                      <div className="space-y-5">
+                      <div className="payment-tab-bank space-y-5">
                         <div className="bg-black/60 border border-brand-gold/25 rounded-2xl p-4 sm:p-5 space-y-3">
                           <h4 className="text-white font-bold text-sm sm:text-base border-b border-white/10 pb-2.5">
                             {dt.bankDetailsTitle}

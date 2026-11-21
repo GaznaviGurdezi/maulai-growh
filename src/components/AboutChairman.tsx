@@ -4,36 +4,36 @@ import { useLanguage } from "../context/LanguageContext";
 
 const translations = {
   en: {
-    chairman: "Chairman",
+    chairman: "Chief Patron",
     subTitle: "Maulai Growh Foundation",
     titleStart: "Continuing an ",
     titleHighlight: "850-Year Legacy",
     titleEnd: "of Khidmat",
-    p1: <><strong className="text-white font-normal">Syed Gous Gaznavi Gurdezi</strong>, Chairman of Maulai Growh Foundation, belongs to the revered lineage of Hazrat Khwaja Syed Fakhruddin Gurdezi (R.A.), the devoted Khadim-e-Khas of Hazrat Khwaja Moinuddin Hasan Chishti (A.S.) at Ajmer Sharif.</>,
+    p1: <><strong className="text-white font-normal">Syed Gous Gaznavi Gurdezi</strong>, Chief Patron of Maulai Growh Foundation, belongs to the revered lineage of Hazrat Khwaja Syed Fakhruddin Gurdezi (R.A.), the devoted Khadim-e-Khas of Hazrat Khwaja Moinuddin Hasan Chishti (A.S.) at Ajmer Sharif.</>,
     p2: "For more than 850 years, this blessed family has continued the sacred responsibility of serving the Holy Dargah with humility, devotion, and unwavering commitment. As descendants of Hazrat Khwaja Syed Fakhruddin Gurdezi (R.A.), they have faithfully preserved the timeless tradition of Khidmat established in the presence of Khwaja Garib Nawaz (A.S.).",
     p3: "Inspired by the noble teachings of Ahlul Bayt (A.S.)—compassion, justice, generosity, and service to humanity—Maulai Growh Foundation carries this spiritual heritage forward through humanitarian initiatives, education, healthcare, and community welfare, serving people with love, dignity, and sincerity.",
     learnMore: "Learn More",
     name: "Syed Gous Gaznavi Gurdezi"
   },
   ur: {
-    chairman: "چیئرمین",
+    chairman: "سرپرستِ اعلیٰ",
     subTitle: "مولائی گروہ فاؤنڈیشن",
     titleStart: "خدمت کی ",
     titleHighlight: "850 سالہ وراثت",
     titleEnd: "کا تسلسل",
-    p1: <><strong className="text-white font-normal">سید غوث غزنوی گردیزی</strong>، جو مولائی گروہ فاؤنڈیشن کے چیئرمین ہیں، کا تعلق حضرت خواجہ سید فخر الدین گردیزی (رح) کے معزز خانوادے سے ہے، جو اجمیر شریف میں حضرت خواجہ معین الدین حسن چشتی (ع) کے خادمِ خاص تھے۔</>,
+    p1: <><strong className="text-white font-normal">سید غوث غزنوی گردیزی</strong>، جو مولائی گروہ فاؤنڈیشن کے سرپرستِ اعلیٰ ہیں، کا تعلق حضرت خواجہ سید فخر الدین گردیزی (رح) کے معزز خانوادے سے ہے، جو اجمیر شریف میں حضرت خواجہ معین الدین حسن چشتی (ع) کے خادمِ خاص تھے۔</>,
     p2: "850 سے زائد سالوں سے، یہ بابرکت خاندان عاجزی، عقیدت اور غیر متزلزل عزم کے ساتھ درگاہ مقدسہ کی خدمت کی مقدس ذمہ داری نبھا رہا ہے۔ حضرت خواجہ سید فخر الدین گردیزی (رح) کی اولاد ہونے کے ناطے، انہوں نے خدمت کی اس لازوال روایت کو ایمانداری سے محفوظ رکھا ہے جو خواجہ غریب نواز (ع) کی موجودگی میں قائم ہوئی تھی۔",
     p3: "اہل بیت (ع) کی اعلیٰ تعلیمات—ہمدردی، انصاف، سخاوت، اور انسانیت کی خدمت—سے متاثر ہوکر، مولائی گروہ فاؤنڈیشن اس روحانی ورثے کو انسانی ہمدردی کے اقدامات، تعلیم، صحت عامہ، اور کمیونٹی کی فلاح و بہبود کے ذریعے آگے بڑھا رہی ہے، اور محبت، وقار اور خلوص کے ساتھ لوگوں کی خدمت کر رہی ہے۔",
     learnMore: "مزید جانیں",
     name: "سید غوث غزنوی گردیزی"
   },
   hi: {
-    chairman: "अध्यक्ष",
+    chairman: "मुख्य संरक्षक",
     subTitle: "मौलाई ग्रोह फाउंडेशन",
     titleStart: "खिदमत की ",
     titleHighlight: "850 साल की विरासत",
     titleEnd: "को आगे बढ़ाना",
-    p1: <><strong className="text-white font-normal">सैयद गौस गज़नवी गुर्देज़ी</strong>, मौलाई ग्रोह फाउंडेशन के अध्यक्ष हैं। वह हज़रत ख्वाजा सैयद फखरुद्दीन गुर्देज़ी (र.अ.) के श्रद्धेय वंश से संबंधित हैं, जो अजमेर शरीफ में हज़रत ख्वाजा मोइनुद्दीन हसन चिश्ती (अ.स.) के समर्पित खादिम-ए-खास थे।</>,
+    p1: <><strong className="text-white font-normal">सैयद गौस गज़नवी गुर्देज़ी</strong>, मौलाई ग्रोह फाउंडेशन के मुख्य संरक्षक हैं। वह हज़रत ख्वाजा सैयद फखरुद्दीन गुर्देज़ी (र.अ.) के श्रद्धेय वंश से संबंधित हैं, जो अजमेर शरीफ में हज़रत ख्वाजा मोइनुद्दीन हसन चिश्ती (अ.स.) के समर्पित खादिम-ए-खास थे।</>,
     p2: "850 से अधिक वर्षों से, यह धन्य परिवार विनम्रता, भक्ति और अटूट प्रतिबद्धता के साथ पवित्र दरगाह की सेवा करने की पवित्र जिम्मेदारी निभा रहा है। हज़रत ख्वाजा सैयद फखरुद्दीन गुर्देज़ी (र.अ.) के वंशजों के रूप में, उन्होंने खिदमत की उस शाश्वत परंपरा को ईमानदारी से संरक्षित किया है जो ख्वाजा गरीब नवाज़ (अ.स.) की उपस्थिति में स्थापित की गई थी।",
     p3: "अहलुल बैत (अ.स.) की महान शिक्षाओं—करुणा, न्याय, उदारता और मानवता की सेवा—से प्रेरित होकर, मौलाई ग्रोह फाउंडेशन इस आध्यात्मिक विरासत को मानवीय पहलों, शिक्षा, स्वास्थ्य देखभाल और सामुदायिक कल्याण के माध्यम से आगे बढ़ा रहा है, और प्रेम, गरिमा और ईमानदारी के साथ लोगों की सेवा कर रहा है।",
     learnMore: "और जानें",

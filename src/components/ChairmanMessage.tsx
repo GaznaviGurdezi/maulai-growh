@@ -41,7 +41,7 @@ export function ChairmanMessage() {
             className="w-full md:w-auto md:shrink-0 flex flex-col items-center max-w-full overflow-hidden px-2"
           >
             <div className="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-[#d4af37]/50 shadow-[0_0_30px_rgba(212,175,55,0.2)] mb-6 bg-brand-black flex items-center justify-center shrink-0">
-              <img src="/chairman.png" alt="Chairman" className="w-full h-full object-cover object-top" />
+              <img src="/chairman.png" alt="Chief Patron" className="w-full h-full object-cover object-top" />
             </div>
             <h3 
               className={`${t.fontClassSerif} text-brand-gold text-center max-w-full w-full text-[48px] md:text-[36px] lg:text-[47px] leading-tight whitespace-pre-wrap`}

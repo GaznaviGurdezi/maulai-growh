@@ -26,6 +26,12 @@ export function LeadershipHeritage() {
       description: lt.l3Desc,
       image: "/chairman.png",
     },
+    {
+      title: lt.l4Title,
+      name: lt.l4Name,
+      description: lt.l4Desc,
+      image: "https://www.chishtiyasufifoundation.com/assets/img/team/team3.jpg",
+    },
   ];
 
   return (

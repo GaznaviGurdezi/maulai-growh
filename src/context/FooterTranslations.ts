@@ -17,7 +17,8 @@ export const footerTranslations = {
     linkAbout: "About Us",
     linkMission: "Our Mission",
     linkLeadership: "Leadership",
-    linkGallery: "Gallery"
+    linkGallery: "Gallery",
+    linkPrivacyPolicy: "Privacy Policy"
   },
   ur: {
     noOneHungry: "کوئی بھوکا نہیں سوئے گا۔",
@@ -37,7 +38,8 @@ export const footerTranslations = {
     linkAbout: "ہمارے بارے میں",
     linkMission: "ہمارا مشن",
     linkLeadership: "قیادت",
-    linkGallery: "گیلری"
+    linkGallery: "گیلری",
+    linkPrivacyPolicy: "پرائیویسی پالیسی"
   },
   hi: {
     noOneHungry: "कोई भूखा नहीं सोएगा।",
@@ -57,6 +59,7 @@ export const footerTranslations = {
     linkAbout: "हमारे बारे में",
     linkMission: "हमारा मिशन",
     linkLeadership: "नेतृत्व",
-    linkGallery: "गैलरी"
+    linkGallery: "गैलरी",
+    linkPrivacyPolicy: "गोपनीयता नीति"
   }
 };
