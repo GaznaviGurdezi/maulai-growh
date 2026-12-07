@@ -76,9 +76,9 @@ export const galleryFolders: GalleryFolder[] = [
       hi: "अजमेर शरीफ और खुद्दाम",
     },
     description: {
-      en: "Sacred moments from the blessed Dargah of Hazrat Khwaja Moinuddin Hasan Chishti (R.A.), Ajmer Sharif.",
-      ur: "حضرت خواجہ معین الدین حسن چشتی (رح) کی بارگاہِ اقدس، درگاہ اجمیر شریف کے روح پرور مناظر۔",
-      hi: "हज़रत ख्वाजा मोइनुद्दीन हसन चिश्ती (रह.) की दरगाह अजमेर शरीफ के पावन और आध्यात्मिक क्षण।",
+      en: "Sacred moments from the blessed Dargah of Hazrat Khwaja Moinuddin Hasan Chishti (A.S.), Ajmer Sharif.",
+      ur: "حضرت خواجہ معین الدین حسن چشتی (ع) کی بارگاہِ اقدس، درگاہ اجمیر شریف کے روح پرور مناظر۔",
+      hi: "हज़रत ख्वाजा मोइनुद्दीन हसन चिश्ती (अ.स.) की दरगाह अजमेर शरीफ के पावन और आध्यात्मिक क्षण।",
     },
   },
   {
@@ -164,7 +164,7 @@ export const galleryItemsData: Record<string, GalleryItem[]> = {
     },
     {
       id: 35,
-      src: "https://www.chishtiyasufifoundation.com/assets/img/team/langar2.jpg",
+      src: "/langar2.jpg",
       caption: {
         en: "Hussaini Langar preparation",
         ur: "حسینی لنگر کی تیاری کے مناظر",
@@ -173,7 +173,7 @@ export const galleryItemsData: Record<string, GalleryItem[]> = {
     },
     {
       id: 36,
-      src: "https://www.chishtiyasufifoundation.com/assets/img/team/langar1.jpg",
+      src: "/langar1.jpg",
       caption: {
         en: "Blessed gathering at Hussaini Langar",
         ur: "حسینی لنگر کا روح پرور اور مبارک منظر",
@@ -462,9 +462,9 @@ export const galleryItemsData: Record<string, GalleryItem[]> = {
       id: 64,
       src: "https://chishtiyasufifoundation.com/assets/img/deg/deg1.jpg",
       caption: {
-        en: "Sacred Deg at Dargah Hazrat Khwaja Garib Nawaz (R.A.)",
-        ur: "درگاہ حضرت خواجہ غریب نواز (رح) کی مقدس دیگ",
-        hi: "दरगाह हज़रत ख्वाजा गरीब नवाज़ (रह.) की पवित्र देग",
+        en: "Sacred Deg at Dargah Hazrat Khwaja Garib Nawaz (A.S.)",
+        ur: "درگاہ حضرت خواجہ غریب نواز (ع) کی مقدس دیگ",
+        hi: "दरगाह हज़रत ख्वाजा गरीब नवाज़ (अ.स.) की पवित्र देग",
       },
     },
   ],

@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
 
-function spaFallbackPlugin(): Plugin {
+function spaFallbackPlugin(isSsrBuild: boolean): Plugin {
   const rewriteSpaRequest = (
     req: {method?: string; url?: string; headers?: {accept?: string}},
     _res: unknown,
@@ -48,7 +48,9 @@ function spaFallbackPlugin(): Plugin {
       server.middlewares.use(rewriteSpaRequest);
     },
     generateBundle() {
-      // Emit Netlify Function API routes first (forced), then SPA fallback into dist/_redirects
+      if (isSsrBuild) return;
+      // Emit Netlify Function API routes first (forced), then proper 404 fallback
+      // (all valid routes have static pre-rendered .html files in dist/)
       this.emitFile({
         type: 'asset',
         fileName: '_redirects',
@@ -56,7 +58,7 @@ function spaFallbackPlugin(): Plugin {
           '/api/donations/config /.netlify/functions/donations-config 200!',
           '/api/razorpay/create-order /.netlify/functions/razorpay-create-order 200!',
           '/api/razorpay/verify /.netlify/functions/razorpay-verify 200!',
-          '/* /index.html 200',
+          '/* /404.html 404',
           '',
         ].join('\n'),
       });
@@ -64,10 +66,10 @@ function spaFallbackPlugin(): Plugin {
   };
 }
 
-export default defineConfig(() => {
+export default defineConfig(({ isSsrBuild }) => {
   return {
     appType: 'spa' as const,
-    plugins: [react(), tailwindcss(), spaFallbackPlugin()],
+    plugins: [react(), tailwindcss(), spaFallbackPlugin(Boolean(isSsrBuild))],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

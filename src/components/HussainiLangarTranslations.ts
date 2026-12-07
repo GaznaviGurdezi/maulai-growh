@@ -2,7 +2,7 @@ export const langarTranslations = {
   en: {
     title: "Hussaini Langar",
     intro: "The Hussaini Langar was a noble humanitarian initiative organized every year on 8th, 9th, and 10th Muharram at the blessed Dargah of Khwaja Moinuddin Chishti (A.S.), Ajmer Sharif.",
-    founder: "This Langar was founded by Syed Yasir Hussain Gurdezi in 2002 with the intention of serving the lovers of Ahlul Bayt (A.S.) and the devotees of Khwaja Garib Nawaz (A.S.).",
+    founder: "This Langar was founded in 2002 by Syed Yasir Hussain Gurdezi, President of Maulai Growh Foundation, with the noble intention of serving the lovers of Ahlul Bayt (A.S.) and the devotees of Khwaja Garib Nawaz (A.S.).",
     stats1: "Every year, the Hussaini Langar served more than 10,000 devotees during the sacred days of 8th, 9th, and 10th Muharram at the blessed Dargah of Khwaja Moinuddin Chishti (R.A.), Ajmer Sharif. With a well-organized arrangement, nearly 3,000 devotees could be seated and served at one time, making it one of the largest Langar gatherings of its kind. The entire operation was supported by a dedicated team of over 50 volunteers, who worked tirelessly to ensure that every guest was welcomed and served with dignity, care, and respect.",
     stats2: "The Langar featured traditional Nahari, prepared in 30 large Degs (cauldrons), accompanied by freshly baked Tandoori Rotis made on-site throughout the event. Every meal reflected the spirit of generosity, compassion, and selfless service inspired by the teachings of Ahlul Bayt (A.S.) and the timeless legacy of Khwaja Garib Nawaz (R.A.), leaving thousands of pilgrims with both physical nourishment and a memorable experience of hospitality.",
     food: "",
@@ -46,7 +46,7 @@ export const langarTranslations = {
   ur: {
     title: "حسینی لنگر",
     intro: "حسینی لنگر ایک عظیم فلاحی اقدام تھا جو ہر سال 8، 9 اور 10 محرم کو اجمیر شریف میں خواجہ معین الدین چشتی (ع) کی مبارک درگاہ پر منعقد کیا جاتا تھا۔",
-    founder: "یہ لنگر سید یاسر حسین گردیزی نے 2002 میں اہل بیت (ع) کے چاہنے والوں اور خواجہ غریب نواز (ع) کے عقیدت مندوں کی خدمت کے ارادے سے شروع کیا تھا۔",
+    founder: "یہ لنگر 2002 میں مولائی گروہ فاؤنڈیشن کے صدر سید یاسر حسین گردیزی نے اہل بیت (ع) کے چاہنے والوں اور خواجہ غریب نواز (ع) کے عقیدت مندوں کی خدمت کے نیک ارادے سے شروع کیا تھا۔",
     stats1: "ہر سال 8، 9 اور 10 محرم کے مقدس ایام میں، حسینی لنگر نے درگاہ حضرت خواجہ معین الدین حسن چشتی (ر.ا)، اجمیر شریف میں 10,000 سے زائد عقیدت مندوں کی خدمت کی۔ ایک ہی وقت میں تقریباً 3,000 زائرین کے بیٹھنے کے انتظامات کے ساتھ، یہ لنگر اپنی نوعیت کے سب سے بڑے سماجی کھانوں میں سے ایک بن گیا۔ یہ پورا انتظام 50 سے زائد رضاکاروں کی ایک سرشار ٹیم کے ذریعے چلایا جاتا تھا، جنہوں نے دن رات محنت کی تاکہ ہر مہمان کا استقبال اور خدمت پورے وقار، دیکھ بھال اور احترام کے ساتھ کی جا سکے۔",
     stats2: "اس لنگر میں روایتی نہاری شامل تھی، جسے 30 بڑی دیگوں میں تیار کیا جاتا تھا، اور اسے تازہ تندوری روٹیوں کے ساتھ پیش کیا جاتا تھا جو پوری تقریب کے دوران وہیں تیار کی جاتی تھیں۔ ہر کھانا سخاوت، ہمدردی، اور بے لوث خدمت کے اس جذبے کی عکاسی کرتا تھا جو اہل بیت (ع) کی تعلیمات اور خواجہ غریب نواز (ر.ا) کی لازوال وراثت سے متاثر تھا، جس نے ہزاروں زائرین کو جسمانی غذائیت کے ساتھ ساتھ مہمان نوازی کا ایک یادگار تجربہ بھی فراہم کیا۔",
     food: "",
@@ -89,7 +89,7 @@ export const langarTranslations = {
   hi: {
     title: "हुसैनी लंगर",
     intro: "हुसैनी लंगर एक नेक मानवीय पहल थी जो हर साल 8, 9 और 10 मुहर्रम को अजमेर शरीफ में ख्वाजा मोइनुद्दीन चिश्ती (अ.स.) की मुबारक दरगाह पर आयोजित की जाती थी।",
-    founder: "इस लंगर की स्थापना सैयद यासिर हुसैन गुरदेज़ी ने 2002 में अहलुल बैत (अ.स.) के प्रेमियों और ख्वाजा गरीब नवाज़ (अ.स.) के भक्तों की सेवा करने के इरादे से की थी।",
+    founder: "इस लंगर की स्थापना 2002 में मौलाई ग्रोह फाउंडेशन के अध्यक्ष सैयद यासिर हुसैन गुरदेज़ी द्वारा अहलुल बैत (अ.स.) के प्रेमियों और ख्वाजा गरीब नवाज़ (अ.स.) के भक्तों की सेवा के नेक उद्देश्य से की गई थी।",
     stats1: "हर साल 8, 9 और 10 मुहर्रम के पवित्र दिनों के दौरान, हुसैनी लंगर ने अजमेर शरीफ में दरगाह हज़रत ख्वाजा मोइनुद्दीन चिश्ती (र.अ.) में 10,000 से अधिक भक्तों की सेवा की। एक बार में लगभग 3,000 भक्तों के बैठने की सुव्यवस्थित व्यवस्था के साथ, यह लंगर अपने प्रकार के सबसे बड़े सम्मेलनों में से एक बन गया। यह पूरा संचालन 50 से अधिक समर्पित स्वयंसेवकों की एक टीम द्वारा समर्थित था, जिन्होंने अथक प्रयास किया ताकि यह सुनिश्चित किया जा सके कि हर अतिथि का स्वागत और सेवा पूरी गरिमा, देखभाल और सम्मान के साथ की जाए।",
     stats2: "इस लंगर में पारंपरिक नहारी शामिल थी, जिसे 30 बड़ी देगों में तैयार किया जाता था, और पूरे आयोजन के दौरान साइट पर ही बनाई जाने वाली ताज़ा तंदूरी रोटियों के साथ परोसा जाता था। हर भोजन उदारता, करुणा और निस्वार्थ सेवा की भावना को दर्शाता था, जो अहलुल बैत (अ.स.) की शिक्षाओं और ख्वाजा गरीब नवाज़ (र.अ.) की शाश्वत विरासत से प्रेरित था, जिसने हजारों तीर्थयात्रियों को शारीरिक पोषण के साथ-साथ आतिथ्य का एक यादगार अनुभव प्रदान किया।",
     food: "",

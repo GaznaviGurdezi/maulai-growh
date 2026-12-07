@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /uploads/
+Disallow: /shahi-deg-admin
+Disallow: /hussaini-langar-admin
 
-Sitemap: https://ais-pre-jxsvygnkm7fljwqtgncz6f-473619421175.asia-east1.run.app/sitemap.xml
+Sitemap: https://maulaigrowhfoundation.com/sitemap.xml

@@ -3,20 +3,28 @@ import { Phone, MapPin, Mail, Globe, Heart, ChevronRight, Instagram, Youtube, Ar
 import { useLanguage } from "../context/LanguageContext";
 import { footerTranslations } from "../context/FooterTranslations";
 import { Link } from "react-router-dom";
+import { LocalQrImage } from "./LocalQrCode";
 
 export function ContactFooter() {
   const { t, language } = useLanguage();
   const ft = footerTranslations[language];
   const isHindi = language === 'hi';
   const isUrdu = language === 'ur';
+  const termsLabel = isUrdu
+    ? 'شرائط و ریفنڈ پالیسی'
+    : isHindi
+      ? 'नियम एवं रिफंड नीति'
+      : 'Terms & Refund Policy';
 
   const quickLinks = [
-    { name: ft.linkHome, path: '' },
-    { name: ft.linkAbout, path: 'about' },
-    { name: ft.linkMission, path: 'about#mission' },
-    { name: ft.linkLeadership, path: 'leadership' },
-    { name: ft.linkGallery, path: 'gallery' },
-    { name: ft.linkPrivacyPolicy, path: 'privacy-policy' },
+    { name: ft.linkHome, path: '/' },
+    { name: ft.linkAbout, path: '/about' },
+    { name: ft.linkMission, path: '/mission' },
+    { name: isUrdu ? 'حسینی لنگر' : isHindi ? 'हुसैनी लंगर' : 'Hussaini Langar', path: '/langar' },
+    { name: isUrdu ? 'مقدس دیگیں' : isHindi ? 'पवित्र देग व नियाज़' : 'Deg & Niyaz Services', path: '/activities' },
+    { name: ft.linkLeadership, path: '/leadership' },
+    { name: ft.linkGallery, path: '/gallery' },
+    { name: isUrdu ? 'رابطہ کریں' : isHindi ? 'संपर्क करें' : 'Contact Us', path: '/contact' },
   ];
 
   return (
@@ -25,40 +33,86 @@ export function ContactFooter() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-30">
         
         {/* Main Highlight Message */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto mb-8 pb-8 border-b border-brand-gold/20"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          dir={isUrdu ? "rtl" : "ltr"}
+          className="relative max-w-4xl mx-auto mb-10 sm:mb-12 lg:mb-14 overflow-hidden rounded-2xl border border-[#d4af37]/30 bg-gradient-to-b from-[#130f09] via-[#0a0805] to-[#060503] px-5 py-5 sm:px-8 sm:py-6 lg:px-10 lg:py-7 text-center shadow-[0_20px_50px_-24px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(243,229,171,0.14)]"
         >
-          <div className="flex justify-center mb-4">
-            <Heart className="text-[#991b1b]" size={28} fill="currentColor" />
+          {/* Ambient gold crest glow & subtle hairline highlights */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-36 w-64 sm:w-80 lg:w-96 rounded-full bg-[#d4af37]/[0.09] blur-3xl"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[1px] w-2/3 sm:w-1/2 bg-gradient-to-r from-transparent via-[#d4af37]/80 to-transparent"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[1px] w-1/2 sm:w-1/3 bg-gradient-to-r from-transparent via-[#d4af37]/40 to-transparent"
+          />
+
+          {/* Subtle inner architectural corner ornaments */}
+          <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 sm:w-3.5 sm:h-3.5 border-t border-l border-[#d4af37]/45" />
+          <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 sm:w-3.5 sm:h-3.5 border-t border-r border-[#d4af37]/45" />
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 w-3 h-3 sm:w-3.5 sm:h-3.5 border-b border-l border-[#d4af37]/45" />
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 w-3 h-3 sm:w-3.5 sm:h-3.5 border-b border-r border-[#d4af37]/45" />
+
+          {/* Compact Header Emblem & Kicker */}
+          <div className="relative z-10 flex flex-col items-center mb-3.5 sm:mb-4">
+            <div className="flex items-center justify-center gap-3 w-full max-w-[200px] sm:max-w-[260px] mb-2.5">
+              <span aria-hidden="true" className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#d4af37]/35 to-[#d4af37]/75" />
+              <div className="relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 shrink-0">
+                <span aria-hidden="true" className="absolute inset-0 rotate-45 rounded-[2px] border border-[#d4af37]/55 bg-[#0e0a05] shadow-[0_0_16px_rgba(212,175,55,0.2)]" />
+                <Heart className="relative z-10 text-[#b91c1c]" size={13} fill="currentColor" />
+              </div>
+              <span aria-hidden="true" className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#d4af37]/35 to-[#d4af37]/75" />
+            </div>
+
+            <p
+              className={`text-[#e4c362] font-semibold ${
+                isUrdu
+                  ? 'font-["Noto_Naskh_Arabic","Noto_Nastaliq_Urdu",serif] text-[14px] sm:text-[15px] lg:text-[16px] tracking-normal leading-[1.7]'
+                  : isHindi
+                  ? 'font-sans text-[12.5px] sm:text-[13.5px] lg:text-[14px] tracking-normal leading-snug'
+                  : 'font-serif text-[10.5px] sm:text-[11.5px] lg:text-[12px] uppercase tracking-[0.26em]'
+              }`}
+            >
+              {isUrdu ? "ہمارا مقدس عہد" : isHindi ? "हमारा पावन संकल्प" : "Our Sacred Pledge"}
+            </p>
           </div>
-          <h2 
-            className={`text-white font-medium tracking-wide uppercase ${isHindi ? 'font-hindi text-[13.5px] sm:text-[20px] md:text-[24px] lg:text-[28px] leading-relaxed md:leading-[40px]' : 'text-[13px] sm:text-[19px] md:text-[22px] lg:text-[26px] leading-tight md:leading-[26px] lg:leading-[34px] font-sans'}`}
+
+          {/* All Three Pledge Lines Inside One Compact Box */}
+          <div
+            className={`relative z-10 flex flex-col items-center text-[#f6f0e2] ${
+              isUrdu
+                ? 'space-y-1 sm:space-y-1.5 font-["Jameel_Noori_Nastaleeq","Noto_Naskh_Arabic",serif] text-[20px] sm:text-[22px] lg:text-[25px] leading-[1.9] tracking-normal font-normal'
+                : isHindi
+                ? 'space-y-1.5 sm:space-y-2 font-sans text-[14.5px] sm:text-[16px] lg:text-[17.5px] leading-[1.55] tracking-normal font-medium'
+                : 'space-y-1 sm:space-y-1.5 font-sans text-[15px] sm:text-[16.5px] lg:text-[18.5px] leading-[1.5] tracking-[0.005em] font-medium'
+            }`}
           >
-            <span 
-              className={`text-brand-gold/90 ${isHindi ? 'text-[13.5px] sm:text-[20px] md:text-[24px] lg:text-[28px] leading-relaxed md:leading-[40px]' : 'text-[14px] md:text-[16px] lg:text-[22px] leading-tight md:leading-[21px] lg:leading-[30px]'}`}
-            >
-              {ft.noOneHungry}
-            </span>
-            <br className="hidden md:block" />
-            <span 
-              className={`text-white mt-1 md:mt-2 lg:mt-3 block ${isHindi ? 'text-[13.5px] sm:text-[20px] md:text-[24px] lg:text-[28px] leading-relaxed md:leading-[40px]' : 'text-[14px] md:text-[16px] lg:text-[22px] leading-tight md:leading-[18px] lg:leading-[28px]'}`}
-            >
-              {ft.everyChildLearns}
-            </span>
-            <span 
-              className={`text-[#991b1b] mt-1 md:mt-2 lg:mt-3 block ${isHindi ? 'text-[13.5px] sm:text-[20px] md:text-[24px] lg:text-[28px] leading-relaxed md:leading-[40px]' : 'text-[14px] md:text-[16px] lg:text-[22px] leading-tight md:leading-[23px] lg:leading-[32px]'}`}
-            >
-              {ft.healthcareAll}
-            </span>
-          </h2>
+            <p className="text-balance">{ft.noOneHungry}</p>
+            <p className="text-balance">{ft.everyChildLearns}</p>
+            <p className="text-balance">{ft.healthcareAll}</p>
+          </div>
+
+          {/* Compact Ornamental Bottom Divider */}
+          <div aria-hidden="true" className="relative z-10 mt-4 sm:mt-4.5 flex items-center justify-center gap-2">
+            <span className="h-[1px] w-10 sm:w-12 bg-gradient-to-r from-transparent to-[#d4af37]/55" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-[#991b1b] ring-1 ring-[#d4af37]/45" />
+            <span className="h-[1px] w-10 sm:w-12 bg-gradient-to-l from-transparent to-[#d4af37]/55" />
+          </div>
         </motion.div>
 
         {/* 4 Column Layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+        <div
+          dir={isUrdu ? "rtl" : "ltr"}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 xl:gap-10 mb-12 items-start"
+        >
           
           {/* Column 1: About Maulai Growh Foundation */}
           <motion.div
@@ -66,11 +120,11 @@ export function ContactFooter() {
              whileInView={{ opacity: 1, y: 0 }}
              viewport={{ once: true }}
              transition={{ duration: 0.8, delay: 0.1 }}
-             className="flex flex-col lg:col-span-2 w-full pr-0 lg:pr-8"
+             className={`flex flex-col lg:col-span-2 w-full ${isUrdu ? 'pl-0 lg:pl-8' : 'pr-0 lg:pr-8'}`}
           >
             <div className="flex items-center gap-4 mb-5 w-full">
               <div className="w-14 h-14 rounded-full border border-brand-gold/50 flex items-center justify-center p-1.5 bg-black shrink-0 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-                <img src="/logo.png" alt="Logo" className="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(212,175,55,0.5)]" />
+                <img src="/logo.png" alt="Maulai Growh Foundation Ajmer Sharif Emblem" loading="lazy" decoding="async" className="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(212,175,55,0.5)]" />
               </div>
               <h3 className="text-brand-gold font-serif text-[17px] sm:text-[20px] uppercase tracking-widest font-bold leading-tight flex-1">
                 {ft.foundationName}
@@ -89,15 +143,14 @@ export function ContactFooter() {
              transition={{ duration: 0.8, delay: 0.2 }}
              className="flex flex-col"
           >
-            <h3 className="text-white font-serif text-[16px] md:text-[17px] uppercase tracking-widest mb-6 relative inline-block">
+            <h3 className="text-white font-serif text-[16px] md:text-[17px] uppercase tracking-widest mb-6 relative inline-block self-start">
               {ft.quickLinks}
-              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-brand-gold"></span>
+              <span className={`absolute -bottom-2 ${isUrdu ? 'right-0' : 'left-0'} w-12 h-0.5 bg-brand-gold`}></span>
             </h3>
             <ul className="space-y-3">
               {quickLinks.map((link, idx) => (
                 <li key={idx}>
                   <Link
-                    reloadDocument
                     to={link.path}
                     className="group flex items-center text-gray-300 hover:text-brand-gold transition-all duration-300"
                     onClick={() => {
@@ -106,7 +159,14 @@ export function ContactFooter() {
                       }
                     }}
                   >
-                    <ChevronRight size={16} className="text-brand-gold/50 group-hover:text-brand-gold transition-all duration-300 mr-2 transform group-hover:translate-x-1" />
+                    <ChevronRight
+                      size={16}
+                      className={`text-brand-gold/50 group-hover:text-brand-gold transition-all duration-300 shrink-0 transform ${
+                        isUrdu
+                          ? 'ml-2 rotate-180 group-hover:-translate-x-1'
+                          : 'mr-2 group-hover:translate-x-1'
+                      }`}
+                    />
                     <span className="uppercase text-[13px] md:text-[14px] tracking-widest">{link.name}</span>
                   </Link>
                 </li>
@@ -122,19 +182,20 @@ export function ContactFooter() {
              transition={{ duration: 0.8, delay: 0.3 }}
              className="flex flex-col items-start"
           >
-             <h3 className="text-white font-serif text-[16px] md:text-[17px] uppercase tracking-widest mb-6 relative inline-block">
+             <h3 className="text-white font-serif text-[16px] md:text-[17px] uppercase tracking-widest mb-6 relative inline-block self-start">
               {ft.supportHumanity}
-              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-brand-gold"></span>
+              <span className={`absolute -bottom-2 ${isUrdu ? 'right-0' : 'left-0'} w-12 h-0.5 bg-brand-gold`}></span>
             </h3>
             <Link to="/donate" className="bg-white/5 backdrop-blur-sm border border-brand-gold/20 p-4 rounded-xl flex flex-col items-center group hover:bg-white/10 transition-colors cursor-pointer shadow-[0_0_20px_rgba(212,175,55,0.05)] hover:shadow-[0_0_30px_rgba(212,175,55,0.15)] w-full max-w-[180px]">
                <div className="w-28 h-28 bg-white p-2 border border-brand-gold/30 rounded-lg mb-3">
-                 <img 
-                   src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=syedgggurdezi@okicici&pn=Shah%20Sufi%20Syed%20Gous%20Gaznavi%20Gurdezi" 
-                   alt="Donate QR Code" 
+                 <LocalQrImage
+                   value="upi://pay?pa=syedgggurdezi@okicici&pn=Shah%20Sufi%20Syed%20Gous%20Gaznavi%20Gurdezi"
+                   alt="UPI Donation QR Code for Maulai Growh Foundation Ajmer Sharif"
+                   size={150}
                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                  />
                </div>
-               <span className="text-brand-gold text-[11px] md:text-[12px] uppercase tracking-widest font-bold">
+               <span className="text-brand-gold text-[11px] md:text-[12px] uppercase tracking-widest font-bold text-center">
                  {isUrdu ? (
                    <>
                      <span className="md:hidden">اسکین کریں</span>
@@ -158,11 +219,11 @@ export function ContactFooter() {
              whileInView={{ opacity: 1, y: 0 }}
              viewport={{ once: true }}
              transition={{ duration: 0.8, delay: 0.4 }}
-             className="flex flex-col"
+             className="flex flex-col min-w-0"
           >
-            <h3 className="text-white font-serif text-[16px] md:text-[17px] uppercase tracking-widest mb-6 relative inline-block">
+            <h3 className="text-white font-serif text-[16px] md:text-[17px] uppercase tracking-widest mb-6 relative inline-block self-start">
               {ft.contactInfo}
-              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-brand-gold"></span>
+              <span className={`absolute -bottom-2 ${isUrdu ? 'right-0' : 'left-0'} w-12 h-0.5 bg-brand-gold`}></span>
             </h3>
             <div className="space-y-4">
               <div className="flex items-start gap-3 text-gray-300">
@@ -171,15 +232,15 @@ export function ContactFooter() {
               </div>
               <div className="flex items-center gap-3 text-gray-300">
                 <Phone className="text-[#991b1b] shrink-0" size={18} />
-                <span className="text-[13px] md:text-[14px]">+91 9680872049</span>
+                <a href="tel:+919680872049" dir="ltr" className="text-[13px] md:text-[14px] hover:text-brand-gold transition-colors">+91 9680872049</a>
               </div>
               <div className="flex items-center gap-3 text-gray-300">
                 <Mail className="text-[#991b1b] shrink-0" size={18} />
-                <span className="text-[13px] md:text-[14px]">info@maulaigrowh.org</span>
+                <a href="mailto:syedgggurdezi@gmail.com" dir="ltr" className="text-[13px] md:text-[14px] hover:text-brand-gold transition-colors break-all">syedgggurdezi@gmail.com</a>
               </div>
               <div className="flex items-center gap-3 text-gray-300">
                 <Globe className="text-[#991b1b] shrink-0" size={18} />
-                <span className="text-[13px] md:text-[14px]">www.maulaigrowh.org</span>
+                <a href="https://maulaigrowhfoundation.com/" dir="ltr" className="text-[13px] md:text-[14px] hover:text-brand-gold transition-colors break-all">maulaigrowhfoundation.com</a>
               </div>
             </div>
 
@@ -189,7 +250,7 @@ export function ContactFooter() {
               </p>
               <div className="flex flex-col gap-2.5">
                 <a
-                  href="https://www.instagram.com/maulai_growh?dmpr=aW94eHphMHdocGRm"
+                  href="https://www.instagram.com/maulai_growh"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram (@maulai_growh)"
@@ -207,7 +268,7 @@ export function ContactFooter() {
                 </a>
 
                 <a
-                  href="https://youtube.com/@maulai_growh?si=Sy0MDT9-LlRl2g-c"
+                  href="https://youtube.com/@maulai_growh"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="YouTube (@maulai_growh)"
@@ -232,21 +293,28 @@ export function ContactFooter() {
       </div>
 
       {/* Extreme Bottom Bar */}
-      <div className="relative z-30 bg-[#0a0a0a] border-t border-brand-gold/10 py-6 px-4">
+      <div className="mgf-footer-bottom-bar relative z-30 bg-[#0a0a0a] border-t border-brand-gold/10 py-6 px-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] md:text-[12px] font-sans tracking-wide">
           <div className="text-gray-500 text-center md:text-left flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1">
             <span>{ft.copyRight}</span>
             <span className="text-brand-gold/30">•</span>
             <Link
-              reloadDocument
-              to="privacy-policy"
+              to="/privacy-policy"
               className="text-gray-400 hover:text-brand-gold underline underline-offset-4 transition-colors"
               onClick={() => window.scrollTo(0, 0)}
             >
               {ft.linkPrivacyPolicy}
             </Link>
+            <span className="text-brand-gold/30">•</span>
+            <Link
+              to="/terms-and-refund-policy"
+              className="text-gray-400 hover:text-brand-gold underline underline-offset-4 transition-colors"
+              onClick={() => window.scrollTo(0, 0)}
+            >
+              {termsLabel}
+            </Link>
           </div>
-          <div className="text-brand-gold/70 text-center tracking-widest uppercase">
+          <div dir="ltr" className="text-brand-gold/85 text-center tracking-widest uppercase leading-relaxed">
             {ft.designedFor}
           </div>
           <div className="text-gray-500 text-center md:text-right hidden lg:block">

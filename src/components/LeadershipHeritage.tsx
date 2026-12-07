@@ -37,16 +37,16 @@ export function LeadershipHeritage() {
   return (
     <div className="w-full py-12 md:py-24 relative z-10 px-4 lg:px-8">
       <div className="text-center mb-12 md:mb-16">
-        <h3
+        <h2
           className={`${t.fontClassSerif} text-brand-gold mb-4 tracking-wide uppercase ${
             language === 'ur'
               ? 'text-[55px] md:text-[50px]'
               : 'text-[40px] md:text-[48px]'
           }`}
-          style={language === 'ur' ? { fontFamily: "Georgia, serif" } : undefined}
+          style={language === 'ur' ? { fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : undefined}
         >
           {lt.title}
-        </h3>
+        </h2>
         <div className="flex justify-center mb-6">
           <div className="h-0.5 w-12 bg-brand-crimson"></div>
           <div className="h-0.5 w-3 bg-brand-gold ml-2"></div>
@@ -83,7 +83,9 @@ export function LeadershipHeritage() {
               {leader.image ? (
                 <img
                   src={leader.image}
-                  alt={leader.name}
+                  alt={`${leader.name} — Maulai Growh Foundation Ajmer Sharif`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
                 />
               ) : (

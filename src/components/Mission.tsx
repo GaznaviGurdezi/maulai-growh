@@ -44,7 +44,9 @@ export function Mission() {
             <div className="absolute inset-0 bg-gradient-to-br from-brand-black via-[#111111]/80 to-brand-black z-10"></div>
             <img 
               src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=2600" 
-              alt="Islamic Architecture" 
+              alt="Islamic heritage architecture representing Maulai Growh Foundation social welfare mission in Ajmer Sharif" 
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover opacity-[0.35] mix-blend-luminosity"
             />
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-10 mix-blend-screen z-10"></div>
@@ -96,7 +98,7 @@ export function Mission() {
                 title: mt2.v4Title,
                 text: mt2.v4Text,
                 icon: <HeartHandshake className="text-brand-gold" size={28} />,
-                image: "https://www.chishtiyasufifoundation.com/assets/img/team/langar1.jpg"
+                image: "/langar1.jpg"
               },
               {
                 title: mt2.v5Title,
@@ -120,7 +122,7 @@ export function Mission() {
               <div key={idx} className={`group flex flex-col lg:flex-row bg-[#111111] overflow-hidden rounded-2xl border border-white/5 hover:border-brand-gold/20 shadow-xl hover:shadow-[0_10px_40px_rgba(212,175,55,0.08)] transition-all duration-500 w-full ${idx % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
                 <div className="w-full lg:w-[45%] h-[250px] md:h-[320px] lg:h-auto lg:min-h-[350px] relative overflow-hidden">
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
-                  <img src={item.image} alt={item.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+                  <img src={item.image} alt={`${item.title} — Maulai Growh Foundation Ajmer`} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
                   <div className={`absolute shadow-[0_0_20px_rgba(0,0,0,0.8)] bottom-6 z-20 bg-brand-black/95 backdrop-blur-sm p-3 md:p-4 rounded-full border border-[rgba(212,175,55,0.3)] group-hover:border-brand-gold transition-colors duration-500 ${idx % 2 !== 0 ? 'right-6 lg:left-6 lg:right-auto' : 'left-6 lg:right-6 lg:left-auto'}`}>
                     {item.icon}
                   </div>
@@ -141,7 +143,7 @@ export function Mission() {
             ))}
           </div>
 
-          <div className="mt-24 relative px-6 py-12 md:p-16 rounded-[2.5rem] border border-brand-gold/20 bg-gradient-to-b from-[#151515] to-[#0a0a0a] shadow-[0_0_60px_rgba(212,175,55,0.08)] overflow-hidden flex flex-col items-center text-center w-full max-w-[1190px] mx-auto">
+          <div className="mt-16 md:mt-24 relative px-6 py-10 sm:px-10 sm:py-12 md:px-14 md:py-16 rounded-[2rem] md:rounded-[2.5rem] border border-brand-gold/20 bg-gradient-to-b from-[#151515] to-[#0a0a0a] shadow-[0_0_60px_rgba(212,175,55,0.08)] overflow-hidden flex flex-col items-center text-center w-full mx-auto">
              {/* Decorative Background */}
              <div className="absolute inset-0 z-0 pointer-events-none">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/60 to-transparent"></div>
@@ -153,28 +155,28 @@ export function Mission() {
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-[0.05] mix-blend-screen"></div>
              </div>
 
-             <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center">
-                <div className="flex items-center justify-center mb-8 gap-4">
+             <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
+                <div className="flex items-center justify-center mb-7 md:mb-8 gap-4 w-full">
                   <div className="w-16 md:w-32 h-[1px] bg-gradient-to-r from-transparent to-[#d4af37]/80"></div>
-                  <div className="w-12 h-12 rounded-full border border-[#d4af37]/30 flex items-center justify-center bg-[#d4af37]/5 shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+                  <div className="w-12 h-12 rounded-full border border-[#d4af37]/30 flex items-center justify-center bg-[#d4af37]/5 shadow-[0_0_15px_rgba(212,175,55,0.2)] shrink-0">
                     <HeartHandshake className="w-6 h-6 text-[#d4af37]" />
                   </div>
                   <div className="w-16 md:w-32 h-[1px] bg-gradient-to-l from-transparent to-[#d4af37]/80"></div>
                 </div>
 
-                <h3 className={`${t.fontClassSerif} text-[36px] md:text-[35px] text-brand-gold mb-8 uppercase tracking-widest font-bold drop-shadow-md leading-tight`}>{mt2.callTitle}</h3>
+                <h3 className={`${t.fontClassSerif} text-[30px] md:text-[35px] text-brand-gold mb-6 md:mb-8 uppercase tracking-widest font-bold drop-shadow-md leading-tight text-center w-full`}>{mt2.callTitle}</h3>
                 
-                <p className={`text-gray-300 text-[15px] ${language === 'ur' ? 'md:text-[20px] md:leading-[37.4px]' : 'md:text-[18px]'} leading-[1.8] md:leading-relaxed mb-6 ${t.fontClassSans} text-justify md:text-center font-light md:font-normal mx-auto px-2 md:px-0`}>{mt2.callP1}</p>
-                <p className={`text-gray-300 text-[15px] ${language === 'ur' ? 'md:text-[20px] md:leading-[37.4px]' : 'md:text-[18px]'} leading-[1.8] md:leading-relaxed mb-10 ${t.fontClassSans} text-justify md:text-center font-light md:font-normal mx-auto px-2 md:px-0`} style={{ width: '899px', maxWidth: '100%' }}>{mt2.callP2}</p>
-                <p className={`text-brand-gold/90 text-[16px] ${language === 'ur' ? 'md:text-[20px] md:leading-[37.4px]' : 'md:text-[18px]'} leading-relaxed italic mb-14 ${t.fontClassSerif} text-center mx-auto font-medium px-2 md:px-0`}>{mt2.callP3}</p>
+                <p className={`w-full max-w-3xl text-gray-300 text-[15px] ${language === 'ur' ? 'md:text-[20px] md:leading-[37.4px]' : 'md:text-[18px]'} leading-[1.8] md:leading-relaxed mb-5 md:mb-6 ${t.fontClassSans} text-center font-light md:font-normal mx-auto`}>{mt2.callP1}</p>
+                <p className={`w-full max-w-3xl text-gray-300 text-[15px] ${language === 'ur' ? 'md:text-[20px] md:leading-[37.4px]' : 'md:text-[18px]'} leading-[1.8] md:leading-relaxed mb-6 md:mb-8 ${t.fontClassSans} text-center font-light md:font-normal mx-auto`}>{mt2.callP2}</p>
+                <p className={`w-full max-w-3xl text-brand-gold/90 text-[16px] ${language === 'ur' ? 'md:text-[20px] md:leading-[37.4px]' : 'md:text-[18px]'} leading-relaxed italic mb-10 md:mb-12 ${t.fontClassSerif} text-center mx-auto font-medium`}>{mt2.callP3}</p>
                 
-                <div className="relative py-8 md:py-12 px-4 md:px-12 flex flex-col items-center justify-center bg-[#050505] rounded-3xl border border-brand-gold/10 shadow-[inset_0_0_40px_rgba(212,175,55,0.03)] group transition-all duration-500 hover:border-brand-gold/30 hover:shadow-[inset_0_0_60px_rgba(212,175,55,0.08)] w-full max-w-[717px]">
+                <div className="relative py-8 md:py-10 px-6 md:px-12 flex flex-col items-center justify-center bg-[#050505] rounded-3xl border border-brand-gold/15 shadow-[inset_0_0_40px_rgba(212,175,55,0.03)] group transition-all duration-500 hover:border-brand-gold/30 hover:shadow-[inset_0_0_60px_rgba(212,175,55,0.08)] w-full max-w-[720px] mx-auto">
                   {/* Magical Ornaments for Quote */}
                   <div className="absolute top-0 left-0 w-6 h-6 md:w-8 md:h-8 border-t border-l border-brand-gold/30 rounded-tl-2xl m-3 md:m-4 transition-all duration-500 group-hover:border-brand-gold/60 group-hover:w-12 group-hover:h-12" />
                   <div className="absolute bottom-0 right-0 w-6 h-6 md:w-8 md:h-8 border-b border-r border-brand-gold/30 rounded-br-2xl m-3 md:m-4 transition-all duration-500 group-hover:border-brand-gold/60 group-hover:w-12 group-hover:h-12" />
-                  <p className={`${t.fontClassSerif} text-[#d4af37] text-[18px] md:text-[25px] font-bold mb-4 drop-shadow-md text-center leading-snug md:leading-normal mt-2 md:mt-0`}>{mt2.quote}</p>
-                  <div className="h-[2px] w-16 md:w-24 bg-gradient-to-r from-transparent via-[#991b1b] to-transparent mb-5" />
-                  <p className={`text-gray-400 text-[9px] md:text-[15px] leading-snug md:leading-[21px] -mt-3 md:-mt-[22px] tracking-[0.1em] md:tracking-[0.25em] uppercase font-bold text-center ${t.fontClassSans} mb-2 md:mb-0`}>{mt2.quoteSub}</p>
+                  <p className={`${t.fontClassSerif} w-full text-[#d4af37] text-[18px] md:text-[25px] font-bold mb-0 drop-shadow-md text-center leading-snug md:leading-normal`}>{mt2.quote}</p>
+                  <div className="h-[2px] w-16 md:w-24 bg-gradient-to-r from-transparent via-[#991b1b] to-transparent my-4 mx-auto" />
+                  <p className={`w-full text-gray-400 text-[12px] md:text-[15px] leading-snug md:leading-relaxed mt-0 tracking-[0.1em] md:tracking-[0.2em] uppercase font-bold text-center ${t.fontClassSans}`}>{mt2.quoteSub}</p>
                 </div>
              </div>
           </div>

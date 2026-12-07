@@ -4,6 +4,8 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { navbarTranslations } from "../context/NavbarTranslations";
 import {
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Twitter,
   Facebook,
   Instagram,
@@ -23,6 +25,8 @@ export function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
+  const [isDonateDropdownOpen, setIsDonateDropdownOpen] = useState(false);
+  const [isMobileDonateOpen, setIsMobileDonateOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -48,10 +52,68 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const handleClickOutside = () => setOpenDropdown(null);
+    const handleClickOutside = () => {
+      setOpenDropdown(null);
+      setIsDonateDropdownOpen(false);
+    };
     document.addEventListener("click", handleClickOutside);
     return () => document.removeEventListener("click", handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    if (isScrolled) {
+      setIsDonateDropdownOpen(false);
+    }
+  }, [isScrolled]);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    setIsMobileDonateOpen(false);
+    setOpenDropdown(null);
+  }, [location.pathname]);
+
+  const donatePortalOptions = [
+    {
+      name:
+        language === "ur"
+          ? "حسینی لنگر فارم"
+          : language === "hi"
+          ? "हुसैनी लंगर फॉर्म"
+          : "Hussaini Langar Form",
+      subtitle:
+        language === "ur"
+          ? "10 محرم · اسپانسرشپ اور عطیہ"
+          : language === "hi"
+          ? "10 मुहर्रम · प्रायोजन एवं सहयोग"
+          : "10th Muharram · Sponsorship & Contribution",
+      href: "/hussaini-langar-portal",
+    },
+    {
+      name:
+        language === "ur"
+          ? "دیگ عطیہ فارم"
+          : language === "hi"
+          ? "देग दान फॉर्म"
+          : "Deg Donation Form",
+      subtitle:
+        language === "ur"
+          ? "مقدس دیگ نذر اور بکنگ"
+          : language === "hi"
+          ? "पवित्र देग नज़्र एवं बुकिंग"
+          : "Sacred Deg Nazar & Booking",
+      href: "/deg-booking",
+    },
+    {
+      name:
+        language === "ur"
+          ? "عمومی عطیہ"
+          : language === "hi"
+          ? "सामान्य दान"
+          : "General Donation",
+      subtitle: nt.navDonSub,
+      href: "/donate",
+    },
+  ];
 
   const isCurrentPath = (path?: string) => {
     if (path === undefined || path === "#") return false;
@@ -65,45 +127,70 @@ export function Navbar() {
       : "text-gray-300 hover:text-brand-gold";
   };
 
-  const navLinks = [
-    { name: nt.navHome, href: "" },
+  const isSectionActive = (item: { href: string; dropdown?: { href: string }[] }) => {
+    if (isCurrentPath(item.href)) return true;
+    if (item.dropdown) {
+      return item.dropdown.some((sub) => isCurrentPath(sub.href));
+    }
+    return false;
+  };
+
+  const navLinks: Array<{
+    name: string;
+    href: string;
+    dropdown?: Array<{ name: string; subtitle?: string; href: string }>;
+  }> = [
+    { name: nt.navHome, href: "/" },
     {
       name: nt.navAbout,
+      href: "/about",
       dropdown: [
-        { name: nt.navAboutSub1, href: "about" },
-        { name: nt.navAboutSub3, href: "leadership" },
-        { name: nt.navAboutSub4, href: "chishty" },
+        { name: nt.navAboutSub1, href: "/about" },
+        { name: nt.navAboutSub3, href: "/leadership" },
+        { name: nt.navAboutSub4, href: "/chishty" },
       ],
     },
     {
       name: nt.navActivities,
+      href: "/activities",
       dropdown: [
-        { name: nt.navActDegs, href: "activities" },
-        { name: nt.navAct1, href: "langar" },
+        { name: nt.navActDegs, href: "/activities" },
+        { name: nt.navAct1, href: "/langar" },
       ],
     },
 
     {
       name: nt.navGallery,
-      href: "gallery",
+      href: "/gallery",
     },
     {
       name: nt.navDonations,
-      dropdown: [{ name: nt.navDonSub, href: "donate" }],
+      href: "/donate",
+      dropdown: donatePortalOptions.map((opt) => ({
+        name: opt.name,
+        subtitle: opt.subtitle,
+        href: opt.href,
+      })),
     },
 
-    { name: nt.navContact, href: "contact" },
+    { name: nt.navContact, href: "/contact" },
   ];
 
   // Flat array of links for search
-  const allLinks = navLinks.flatMap((link) => [
-    ...(link.href !== undefined ? [{ name: link.name, href: link.href }] : []),
-    ...(link.dropdown || []).map((sub) => ({ name: sub.name, href: sub.href })),
-  ]);
+  const allLinks = [
+    ...navLinks.flatMap((link) => [
+      ...(link.href !== undefined ? [{ name: link.name, href: link.href }] : []),
+      ...(link.dropdown || []).map((sub) => ({ name: sub.name, href: sub.href })),
+    ]),
+    ...donatePortalOptions.map((opt) => ({ name: opt.name, href: opt.href })),
+    { name: "Social Welfare & Mission", href: "/mission" },
+  ];
 
   const searchResults = searchQuery
     ? allLinks.filter(
-        (link) => link.name.toLowerCase().includes(searchQuery.toLowerCase())
+        (link, index, self) =>
+          link.name.toLowerCase().includes(searchQuery.toLowerCase()) &&
+          self.findIndex((other) => other.href === link.href && other.name === link.name) === index
       )
     : [];
 
@@ -134,14 +221,14 @@ export function Navbar() {
           >
             <motion.div layout transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
               <Link
-                reloadDocument
-                to=""
+                to="/"
                 className="flex items-center gap-2 sm:gap-3 lg:gap-4 group shrink-0 relative z-10"
               >
                 <div className={`relative flex-shrink-0 rounded-full border-2 border-brand-gold/60 shadow-[0_0_20px_rgba(212,175,55,0.3)] bg-black flex items-center justify-center overflow-hidden transition-all duration-500 ease-in-out ${isScrolled ? "w-10 h-10 md:w-12 md:h-12" : "w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16"}`}>
                   <img
                     src="/logo.png"
-                    alt="Maulai Growh Foundation Logo"
+                    alt="Maulai Growh Foundation Ajmer Sharif Logo"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 </div>
@@ -160,16 +247,20 @@ export function Navbar() {
             
           {/* Right Area: Donate & Language */}
           <div 
-             className={`flex items-center gap-1.5 sm:gap-3 order-2 ${isScrolled ? "lg:order-3" : "lg:order-2"}`}
+             className={`flex items-center gap-1.5 sm:gap-3 order-2 relative z-30 ${isScrolled ? "lg:order-3" : "lg:order-2"}`}
           >
               <AnimatePresence initial={false}>
                 {!isScrolled && (
                   <motion.div
-                    initial={{ opacity: 0, width: 0 }}
-                    animate={{ opacity: 1, width: "auto" }}
-                    exit={{ opacity: 0, width: 0 }}
+                    initial={{ opacity: 0, width: 0, overflow: "hidden" }}
+                    animate={{
+                      opacity: 1,
+                      width: "auto",
+                      transitionEnd: { overflow: "visible" },
+                    }}
+                    exit={{ opacity: 0, width: 0, overflow: "hidden" }}
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="overflow-hidden flex items-center shrink-0 relative z-10"
+                    className="flex items-center shrink-0 relative z-30"
                   >
                     <div className="flex items-center gap-2 sm:gap-4 lg:gap-6 shrink-0 pr-1">
                       {/* Discreet Search Bar */}
@@ -179,6 +270,7 @@ export function Navbar() {
                         </div>
                         <input
                           type="text"
+                          aria-label="Search Maulai Growh Foundation pages"
                           placeholder={language === "ur" ? "تلاش کریں..." : language === "hi" ? "खोजें..." : "Search..."}
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
@@ -212,7 +304,6 @@ export function Navbar() {
                                 {searchResults.length > 0 ? (
                                   searchResults.map((result, idx) => (
                                     <Link
-                                      reloadDocument
                                       key={idx}
                                       to={result.href}
                                       onClick={() => {
@@ -236,18 +327,198 @@ export function Navbar() {
                         </AnimatePresence>
                       </div>
 
-                      <button
-                        onClick={() => navigate("/donate")}
-                        className="flex relative overflow-hidden group px-2 sm:px-4 py-1.5 sm:py-2 md:px-6 md:py-2.5 items-center justify-center rounded-[2px] shrink-0"
+                      <div
+                        className="relative shrink-0"
+                        onMouseEnter={() =>
+                          window.innerWidth >= 1024 && setIsDonateDropdownOpen(true)
+                        }
+                        onMouseLeave={() =>
+                          window.innerWidth >= 1024 && setIsDonateDropdownOpen(false)
+                        }
+                        onClick={(e) => e.stopPropagation()}
                       >
-                        <div className="absolute inset-0 bg-gradient-to-r from-[#8a6d21] to-[#d4af37] opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
-                        <div className="absolute inset-[1px] bg-[#111] group-hover:bg-transparent transition-colors duration-300"></div>
-                        <div className="absolute inset-0 opacity-0 group-hover:opacity-30 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] transition-opacity duration-500"></div>
-                        <span className="relative z-10 text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.2em] font-bold text-brand-gold group-hover:text-black transition-colors duration-300 whitespace-nowrap">
-                          Donate Now
-                        </span>
-                        <div className="absolute inset-0 shadow-[0_0_25px_rgba(212,175,55,0.2)] group-hover:shadow-[0_0_35px_rgba(212,175,55,0.7)] transition-shadow duration-500 mix-blend-screen pointer-events-none"></div>
-                      </button>
+                        <button
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded={isDonateDropdownOpen}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setIsDonateDropdownOpen((prev) => !prev);
+                          }}
+                          className={`flex relative overflow-hidden group px-2 sm:px-4 py-1.5 sm:py-2 md:px-6 md:py-2.5 items-center justify-center gap-1.5 rounded-[2px] shrink-0 cursor-pointer ${
+                            isDonateDropdownOpen ? "z-[61]" : ""
+                          }`}
+                        >
+                          <div className="absolute inset-0 bg-gradient-to-r from-[#8a6d21] to-[#d4af37] opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+                          <div className="absolute inset-[1px] bg-[#111] group-hover:bg-transparent transition-colors duration-300"></div>
+                          <div className="absolute inset-0 opacity-0 group-hover:opacity-30 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] transition-opacity duration-500"></div>
+                          <span className="relative z-10 text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.2em] font-bold text-brand-gold group-hover:text-black transition-colors duration-300 whitespace-nowrap">
+                            Donate Now
+                          </span>
+                          <ChevronDown
+                            size={13}
+                            className={`relative z-10 text-brand-gold group-hover:text-black transition-transform duration-300 ${
+                              isDonateDropdownOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                          <div className="absolute inset-0 shadow-[0_0_25px_rgba(212,175,55,0.2)] group-hover:shadow-[0_0_35px_rgba(212,175,55,0.7)] transition-shadow duration-500 mix-blend-screen pointer-events-none"></div>
+                        </button>
+
+                        <AnimatePresence>
+                          {isDonateDropdownOpen && (
+                            <motion.div
+                              key="donate-mobile-backdrop"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.18 }}
+                              onClick={() => setIsDonateDropdownOpen(false)}
+                              className="sm:hidden fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[55]"
+                              aria-hidden="true"
+                            />
+                          )}
+                          {isDonateDropdownOpen && (
+                            <motion.div
+                              key="donate-dropdown-panel"
+                              initial={{ opacity: 0, y: 8 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: 8 }}
+                              transition={{ duration: 0.2, ease: "easeOut" }}
+                              dir={language === "ur" ? "rtl" : "ltr"}
+                              className="max-sm:fixed max-sm:left-3 max-sm:right-3 max-sm:top-[70px] max-sm:pt-0 max-sm:min-w-0 max-sm:max-w-none sm:absolute sm:top-full sm:right-0 sm:pt-2.5 sm:min-w-[300px] min-[1025px]:min-w-[345px] sm:max-w-[90vw] z-[60]"
+                            >
+                              <div className="relative bg-[#0a0a0a]/[0.98] sm:bg-[#0a0a0a]/95 backdrop-blur-2xl border border-[#d4af37]/40 sm:border-[#d4af37]/30 shadow-[0_20px_50px_rgba(0,0,0,0.92)] sm:shadow-[0_16px_40px_rgba(0,0,0,0.85)] overflow-hidden rounded-xl sm:rounded-[4px]">
+                                <div className="absolute top-0 left-0 w-full h-[1.5px] sm:h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/90 sm:via-[#d4af37]/80 to-transparent shadow-[0_0_12px_rgba(212,175,55,0.8)]"></div>
+                                <div
+                                  className={`absolute inset-0 ${
+                                    language === "ur"
+                                      ? "bg-gradient-to-bl"
+                                      : "bg-gradient-to-br"
+                                  } from-[#d4af37]/10 to-transparent pointer-events-none opacity-60`}
+                                ></div>
+                                <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] pointer-events-none"></div>
+
+                                {/* Mobile-only compact header bar */}
+                                <div className="sm:hidden relative flex items-center justify-between px-4 py-2.5 border-b border-[#d4af37]/20 bg-[#d4af37]/[0.06]">
+                                  <span
+                                    className={`text-[#d4af37] font-semibold ${
+                                      language === "ur"
+                                        ? "font-['Lora','Noto_Naskh_Arabic',serif] text-[15px] tracking-normal"
+                                        : language === "hi"
+                                        ? "text-[13px] tracking-normal"
+                                        : "text-[11px] uppercase tracking-[0.18em]"
+                                    }`}
+                                  >
+                                    {language === "ur"
+                                      ? "عطیہ اور نذر کے اختیارات"
+                                      : language === "hi"
+                                      ? "दान और सहयोग विकल्प"
+                                      : "Select Donation Portal"}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => setIsDonateDropdownOpen(false)}
+                                    aria-label="Close donate menu"
+                                    className="flex items-center justify-center w-7 h-7 rounded-lg border border-[#d4af37]/25 bg-black/50 text-[#d4af37] active:scale-95 transition-transform"
+                                  >
+                                    <X size={14} />
+                                  </button>
+                                </div>
+
+                                <div className="relative p-2 sm:p-0 sm:py-2 space-y-1.5 sm:space-y-0">
+                                  {donatePortalOptions.map((option) => {
+                                    const activeOption = isCurrentPath(option.href);
+                                    const MobileArrow = language === "ur" ? ChevronLeft : ChevronRight;
+                                    return (
+                                      <Link
+                                        key={option.href}
+                                        to={option.href}
+                                        onClick={() => {
+                                          setIsDonateDropdownOpen(false);
+                                        }}
+                                        className={`group/don w-full flex items-center sm:items-start justify-between gap-2.5 sm:gap-0 transition-all duration-300 relative overflow-hidden cursor-pointer rounded-lg sm:rounded-none border sm:border-0 sm:border-b sm:border-[#d4af37]/10 sm:last:border-b-0 active:scale-[0.99] sm:active:scale-100 ${
+                                          activeOption
+                                            ? "bg-[#d4af37]/15 border-[#d4af37]/45 text-[#f3e5ab] sm:bg-[#d4af37]/10 sm:text-[#d4af37]"
+                                            : "bg-white/[0.03] border-[#d4af37]/15 sm:bg-transparent text-gray-100 sm:text-gray-200 hover:text-[#d4af37] active:bg-[#d4af37]/15"
+                                        } ${
+                                          language === "ur"
+                                            ? "px-3.5 py-3 sm:px-5 sm:py-3 text-right"
+                                            : "px-3.5 py-3 sm:px-5 sm:py-3.5 text-left"
+                                        }`}
+                                      >
+                                        <div
+                                          className={`hidden sm:block absolute ${
+                                            language === "ur" ? "right-0" : "left-0"
+                                          } top-0 bottom-0 w-[2px] bg-[#d4af37] scale-y-0 group-hover/don:scale-y-100 transition-transform duration-300 origin-center`}
+                                        ></div>
+                                        <div
+                                          className={`absolute inset-0 ${
+                                            language === "ur"
+                                              ? "bg-gradient-to-l"
+                                              : "bg-gradient-to-r"
+                                          } from-[#d4af37]/15 via-[#d4af37]/5 to-transparent opacity-0 group-hover/don:opacity-100 transition-opacity duration-300 pointer-events-none`}
+                                        ></div>
+
+                                        <div className="flex items-start min-w-0 flex-1">
+                                          <div
+                                            className={`relative w-2 h-2 sm:w-1.5 sm:h-1.5 mt-1.5 ${
+                                              language === "ur" ? "ml-3 sm:ml-3.5" : "mr-3 sm:mr-3.5"
+                                            } flex-shrink-0`}
+                                          >
+                                            <div
+                                              className={`absolute inset-0 rotate-45 border transition-colors duration-300 ${
+                                                activeOption
+                                                  ? "border-[#d4af37] bg-[#d4af37]"
+                                                  : "border-[#d4af37]/60 sm:border-[#d4af37]/50 group-hover/don:border-[#d4af37] group-hover/don:bg-[#d4af37]"
+                                              }`}
+                                            ></div>
+                                          </div>
+
+                                          <div
+                                            className={`relative z-10 flex flex-col min-w-0 transition-transform duration-300 ${
+                                              language === "ur"
+                                                ? "sm:group-hover/don:-translate-x-1"
+                                                : "sm:group-hover/don:translate-x-1"
+                                            }`}
+                                          >
+                                            <span
+                                              className={`font-semibold leading-snug ${
+                                                language === "ur"
+                                                  ? "font-['Lora','Noto_Naskh_Arabic',serif] font-normal text-[17px] sm:text-[16px] min-[1025px]:text-[19px] tracking-normal leading-[1.5]"
+                                                  : language === "hi"
+                                                  ? "font-sans text-[14.5px] sm:text-[13px] min-[1025px]:text-[15px] tracking-normal"
+                                                  : "font-sans text-[13px] sm:text-[12px] min-[1025px]:text-[15px] uppercase tracking-[0.08em] sm:tracking-[0.1em]"
+                                              }`}
+                                            >
+                                              {option.name}
+                                            </span>
+                                            <span
+                                              className={`text-gray-400 group-hover/don:text-gray-300 mt-0.5 leading-snug ${
+                                                language === "ur"
+                                                  ? "font-['Jameel_Noori_Nastaleeq','Noto_Nastaliq_Urdu','Noto_Naskh_Arabic',serif] text-[15.5px] sm:text-[13px] min-[1025px]:text-[15px] tracking-normal leading-[1.7]"
+                                                  : language === "hi"
+                                                  ? "text-[12px] sm:text-[11px] min-[1025px]:text-[14px] tracking-normal"
+                                                  : "text-[11.5px] sm:text-[11px] min-[1025px]:text-[14px]"
+                                              }`}
+                                            >
+                                              {option.subtitle}
+                                            </span>
+                                          </div>
+                                        </div>
+
+                                        <MobileArrow
+                                          size={16}
+                                          className="sm:hidden relative z-10 text-[#d4af37]/70 shrink-0"
+                                        />
+                                      </Link>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
                     </div>
                   </motion.div>
                 )}
@@ -314,13 +585,14 @@ export function Navbar() {
                   }
                 >
                   <Link
-                    reloadDocument
-                    to={item.href ?? "#"}
+                    to={item.href}
                     onClick={(e) => {
                       if (item.dropdown && window.innerWidth < 1024) {
                         e.preventDefault();
                         e.stopPropagation();
                         setOpenDropdown(openDropdown === index ? null : index);
+                      } else {
+                        setOpenDropdown(null);
                       }
                     }}
                     className={`flex items-center gap-1 font-sans font-semibold text-[10px] md:text-[14px] lg:text-[15px] py-1 tracking-widest uppercase rounded whitespace-nowrap ${
@@ -349,41 +621,70 @@ export function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="absolute top-full left-0 min-w-[280px] max-w-[95vw] z-50 flex flex-col pt-3 max-lg:left-1/2 max-lg:-translate-x-1/2"
+                        dir={language === "ur" ? "rtl" : "ltr"}
+                        className={`absolute top-full ${language === "ur" ? "right-0 min-w-[270px]" : "left-0 min-w-[280px]"} max-w-[95vw] z-50 flex flex-col pt-3 max-lg:left-1/2 max-lg:right-auto max-lg:-translate-x-1/2`}
                       >
-                        <div className="relative bg-[#0a0a0a]/80 backdrop-blur-2xl border border-[#d4af37]/20 shadow-[0_8px_32px_rgba(0,0,0,0.6)] overflow-hidden rounded-[4px]">
+                        <div className="relative bg-[#0a0a0a]/85 backdrop-blur-2xl border border-[#d4af37]/20 shadow-[0_8px_32px_rgba(0,0,0,0.6)] overflow-hidden rounded-[4px]">
                           {/* Glow Accent Line */}
                           <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/80 to-transparent shadow-[0_0_12px_rgba(212,175,55,0.8)]"></div>
                           
                           {/* Ambient Background Glow */}
-                          <div className="absolute inset-0 bg-gradient-to-br from-[#d4af37]/10 to-transparent pointer-events-none opacity-50"></div>
+                          <div className={`absolute inset-0 ${language === "ur" ? "bg-gradient-to-bl" : "bg-gradient-to-br"} from-[#d4af37]/10 to-transparent pointer-events-none opacity-50`}></div>
                           <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] pointer-events-none"></div>
                           
-                          <div className="relative py-3">
+                          <div className={`relative ${language === "ur" ? "py-2.5" : "py-3"}`}>
                             {item.dropdown.map((sub, sIdx) => (
                               <Link
-                                reloadDocument
                                 key={sIdx}
                                 to={sub.href}
                                 onClick={() => {
                                   setOpenDropdown(null);
                                 }}
-                                className="group/link flex items-center px-6 py-3.5 text-[11px] md:text-[12px] lg:text-[13px] uppercase tracking-[0.1em] text-gray-200 hover:text-[#d4af37] transition-all duration-300 relative overflow-hidden"
+                                className={`group/link flex items-center text-gray-200 hover:text-[#d4af37] transition-all duration-300 relative overflow-hidden ${
+                                  language === "ur"
+                                    ? "px-5 py-3 text-right text-[17px] leading-[1.7] normal-case tracking-normal"
+                                    : "px-6 py-3.5 text-[11px] md:text-[12px] lg:text-[13px] uppercase tracking-[0.1em]"
+                                }`}
                               >
                                 {/* Animated Active Indicator Line */}
-                                <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#d4af37] scale-y-0 group-hover/link:scale-y-100 transition-transform duration-300 origin-center"></div>
+                                <div className={`absolute ${language === "ur" ? "right-0" : "left-0"} top-0 bottom-0 w-[2px] bg-[#d4af37] scale-y-0 group-hover/link:scale-y-100 transition-transform duration-300 origin-center`}></div>
                                 
                                 {/* Hover Glow Behind Item */}
-                                <div className="absolute inset-0 bg-gradient-to-r from-[#d4af37]/15 via-[#d4af37]/5 to-transparent opacity-0 group-hover/link:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+                                <div className={`absolute inset-0 ${language === "ur" ? "bg-gradient-to-l" : "bg-gradient-to-r"} from-[#d4af37]/15 via-[#d4af37]/5 to-transparent opacity-0 group-hover/link:opacity-100 transition-opacity duration-300 pointer-events-none`}></div>
 
                                 {/* Stylized Diamond Icon */}
-                                <div className="relative w-1.5 h-1.5 mr-4 flex-shrink-0">
+                                <div className={`relative w-1.5 h-1.5 ${language === "ur" ? "ml-3.5" : "mr-4"} flex-shrink-0`}>
                                   <div className="absolute inset-0 rotate-45 border border-[#d4af37]/40 group-hover/link:border-[#d4af37] group-hover/link:bg-[#d4af37] transition-colors duration-300 shadow-[0_0_0_rgba(212,175,55,0)] group-hover/link:shadow-[0_0_8px_rgba(212,175,55,0.8)]"></div>
                                 </div>
                                 
-                                <span className="relative z-10 whitespace-nowrap font-sans font-semibold group-hover/link:translate-x-1.5 transition-transform duration-300">
-                                  {sub.name}
-                                </span>
+                                <div
+                                  className={`relative z-10 flex flex-col min-w-0 transition-transform duration-300 ${
+                                    language === "ur"
+                                      ? "group-hover/link:-translate-x-1.5"
+                                      : "group-hover/link:translate-x-1.5"
+                                  }`}
+                                >
+                                  <span
+                                    className={`whitespace-nowrap font-semibold ${
+                                      language === "ur"
+                                        ? "font-['Noto_Naskh_Arabic','Noto_Nastaliq_Urdu',serif] tracking-normal"
+                                        : "font-sans"
+                                    }`}
+                                  >
+                                    {sub.name}
+                                  </span>
+                                  {sub.subtitle && (
+                                    <span
+                                      className={`text-gray-400 group-hover/link:text-gray-300 mt-0.5 normal-case tracking-normal font-normal ${
+                                        language === "ur"
+                                          ? "font-['Jameel_Noori_Nastaleeq','Noto_Nastaliq_Urdu','Noto_Naskh_Arabic',serif] text-[14px] leading-[1.6]"
+                                          : "text-[11px] leading-snug"
+                                      }`}
+                                    >
+                                      {sub.subtitle}
+                                    </span>
+                                  )}
+                                </div>
                               </Link>
                             ))}
                           </div>
@@ -407,35 +708,29 @@ export function Navbar() {
                   <span aria-hidden="true" className="hidden 2xl:block w-1.5 h-1.5 rotate-45 border border-[#d4af37]/60 bg-[#d4af37]/20 shrink-0" />
                   <div className="flex items-center p-[3px] rounded-[4px] bg-[#0a0906]/90 border border-[#d4af37]/30 shadow-[0_8px_24px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(243,229,171,0.14)] backdrop-blur-md">
                     <a
-                      href="https://www.instagram.com/maulai_growh?dmpr=aW94eHphMHdocGRm"
+                      href="https://www.instagram.com/maulai_growh"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Instagram"
                       title="Instagram"
-                      className="group/ig relative overflow-hidden flex items-center gap-2 px-3 xl:px-3.5 h-[38px] rounded-[3px] text-gray-200 hover:text-black transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d4af37]"
+                      className="group/ig relative overflow-hidden flex items-center justify-center w-[36px] h-[36px] rounded-[3px] text-gray-200 hover:text-black transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d4af37]"
                     >
                       <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#b58d2c] via-[#f3e5ab] to-[#d4af37] opacity-0 group-hover/ig:opacity-100 transition-opacity duration-200" />
-                      <Instagram size={16} className="relative z-10 text-[#d4af37] group-hover/ig:text-black transition-colors duration-200 shrink-0" />
-                      <span className="hidden xl:inline relative z-10 text-[11.5px] font-sans font-bold uppercase tracking-[0.12em] whitespace-nowrap shrink-0">
-                        Instagram
-                      </span>
+                      <Instagram size={17} className="relative z-10 text-[#d4af37] group-hover/ig:text-black transition-colors duration-200 shrink-0" />
                     </a>
 
                     <span aria-hidden="true" className="w-[1px] h-5 bg-[#d4af37]/25 mx-0.5 shrink-0" />
 
                     <a
-                      href="https://youtube.com/@maulai_growh?si=Sy0MDT9-LlRl2g-c"
+                      href="https://youtube.com/@maulai_growh"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="YouTube"
                       title="YouTube"
-                      className="group/yt relative overflow-hidden flex items-center gap-2 px-3 xl:px-3.5 h-[38px] rounded-[3px] text-gray-200 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d4af37]"
+                      className="group/yt relative overflow-hidden flex items-center justify-center w-[36px] h-[36px] rounded-[3px] text-gray-200 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d4af37]"
                     >
                       <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#991b1b] to-[#b91c1c] opacity-0 group-hover/yt:opacity-100 transition-opacity duration-200" />
-                      <Youtube size={17} className="relative z-10 text-[#d4af37] group-hover/yt:text-white transition-colors duration-200 shrink-0" />
-                      <span className="hidden xl:inline relative z-10 text-[11.5px] font-sans font-bold uppercase tracking-[0.12em] whitespace-nowrap shrink-0">
-                        YouTube
-                      </span>
+                      <Youtube size={18} className="relative z-10 text-[#d4af37] group-hover/yt:text-white transition-colors duration-200 shrink-0" />
                     </a>
                   </div>
                 </motion.div>
@@ -444,106 +739,276 @@ export function Navbar() {
           </motion.div>
         </motion.div>
 
-        {/* Mobile Menu */}
+        {/* Mobile & Tablet Sections Drawer */}
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="lg:hidden bg-[#0a0a0a]/95 backdrop-blur-3xl border-b border-[#d4af37]/30 overflow-hidden shadow-2xl relative z-40"
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="lg:hidden nav-sections-drawer bg-[#0a0a0a]/95 backdrop-blur-3xl border-b border-[#d4af37]/30 overflow-hidden shadow-2xl relative z-40"
             >
-              <div className="px-6 py-6 max-h-[75vh] overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-black/20 [&::-webkit-scrollbar-thumb]:bg-[#d4af37]/30">
-                <ul className="flex flex-col gap-1">
-                  {navLinks.map((item, index) => (
-                    <li key={index} className="flex flex-col border-b border-[#d4af37]/10 last:border-0">
-                      <div className="flex items-center justify-between py-3.5">
-                        <Link
-                          to={item.dropdown ? "#" : (item.href ?? "")}
-                          onClick={(e) => {
-                            if (item.dropdown) {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              setOpenDropdown(openDropdown === index ? null : index);
-                            } else {
-                              setIsMobileMenuOpen(false);
-                            }
-                          }}
-                          className={`font-sans font-semibold text-[14px] md:text-[16px] tracking-widest uppercase flex-1 ${
-                            isCurrentPath(item.href)
-                              ? "text-brand-gold"
-                              : "text-gray-200"
-                          }`}
-                        >
-                          {item.name}
-                        </Link>
-                        {item.dropdown && (
-                          <button
+              <div
+                dir={language === "ur" ? "rtl" : "ltr"}
+                className="nav-sections-panel px-4 py-4 md:px-8 md:py-6 max-h-[82dvh] overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-black/20 [&::-webkit-scrollbar-thumb]:bg-[#d4af37]/35"
+              >
+                {/* Header strip: quiet section title + quick social channels */}
+                <div className="nav-sections-header flex items-center justify-between gap-3">
+                  <span className="nav-sections-eyebrow">
+                    {language === "ur"
+                      ? "شعبہ جات"
+                      : language === "hi"
+                      ? "अनुभाग"
+                      : "Sections"}
+                  </span>
+                  <div className="nav-sections-socials flex items-center gap-2">
+                    <a
+                      href="https://www.instagram.com/maulai_growh"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram"
+                      title="Instagram"
+                      className="nav-sections-social-btn"
+                    >
+                      <Instagram size={16} />
+                    </a>
+                    <a
+                      href="https://youtube.com/@maulai_growh"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="YouTube"
+                      title="YouTube"
+                      className="nav-sections-social-btn nav-sections-social-btn-yt"
+                    >
+                      <Youtube size={17} />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Primary Sections List (1-col Mobile App Cards / 2-col Tablet Editorial Grid) */}
+                <ul className="nav-sections-list">
+                  {navLinks.map((item, index) => {
+                    const activeSection = isSectionActive(item);
+                    const isExpanded = Boolean(item.dropdown && openDropdown === index);
+                    const DirectionArrow = language === "ur" ? ChevronLeft : ChevronRight;
+
+                    return (
+                      <li
+                        key={index}
+                        className={`nav-sections-item ${
+                          activeSection ? "nav-sections-item-active" : ""
+                        } ${isExpanded ? "nav-sections-item-open" : ""}`}
+                      >
+                        <div className="nav-sections-row">
+                          <Link
+                            to={item.href}
                             onClick={(e) => {
-                              e.stopPropagation();
-                              setOpenDropdown(openDropdown === index ? null : index);
+                              if (item.dropdown) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setOpenDropdown(openDropdown === index ? null : index);
+                              } else {
+                                setIsMobileMenuOpen(false);
+                              }
                             }}
-                            className="p-2 text-[#991b1b] bg-white/5 rounded-sm active:scale-95 transition-all"
+                            className={`nav-sections-link ${
+                              activeSection ? "text-brand-gold" : "text-gray-100"
+                            }`}
                           >
-                            <ChevronDown
-                              size={16}
-                              className={`transition-transform duration-300 ${
-                                openDropdown === index ? "rotate-180" : ""
+                            <span
+                              aria-hidden="true"
+                              className={`nav-sections-diamond ${
+                                activeSection || isExpanded ? "nav-sections-diamond-active" : ""
                               }`}
                             />
-                          </button>
-                        )}
-                      </div>
-                      <AnimatePresence>
-                        {item.dropdown && openDropdown === index && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            className="overflow-hidden bg-black/20 rounded-md mb-2"
-                          >
-                            <div className="px-4 py-3 pb-4 flex flex-col gap-4 border-l-2 border-[#d4af37]/30 ml-2 mt-1">
-                              {item.dropdown.map((sub, sIdx) => (
-                                <Link
-                                  key={sIdx}
-                                  to={sub.href}
-                                  onClick={() => setIsMobileMenuOpen(false)}
-                                  className="text-[11px] md:text-[13px] uppercase tracking-[0.1em] text-gray-400 font-sans font-medium hover:text-[#d4af37] transition-colors"
-                                >
-                                  {sub.name}
-                                </Link>
-                              ))}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </li>
-                  ))}
-                  
-                  <div className="pt-6 mt-4 border-t border-[#d4af37]/20 flex flex-col items-center gap-4">
+                            <span className="nav-sections-label">{item.name}</span>
+                          </Link>
+
+                          {item.dropdown ? (
+                            <button
+                              type="button"
+                              aria-expanded={isExpanded}
+                              aria-label={`Toggle ${item.name}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setOpenDropdown(openDropdown === index ? null : index);
+                              }}
+                              className={`nav-sections-chevron-btn ${
+                                isExpanded ? "nav-sections-chevron-btn-open" : ""
+                              }`}
+                            >
+                              <ChevronDown
+                                size={16}
+                                className={`transition-transform duration-200 ${
+                                  isExpanded ? "rotate-180" : ""
+                                }`}
+                              />
+                            </button>
+                          ) : (
+                            <Link
+                              to={item.href}
+                              aria-label={item.name}
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              className="nav-sections-arrow-link"
+                            >
+                              <DirectionArrow size={16} />
+                            </Link>
+                          )}
+                        </div>
+
+                        <AnimatePresence initial={false}>
+                          {item.dropdown && isExpanded && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                              className="nav-sections-submenu overflow-hidden"
+                            >
+                              <div className="nav-sections-submenu-inner">
+                                {item.dropdown.map((sub, sIdx) => {
+                                  const subActive = isCurrentPath(sub.href);
+                                  return (
+                                    <Link
+                                      key={sIdx}
+                                      to={sub.href}
+                                      onClick={() => setIsMobileMenuOpen(false)}
+                                      className={`nav-sections-sublink ${
+                                        subActive ? "nav-sections-sublink-active" : ""
+                                      }`}
+                                    >
+                                      <span
+                                        aria-hidden="true"
+                                        className={`nav-sections-sub-dot ${
+                                          subActive ? "nav-sections-sub-dot-active" : ""
+                                        }`}
+                                      />
+                                      <div className="nav-sections-sub-text flex flex-col min-w-0">
+                                        <span>{sub.name}</span>
+                                        {sub.subtitle && (
+                                          <span className="nav-sections-donate-opt-sub mt-0.5">
+                                            {sub.subtitle}
+                                          </span>
+                                        )}
+                                      </div>
+                                      <DirectionArrow
+                                        size={14}
+                                        className="nav-sections-sub-arrow shrink-0"
+                                      />
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                {/* Bottom Action Dock: Donate Portals + Language Switcher */}
+                <div className="nav-sections-footer">
+                  <div className="nav-sections-footer-bar">
                     <button
-                      onClick={() => {
-                        navigate("/donate");
-                        setIsMobileMenuOpen(false);
-                      }}
-                      className="w-full relative overflow-hidden group px-6 py-3.5 flex items-center justify-center rounded-[2px]"
-                      style={{ background: 'linear-gradient(to right, #8a6d21, #d4af37)' }}
+                      type="button"
+                      aria-expanded={isMobileDonateOpen}
+                      onClick={() => setIsMobileDonateOpen((prev) => !prev)}
+                      className={`nav-sections-donate-btn ${
+                        isMobileDonateOpen ? "nav-sections-donate-btn-open" : ""
+                      }`}
                     >
-                      <span className="relative z-10 text-[11px] md:text-[13px] uppercase tracking-[0.2em] font-bold text-black whitespace-nowrap">
-                        Donate Now
+                      <span className="nav-sections-donate-label">
+                        {nt.donateNow}
                       </span>
+                      <ChevronDown
+                        size={16}
+                        className={`transition-transform duration-200 shrink-0 ${
+                          isMobileDonateOpen ? "rotate-180" : ""
+                        }`}
+                      />
                     </button>
-                    <div className="w-full flex justify-center py-2 bg-white/5 rounded-[2px]">
+
+                    <div className="nav-sections-lang-card">
+                      <span className="nav-sections-lang-title">
+                        {language === "ur"
+                          ? "زبان"
+                          : language === "hi"
+                          ? "भाषा"
+                          : "Language"}
+                      </span>
                       <LanguageSwitcher inNavbar={true} />
                     </div>
                   </div>
-                </ul>
+
+                  <AnimatePresence initial={false}>
+                    {isMobileDonateOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                        dir={language === "ur" ? "rtl" : "ltr"}
+                        className="nav-sections-donate-panel overflow-hidden"
+                      >
+                        <div className="nav-sections-donate-grid">
+                          {donatePortalOptions.map((option) => {
+                            const activeOption = isCurrentPath(option.href);
+                            const MobileArrow = language === "ur" ? ChevronLeft : ChevronRight;
+                            return (
+                              <Link
+                                key={option.href}
+                                to={option.href}
+                                onClick={() => {
+                                  setIsMobileDonateOpen(false);
+                                  setIsMobileMenuOpen(false);
+                                }}
+                                className={`nav-sections-donate-option ${
+                                  activeOption ? "nav-sections-donate-option-active" : ""
+                                } ${language === "ur" ? "text-right" : "text-left"}`}
+                              >
+                                <div className="flex flex-col min-w-0 flex-1">
+                                  <span className="nav-sections-donate-opt-title">
+                                    {option.name}
+                                  </span>
+                                  <span className="nav-sections-donate-opt-sub">
+                                    {option.subtitle}
+                                  </span>
+                                </div>
+                                <MobileArrow
+                                  size={15}
+                                  className="nav-sections-donate-opt-arrow shrink-0"
+                                />
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </motion.nav>
 
+      {/* Tap-outside dimmed backdrop when mobile/tablet sections menu is open */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setIsMobileMenuOpen(false)}
+            aria-hidden="true"
+            className="lg:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-[3px]"
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }

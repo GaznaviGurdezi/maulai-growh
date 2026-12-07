@@ -30,7 +30,7 @@ export function About() {
           transition={{ duration: 1 }}
           className="relative block mx-auto w-full max-w-4xl"
         >
-          <h2 style={language === 'ur' ? { fontFamily: "Georgia" } : {}} className={` ${t.fontClassSerif} ${isAboutPage ? (language === 'ur' ? 'text-[28px] sm:text-[34px] md:text-[50px] lg:text-5xl' : 'text-[20px] sm:text-[24px] md:text-[35px] lg:text-5xl') : (language === 'en' ? 'text-[20px] sm:text-[24px] md:text-[45px] lg:text-5xl' : 'text-[28px] sm:text-[34px] md:text-[45px] lg:text-5xl')} text-brand-gold mb-6 tracking-wide`}>
+          <h2 style={language === 'ur' ? { fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : {}} className={` ${t.fontClassSerif} ${isAboutPage ? (language === 'ur' ? 'text-[28px] sm:text-[34px] md:text-[50px] lg:text-5xl' : 'text-[20px] sm:text-[24px] md:text-[35px] lg:text-5xl') : (language === 'en' ? 'text-[20px] sm:text-[24px] md:text-[45px] lg:text-5xl' : 'text-[28px] sm:text-[34px] md:text-[45px] lg:text-5xl')} text-brand-gold mb-6 tracking-wide`}>
             {language === 'en' ? (
               <>
                 <span className="block md:inline whitespace-nowrap">About Maulai Growh</span>

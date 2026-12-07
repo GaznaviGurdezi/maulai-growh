@@ -155,7 +155,7 @@ export function ImageGallery() {
                           <div className="transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
                             <h3 
                               className={`text-xl md:text-2xl text-brand-gold mb-2 ${t.fontClassSerif}`}
-                              style={language === 'ur' ? { fontFamily: "Georgia, 'Noto Naskh Arabic'", fontSize: "26px" } : undefined}
+                              style={language === 'ur' ? { fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif", fontSize: "26px" } : undefined}
                             >
                               {folder.name[langKey]}
                             </h3>

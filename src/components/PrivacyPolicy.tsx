@@ -49,7 +49,7 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
     subtitle:
       'Maulai Growh Foundation respects the dignity and privacy of every donor, supporter, and visitor who joins our mission of humanitarian service (Khidmat).',
     lastUpdatedLabel: 'Last Updated',
-    lastUpdatedDate: 'November 2026',
+    lastUpdatedDate: 'December 2026',
     introNote:
       'This Privacy Policy explains how Maulai Growh Foundation ("we", "our", or "the Foundation") collects, uses, safeguards, and handles your personal information when you visit our website (maulaigrowhfoundation.com), make a contribution (Nazar-o-Niyaz, Khums, or charitable donation), submit a prayer request, or contact us.',
     sections: [
@@ -62,7 +62,7 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
         ],
         bullets: [
           'Personal & Contact Information: Full name, email address, mobile number (with country code), country, and city.',
-          'Donation & Tax Receipt Details: Contribution amount, donation frequency (one-time or monthly), chosen humanitarian cause (such as Hussaini Langar, Fatimi Langar, or general welfare), and optional PAN number if you request an 80G tax exemption certificate.',
+          'Donation & Receipt Details: Contribution amount, donation frequency (one-time or monthly), chosen humanitarian cause (such as Hussaini Langar, Fatimi Langar, or general welfare), and optional PAN number if provided for donor records.',
           'Prayer / Dua Requests: Any personal intentions or names you optionally share for prayers.',
           'Transaction Reference Metadata: Official Receipt Number, Order ID, payment method, and UTR / Transaction Reference ID provided for payment verification.',
           'Basic Website Preferences: Your chosen language setting (English, Urdu, or Hindi) stored locally in your browser for a smooth reading experience.'
@@ -77,7 +77,7 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
         ],
         bullets: [
           'To process your contributions and allocate funds to your selected humanitarian or Langar initiative.',
-          'To generate and deliver official donation receipts, verify receipt authenticity, and issue 80G tax certificates where applicable.',
+          'To generate and deliver official donation receipts and verify receipt authenticity.',
           'To acknowledge your support, honor optional Prayer / Dua requests, and respond to questions submitted through our Contact page or WhatsApp.',
           'To maintain accurate accounting, audit, and regulatory records in accordance with Indian charitable and taxation laws.'
         ]
@@ -159,7 +159,7 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
     subtitle:
       'مولائی گروہ فاؤنڈیشن ہر اس معطی، معاون اور زائر کی عزت اور رازداری کا مکمل احترام کرتی ہے جو انسانیت کی خدمت کے ہمارے مشن میں شریک ہوتا ہے۔',
     lastUpdatedLabel: 'آخری تجدید',
-    lastUpdatedDate: 'نومبر 2026',
+    lastUpdatedDate: 'دسمبر 2026',
     introNote:
       'یہ پرائیویسی پالیسی واضح کرتی ہے کہ مولائی گروہ فاؤنڈیشن آپ کی ذاتی معلومات کو کیسے جمع کرتی ہے، استعمال کرتی ہے اور محفوظ رکھتی ہے جب آپ ہماری ویب سائٹ (maulaigrowhfoundation.com) استعمال کرتے ہیں، نذر و نیاز یا خمس/عطیہ پیش کرتے ہیں، دعا کی درخواست بھیجتے ہیں یا ہم سے رابطہ کرتے ہیں۔',
     sections: [
@@ -172,7 +172,7 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
         ],
         bullets: [
           'ذاتی و رابطہ معلومات: پورا نام، ای میل ایڈریس، موبائل نمبر (کنٹری کوڈ کے ساتھ)، ملک اور شہر۔',
-          'عطیہ اور ٹیکس رسید کی تفصیلات: عطیہ کی رقم، نوعیت (ایک بار یا ماہانہ)، منتخب مقصد (حسینی لنگر، فاطمی لنگر یا فلاحی خدمات) اور 80G سرٹیفکیٹ کی صورت میں اختیاری PAN نمبر۔',
+          'عطیہ اور رسید کی تفصیلات: عطیہ کی رقم، نوعیت (ایک بار یا ماہانہ)، منتخب مقصد (حسینی لنگر، فاطمی لنگر یا فلاحی خدمات) اور معطی کے ریکارڈ کے لیے اختیاری PAN نمبر۔',
           'دعا / التماسِ دعا: وہ نام یا دعائیہ نیتیں جو آپ اپنی مرضی سے درج فرماتے ہیں۔',
           'ادائیگی کا حوالہ: سرکاری رسید نمبر، آرڈر آئی ڈی، ادائیگی کا طریقہ اور تصدیق کے لیے درج کیا گیا UTR / ٹرانزیکشن نمبر۔',
           'ویب سائٹ کی ترجیحات: آپ کی منتخب کردہ زبان (انگریزی، اردو یا ہندی) تاکہ ویب سائٹ بہتر انداز میں کھلے۔'
@@ -187,7 +187,7 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
         ],
         bullets: [
           'آپ کے عطیات کو محفوظ طریقے سے وصول کرنے اور منتخب کردہ لنگر یا فلاحی مقصد میں خرچ کرنے کے لیے۔',
-          'سرکاری عطیہ رسید جاری کرنے، رسید کی تصدیق کی سہولت دینے اور قابلِ اطلاق ہونے پر 80G ٹیکس سرٹیفکیٹ فراہم کرنے کے لیے۔',
+          'سرکاری عطیہ رسید جاری کرنے اور رسید کی تصدیق کی سہولت فراہم کرنے کے لیے۔',
           'آپ کی دعائیہ درخواستوں کو شامل کرنے اور رابطہ فارم یا واٹس ایپ پیغامات کا جواب دینے کے لیے۔',
           'ہندوستانی خیراتی اور مالیاتی قوانین کے مطابق شفاف حساب کتاب اور ریکارڈ برقرار رکھنے کے لیے۔'
         ]
@@ -269,7 +269,7 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
     subtitle:
       'मौलाई ग्रोह फाउंडेशन हर दानकर्ता, समर्थक और आगंतुक की निजता व सम्मान की रक्षा के लिए प्रतिबद्ध है जो मानवता की सेवा (खिदमत) के हमारे मिशन से जुड़ता है।',
     lastUpdatedLabel: 'अंतिम अद्यतन',
-    lastUpdatedDate: 'नवंबर 2026',
+    lastUpdatedDate: 'दिसंबर 2026',
     introNote:
       'यह गोपनीयता नीति बताती है कि मौलाई ग्रोह फाउंडेशन ("हम" या "फाउंडेशन") आपकी व्यक्तिगत जानकारी को कैसे एकत्र, उपयोग और सुरक्षित रखता है जब आप हमारी वेबसाइट (maulaigrowhfoundation.com) पर आते हैं, योगदान (नज़्र-ओ-नियाज़, ख़ुम्स या दान) करते हैं, दुआ का निवेदन भेजते हैं या हमसे संपर्क करते हैं।',
     sections: [
@@ -282,7 +282,7 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
         ],
         bullets: [
           'व्यक्तिगत एवं संपर्क विवरण: पूरा नाम, ईमेल पता, मोबाइल नंबर (देश कोड सहित), देश और शहर।',
-          'दान एवं टैक्स रसीद विवरण: दान की राशि, आवृत्ति (एक बार या मासिक), चुना गया उद्देश्य (हुसैनी लंगर, फ़ातिमी लंगर या जनकल्याण), और 80G प्रमाणपत्र के लिए वैकल्पिक PAN नंबर।',
+          'दान एवं रसीद विवरण: दान की राशि, आवृत्ति (एक बार या मासिक), चुना गया उद्देश्य (हुसैनी लंगर, फ़ातिमी लंगर या जनकल्याण), और दानकर्ता रिकॉर्ड के लिए वैकल्पिक PAN नंबर।',
           'दुआ / प्रार्थना निवेदन: वे नाम या भावनाएं जिन्हें आप स्वेच्छा से प्रार्थना के लिए साझा करते हैं।',
           'लेन-देन संदर्भ विवरण: आधिकारिक रसीद संख्या, ऑर्डर आईडी, भुगतान का माध्यम और सत्यापन के लिए दर्ज UTR / लेन-देन संदर्भ संख्या।',
           'वेबसाइट प्राथमिकताएं: आपकी चुनी हुई भाषा (अंग्रेज़ी, उर्दू या हिंदी) ताकि वेबसाइट सुगमता से दिखे।'
@@ -297,7 +297,7 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
         ],
         bullets: [
           'आपके योगदान को सुरक्षित रूप से प्रोसेस करने और चुने गए लंगर या मानवतावादी कार्य में लगाने के लिए।',
-          'आधिकारिक दान रसीद जारी करने, रसीद सत्यापन सुविधा प्रदान करने और लागू होने पर 80G टैक्स छूट प्रमाणपत्र देने के लिए।',
+          'आधिकारिक दान रसीद जारी करने और रसीद सत्यापन सुविधा प्रदान करने के लिए।',
           'आपके दुआ निवेदनों को सम्मिलित करने और संपर्क फ़ॉर्म या व्हाट्सएप संदेशों का उत्तर देने के लिए।',
           'भारतीय धर्मार्थ ट्रस्ट और कर कानूनों के अनुसार पारदर्शी लेखा-जोखा और वैधानिक रिकॉर्ड बनाए रखने के लिए।'
         ]
@@ -547,11 +547,11 @@ export function PrivacyPolicy() {
               <div className="min-w-0">
                 <p className="text-white font-semibold mb-1">{content.emailLabel}</p>
                 <a
-                  href="mailto:info@maulaigrowh.org"
+                  href="mailto:syedgggurdezi@gmail.com"
                   className="block text-brand-gold hover:text-white transition-colors text-xs sm:text-sm break-all"
                   dir="ltr"
                 >
-                  info@maulaigrowh.org
+                  syedgggurdezi@gmail.com
                 </a>
               </div>
             </div>

@@ -73,7 +73,9 @@ export function Events() {
               <div className="relative h-48 overflow-hidden">
                 <img 
                   src={event.image} 
-                  alt={event.title}
+                  alt={`${event.title} — Maulai Growh Foundation Ajmer Sharif`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
                 />
                 <div className="absolute top-4 left-4 border border-[#d4af37] bg-brand-black/80 backdrop-blur-sm text-brand-gold text-[11px] font-bold px-3 py-1 uppercase tracking-widest">

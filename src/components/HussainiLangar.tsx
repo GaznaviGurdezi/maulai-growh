@@ -85,7 +85,7 @@ export function HussainiLangar() {
             >
               <div className="flex items-center gap-4 mb-8">
                 <div className="w-1.5 h-12 bg-[#ff0000]"></div>
-                <h3 className={`${language === 'ur' ? 'font-["Georgia"] text-[24px] md:text-[60px]' : (language === 'hi' ? 'text-[24px] md:text-[55px] hi-font-amita' : t.fontClassSerif + ' text-[24px] md:text-[40px]')} text-[#990000] font-bold tracking-widest uppercase langar-urdu-gathering-title`}>
+                <h3 className={`${language === 'ur' ? 'font-["Noto_Naskh_Arabic"] text-[24px] md:text-[60px]' : (language === 'hi' ? 'text-[24px] md:text-[55px] hi-font-amita' : t.fontClassSerif + ' text-[24px] md:text-[40px]')} text-[#990000] font-bold tracking-widest uppercase langar-urdu-gathering-title`}>
                   {(lt as any).card1Title}
                 </h3>
               </div>
@@ -111,14 +111,14 @@ export function HussainiLangar() {
                   <div className="absolute inset-0 bg-[#ff0000]/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                   
                   {/* Decorative Frame */}
-                  <div className={`absolute -inset-2 sm:-inset-4 border border-[#330000] group-hover:border-[#ff0000]/50 transition-colors duration-700 z-0 ${language === "hi" ? "w-[387.5px]" : ""}`}>
+                  <div className={`absolute -inset-2 sm:-inset-4 border border-[#330000] group-hover:border-[#ff0000]/50 transition-colors duration-700 z-0 ${language === "hi" ? "min-[580px]:w-[387.5px]" : ""}`}>
                      <div className="absolute top-0 left-0 w-4 sm:w-10 h-4 sm:h-10 border-t-2 border-l-2 border-[#ff0000] -translate-x-[2px] -translate-y-[2px]"></div>
                      <div className="absolute bottom-0 right-0 w-4 sm:w-10 h-4 sm:h-10 border-b-2 border-r-2 border-[#ff0000] translate-x-[2px] translate-y-[2px]"></div>
                   </div>
                   
                   <div className="relative w-full overflow-hidden border border-[#550000] z-10 bg-[#050000]">
                     <div className="absolute inset-0 bg-[#ff0000]/20 mix-blend-color z-10 group-hover:opacity-0 transition-opacity duration-700 pointer-events-none"></div>
-                    <img src="/langar-fatimiyyah.png" alt="Langar Gathering" className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-1000 grayscale-[30%] group-hover:grayscale-0" />
+                    <img src="/langar-fatimiyyah.png" alt="Hussaini Langar community gathering at Ajmer Sharif organised by Maulai Growh Foundation" loading="lazy" decoding="async" className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-1000 grayscale-[30%] group-hover:grayscale-0" />
                   </div>
                 </div>
                 
@@ -137,7 +137,7 @@ export function HussainiLangar() {
                   
                   <div className="relative w-full overflow-hidden border border-[#550000] z-10 bg-[#050000]">
                     <div className="absolute inset-0 bg-[#ff0000]/20 mix-blend-color z-10 group-hover:opacity-0 transition-opacity duration-700 pointer-events-none"></div>
-                    <img src="/langar.png" alt="Langar Preparation" className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-1000 grayscale-[30%] group-hover:grayscale-0" />
+                    <img src="/langar.png" alt="Hussaini Langar meal preparation at Jhalra Sharif, Ajmer Sharif" loading="lazy" decoding="async" className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-1000 grayscale-[30%] group-hover:grayscale-0" />
                   </div>
                 </div>
               </div>
@@ -159,7 +159,7 @@ export function HussainiLangar() {
                 {/* Image 3 */}
                 <div 
                   className="relative w-full cursor-pointer group mt-8 sm:mt-12 lg:scale-[1.05]"
-                  onClick={() => setSelectedImage("https://www.chishtiyasufifoundation.com/assets/img/team/langar2.jpg")}
+                  onClick={() => setSelectedImage("/langar2.jpg")}
                 >
                   <div className="absolute inset-0 bg-[#ff0000]/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                   
@@ -171,14 +171,14 @@ export function HussainiLangar() {
                   
                   <div className="relative w-full overflow-hidden border border-[#550000] z-10 bg-[#050000]">
                     <div className="absolute inset-0 bg-[#ff0000]/20 mix-blend-color z-10 group-hover:opacity-0 transition-opacity duration-700 pointer-events-none"></div>
-                    <img src="https://www.chishtiyasufifoundation.com/assets/img/team/langar2.jpg" alt="Sacred Food" className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-1000 grayscale-[30%] group-hover:grayscale-0" />
+                    <img src="/langar2.jpg" alt="Blessed Hussaini Langar food prepared for pilgrims and families in Ajmer Sharif" loading="lazy" decoding="async" className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-1000 grayscale-[30%] group-hover:grayscale-0" />
                   </div>
                 </div>
                 
                 {/* Image 4 */}
                 <div 
                   className="relative w-full cursor-pointer group lg:scale-[1.05]"
-                  onClick={() => setSelectedImage("https://www.chishtiyasufifoundation.com/assets/img/team/langar1.jpg")}
+                  onClick={() => setSelectedImage("/langar1.jpg")}
                 >
                   <div className="absolute inset-0 bg-[#ff0000]/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                   
@@ -190,7 +190,7 @@ export function HussainiLangar() {
                   
                   <div className="relative w-full overflow-hidden border border-[#550000] z-10 bg-[#050000]">
                     <div className="absolute inset-0 bg-[#ff0000]/20 mix-blend-color z-10 group-hover:opacity-0 transition-opacity duration-700 pointer-events-none"></div>
-                    <img src="https://www.chishtiyasufifoundation.com/assets/img/team/langar1.jpg" alt="Serving the Blessed Food" className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-1000 grayscale-[30%] group-hover:grayscale-0" />
+                    <img src="/langar1.jpg" alt="Volunteers serving Hussaini Langar meals in Ajmer Sharif" loading="lazy" decoding="async" className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-1000 grayscale-[30%] group-hover:grayscale-0" />
                   </div>
                 </div>
               </div>
@@ -203,7 +203,7 @@ export function HussainiLangar() {
               transition={{ duration: 1 }}
             >
               <div className="flex items-center gap-4 mb-8 justify-end">
-                <h3 className={`${language === 'ur' ? 'font-["Georgia"] text-[24px] md:text-[60px]' : (language === 'hi' ? 'text-[24px] md:text-[55px] hi-font-amita' : t.fontClassSerif + ' text-[24px] md:text-[40px]')} text-[#990000] font-bold tracking-widest uppercase text-right langar-urdu-food-title`}>
+                <h3 className={`${language === 'ur' ? 'font-["Noto_Naskh_Arabic"] text-[24px] md:text-[60px]' : (language === 'hi' ? 'text-[24px] md:text-[55px] hi-font-amita' : t.fontClassSerif + ' text-[24px] md:text-[40px]')} text-[#990000] font-bold tracking-widest uppercase text-right langar-urdu-food-title`}>
                   {(lt as any).card2Title}
                 </h3>
                 <div className="w-1.5 h-12 bg-[#ff0000]"></div>
@@ -250,7 +250,8 @@ export function HussainiLangar() {
               <div className="relative overflow-hidden border-2 border-[#ff0000]/20 bg-[#050000] w-full aspect-[16/9] transition-all duration-500 group-hover:border-[#ff0000] rounded-md z-10 shadow-[0_0_30px_rgba(255,0,0,0.05)] group-hover:shadow-[0_0_40px_rgba(255,0,0,0.3)]">
                 <iframe
                   src="https://www.youtube.com/embed/w-34MDDwuVY?si=5pUye_DugLGInvUy"
-                  title="YouTube video player"
+                  title="Hussaini Langar Ajmer Sharif Archive Video 1 — Maulai Growh Foundation"
+                  loading="lazy"
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -280,7 +281,8 @@ export function HussainiLangar() {
               <div className="relative overflow-hidden border-2 border-[#ff0000]/20 bg-[#050000] w-full aspect-[16/9] transition-all duration-500 group-hover:border-[#ff0000] rounded-md z-10 shadow-[0_0_30px_rgba(255,0,0,0.05)] group-hover:shadow-[0_0_40px_rgba(255,0,0,0.3)]">
                 <iframe
                   src="https://www.youtube.com/embed/0FeM-O0ypto?si=UcNEJRVIpkjLk2eV"
-                  title="YouTube video player"
+                  title="Hussaini Langar Ajmer Sharif Archive Video 2 — Maulai Growh Foundation"
+                  loading="lazy"
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -307,7 +309,7 @@ export function HussainiLangar() {
            className="flex justify-center mb-32 md:mb-48 px-4"
         >
           <div className="inline-flex items-center justify-center border-y border-[#330000] py-6 px-2 sm:px-10 w-full md:w-auto mx-auto overflow-hidden">
-            <p className={`text-[#ff0000] ${language === 'en' ? 'text-[12px] min-[360px]:text-[13px] min-[400px]:text-[14.5px] md:text-[18px] text-center' : (language === 'ur' ? 'text-[12px] min-[360px]:text-[13px] min-[400px]:text-[14.5px] md:text-[30px] font-["Georgia"]' : (language === 'hi' ? 'text-[12px] min-[360px]:text-[13px] min-[400px]:text-[14.5px] md:text-[28px] hi-font-asar font-bold' : 'text-[12px] md:text-[18px]'))} font-semibold tracking-normal min-[360px]:tracking-[0.03em] sm:tracking-[0.15em] uppercase text-center md:whitespace-nowrap ${language === 'ur' || language === 'hi' ? '' : t.fontClassSans}`}>
+            <p className={`text-[#ff0000] ${language === 'en' ? 'text-[12px] min-[360px]:text-[13px] min-[400px]:text-[14.5px] md:text-[18px] text-center' : (language === 'ur' ? 'text-[12px] min-[360px]:text-[13px] min-[400px]:text-[14.5px] md:text-[30px] font-["Noto_Naskh_Arabic"]' : (language === 'hi' ? 'text-[12px] min-[360px]:text-[13px] min-[400px]:text-[14.5px] md:text-[28px] hi-font-asar font-bold' : 'text-[12px] md:text-[18px]'))} font-semibold tracking-normal min-[360px]:tracking-[0.03em] sm:tracking-[0.15em] uppercase text-center md:whitespace-nowrap ${language === 'ur' || language === 'hi' ? '' : t.fontClassSans}`}>
               {language === 'en' ? (
                 <>
                   <span className="block whitespace-normal md:whitespace-nowrap">Due to unavoidable<br className="md:hidden" /> circumstances,</span>
@@ -353,7 +355,7 @@ export function HussainiLangar() {
               {/* Text Content */}
               <div className="w-full flex flex-col items-center text-center">
                 
-                <h3 className={`${language === 'ur' ? 'font-["Georgia"] text-[40px] md:text-[56px] lg:text-[85px]' : (language === 'hi' ? 'text-[40px] md:text-[56px] lg:text-[70px] hi-font-amita' : t.fontClassSerif + ' text-[40px] md:text-[56px] lg:text-[70px]')} text-[#ff0000] tracking-[0.05em] uppercase font-bold leading-[1.1] mb-8 drop-shadow-md langar-urdu-vision-title`}>
+                <h3 className={`${language === 'ur' ? 'font-["Noto_Naskh_Arabic"] text-[40px] md:text-[56px] lg:text-[85px]' : (language === 'hi' ? 'text-[40px] md:text-[56px] lg:text-[70px] hi-font-amita' : t.fontClassSerif + ' text-[40px] md:text-[56px] lg:text-[70px]')} text-[#ff0000] tracking-[0.05em] uppercase font-bold leading-[1.1] mb-8 drop-shadow-md langar-urdu-vision-title`}>
                   {lt.visionTitle}
                 </h3>
                 
@@ -371,7 +373,7 @@ export function HussainiLangar() {
                 <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#ff0000]/10 flex items-center justify-center mb-4 md:mb-6 text-[#ff0000] group-hover:scale-110 transition-transform duration-500">
                   <HeartHandshake size={28} strokeWidth={1.5} className="md:w-8 md:h-8 w-6 h-6" />
                 </div>
-                <h4 className={`text-[#ff0000] text-[24px] md:text-[30px] ${language === 'ur' ? 'md:text-[45px] font-["Georgia"]' : (language === 'hi' ? 'md:text-[37px] hi-font-asar' : '')} mb-2 md:mb-4 font-bold ${language === 'ur' || language === 'hi' ? '' : t.fontClassSerif} text-center tracking-wider langar-urdu-cta-title`}>{(lt as any).bePartOfMission || "Be Part of the Mission"}</h4>
+                <h4 className={`text-[#ff0000] text-[24px] md:text-[30px] ${language === 'ur' ? 'md:text-[45px] font-["Noto_Naskh_Arabic"]' : (language === 'hi' ? 'md:text-[37px] hi-font-asar' : '')} mb-2 md:mb-4 font-bold ${language === 'ur' || language === 'hi' ? '' : t.fontClassSerif} text-center tracking-wider langar-urdu-cta-title`}>{(lt as any).bePartOfMission || "Be Part of the Mission"}</h4>
                 <p className={`text-gray-400 text-center text-[16px] md:text-[20px] max-w-[350px] ${language === 'ur' ? 'leading-[1.8] md:leading-[41.5714px]' : ''} ${language === 'hi' ? 'hi-font-asar' : ''} mb-6 md:mb-8 langar-urdu-cta-desc ${t.fontClassSans}`}>
                   {language === 'hi' ? (
                     <>आपका योगदान हमें ज़रूरतमंदों को<br />भोजन कराने में मदद करता है।</>
@@ -381,7 +383,7 @@ export function HussainiLangar() {
                 </p>
                 
                 <button 
-                  onClick={() => navigate('/donate')}
+                  onClick={() => navigate('/hussaini-langar-portal')}
                   className={`group/btn relative w-full px-4 sm:px-6 md:px-8 ${language === 'ur' ? 'h-auto min-h-[72px] py-3.5 rounded-2xl md:rounded-full' : 'h-[50px] md:h-[56px] rounded-full'} flex items-center justify-center bg-[#ff0000] text-white overflow-hidden shadow-[0_0_20px_rgba(255,0,0,0.4)] hover:shadow-[0_0_35px_rgba(255,0,0,0.6)] transition-all duration-300 hover:-translate-y-1`}
                 >
                   <div className="absolute inset-0 bg-white/20 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-500 ease-out rounded-2xl md:rounded-full"></div>
@@ -415,9 +417,10 @@ export function HussainiLangar() {
           >
             <button
               onClick={() => setSelectedImage(null)}
-              className="absolute top-8 right-8 text-white/50 hover:text-[#ff0000] transition-colors z-50 p-2"
+              aria-label="Close image preview"
+              className="absolute top-8 right-8 text-white/50 hover:text-[#ff0000] transition-colors z-50 p-2 max-[579px]:top-4 max-[579px]:right-4 max-[579px]:w-11 max-[579px]:h-11 max-[579px]:rounded-full max-[579px]:bg-black/80 max-[579px]:border max-[579px]:border-[#ff0000]/40 max-[579px]:text-white max-[579px]:flex max-[579px]:items-center max-[579px]:justify-center"
             >
-              <X className="w-10 h-10" />
+              <X className="w-10 h-10 max-[579px]:w-6 max-[579px]:h-6" />
             </button>
             <motion.img
               initial={{ scale: 0.9, opacity: 0 }}

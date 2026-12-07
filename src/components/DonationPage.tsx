@@ -5,10 +5,11 @@ import {
   Heart, ArrowRight, ShieldCheck, CheckCircle2,
   AlertCircle, ChevronLeft, ChevronDown, CreditCard, Smartphone,
   Landmark, Wallet, Download, Share2, X, Copy, Check,
-  ExternalLink, Search, MessageCircle, Clock, MapPin
+  ExternalLink, Search, MessageCircle, Clock, MapPin, RefreshCw, Mail
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { donationTranslations } from './DonationTranslations';
+import { useLocalQrDataUrl } from './LocalQrCode';
 import {
   FieldErrorCode,
   getMobileMaxLength,
@@ -25,6 +26,12 @@ import {
   findCountryByName,
   getCitiesForCountry,
 } from '../data/locationsData';
+import {
+  findLocalReceiptByRef,
+  getLocalReceipts,
+  normalizeReceiptQuery,
+  saveReceiptLocally,
+} from '../utils/receiptStorage';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -41,6 +48,10 @@ const itemVariants = {
 
 interface DonationConfig {
   razorpayEnabled: boolean;
+  autoQrEnabled?: boolean;
+  qrAddonActive?: boolean;
+  recurringPlanConfigured?: boolean;
+  internationalEnabled?: boolean;
   razorpayKeyId: string;
   upi: {
     id: string;
@@ -75,6 +86,11 @@ interface DonationReceipt {
   require80G?: boolean;
   paymentMethod: string;
   status: string;
+  receiptStatus?: string;
+  receiptEmailSentAt?: string | null;
+  receiptEmailAttempts?: number;
+  receiptEmailError?: string | null;
+  receiptAccessToken?: string;
   createdAt: string;
 }
 
@@ -101,6 +117,7 @@ async function fetchJsonWithFallback(urls: string[], init?: RequestInit) {
 
 const DEFAULT_CONFIG: DonationConfig = {
   razorpayEnabled: false,
+  autoQrEnabled: false,
   razorpayKeyId: ENV_RAZORPAY_KEY_ID,
   upi: {
     id: 'syedgggurdezi@okicici',
@@ -187,8 +204,27 @@ export function DonationPage() {
   const [isModalScrolled, setIsModalScrolled] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [activePayTab, setActivePayTab] = useState<'upi' | 'bank' | 'gateway'>('upi');
-  const [utrNumber, setUtrNumber] = useState('');
+  const [upiAppLaunched, setUpiAppLaunched] = useState(false);
+  const [returnedFromUpi, setReturnedFromUpi] = useState(false);
   const [copiedField, setCopiedField] = useState<string | null>(null);
+  const [liveQr, setLiveQr] = useState<{
+    qrId: string;
+    imageUrl: string;
+    closeBy: number;
+    receiptNumber: string;
+    statusToken: string;
+  } | null>(null);
+  const [liveQrLoading, setLiveQrLoading] = useState(false);
+  const [liveQrExpired, setLiveQrExpired] = useState(false);
+  const [liveQrFallback, setLiveQrFallback] = useState(false);
+  const [liveQrRemainingSec, setLiveQrRemainingSec] = useState(0);
+  const liveQrRef = useRef<{
+    qrId: string;
+    imageUrl: string;
+    closeBy: number;
+    receiptNumber: string;
+    statusToken: string;
+  } | null>(null);
 
   const [step1Error, setStep1Error] = useState('');
   const [step2Error, setStep2Error] = useState('');
@@ -199,12 +235,23 @@ export function DonationPage() {
   const [shareFeedback, setShareFeedback] = useState('');
 
   const [receiptData, setReceiptData] = useState<DonationReceipt | null>(null);
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+  const [isResendingEmail, setIsResendingEmail] = useState(false);
+  const [resendEmailFeedback, setResendEmailFeedback] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
 
   // Receipt verification lookup state
   const [lookupRef, setLookupRef] = useState('');
   const [lookupLoading, setLookupLoading] = useState(false);
   const [lookupError, setLookupError] = useState('');
   const [lookupResult, setLookupResult] = useState<DonationReceipt | null>(null);
+  const [recentReceipts, setRecentReceipts] = useState<DonationReceipt[]>([]);
+
+  useEffect(() => {
+    setRecentReceipts(getLocalReceipts());
+  }, []);
 
   // Searchable dropdown states for Country Code, Country, and City
   const [codeDropdownOpen, setCodeDropdownOpen] = useState(false);
@@ -258,6 +305,256 @@ export function DonationPage() {
       setCodeSearch('');
     }
   }, [codeDropdownOpen]);
+
+  useEffect(() => {
+    if (!showPaymentModal || !upiAppLaunched) return;
+    const handleReturn = () => {
+      if (document.visibilityState === 'visible') {
+        setReturnedFromUpi(true);
+      }
+    };
+    const handleFocus = () => setReturnedFromUpi(true);
+    document.addEventListener('visibilitychange', handleReturn);
+    window.addEventListener('focus', handleFocus);
+    return () => {
+      document.removeEventListener('visibilitychange', handleReturn);
+      window.removeEventListener('focus', handleFocus);
+    };
+  }, [showPaymentModal, upiAppLaunched]);
+
+  const closeActiveLiveQr = () => {
+    const current = liveQrRef.current;
+    if (current) {
+      fetch(`/api/razorpay/close-qr/${encodeURIComponent(current.qrId)}`, {
+        method: 'POST',
+        headers: { 'x-qr-token': current.statusToken },
+      }).catch(() => {});
+    }
+    liveQrRef.current = null;
+    setLiveQr(null);
+    setLiveQrExpired(false);
+    setLiveQrRemainingSec(0);
+  };
+
+  const handleClosePaymentModal = () => {
+    if (isProcessing) return;
+    closeActiveLiveQr();
+    setShowPaymentModal(false);
+  };
+
+  const createLiveUpiQr = async () => {
+    const amountToPay = Number(customAmount || amount || '0');
+    if (!Number.isFinite(amountToPay) || amountToPay < 1) return;
+    closeActiveLiveQr();
+    setLiveQrLoading(true);
+    setLiveQrExpired(false);
+    setLiveQrFallback(false);
+    setPaymentError('');
+    try {
+      const cleanDigits = details.mobile.replace(/\D/g, '');
+      const cleanDialDigits = details.countryCode.replace(/\D/g, '');
+      const formattedContact = cleanDialDigits ? `+${cleanDialDigits}${cleanDigits}` : cleanDigits;
+      const res = await fetch('/api/razorpay/create-qr', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: amountToPay,
+          currency: 'INR',
+          donorName: details.fullName.trim(),
+          donorEmail: details.email.trim(),
+          countryCode: details.countryCode,
+          mobile: cleanDigits,
+          donorMobile: formattedContact,
+          donorType,
+          frequency,
+          country: details.country.trim(),
+          city: details.city.trim(),
+          pan: details.pan.trim().toUpperCase(),
+          require80G: details.require80G,
+          prayerRequest: details.prayerRequest.trim(),
+          paymentMethod: activePayTab === 'bank' ? 'bank_transfer' : 'upi',
+          cause,
+        }),
+      });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setLiveQrFallback(true);
+        return;
+      }
+      const data = await res.json();
+      if (!res.ok || !data?.success || !data?.qrId || !data?.statusToken) {
+        setLiveQrFallback(true);
+        return;
+      }
+      const nextQr = {
+        qrId: String(data.qrId),
+        imageUrl: String(data.imageUrl || ''),
+        closeBy: Number(data.closeBy || Math.floor(Date.now() / 1000) + 1200),
+        receiptNumber: String(data.receiptNumber || ''),
+        statusToken: String(data.statusToken),
+      };
+      liveQrRef.current = nextQr;
+      setLiveQr(nextQr);
+      setLiveQrRemainingSec(Math.max(0, nextQr.closeBy - Math.floor(Date.now() / 1000)));
+    } catch {
+      setLiveQrFallback(true);
+    } finally {
+      setLiveQrLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!showPaymentModal || (activePayTab !== 'upi' && activePayTab !== 'bank')) return;
+    if (liveQr || liveQrLoading || liveQrExpired || liveQrFallback) return;
+    if (!config.autoQrEnabled && !config.razorpayEnabled) {
+      setLiveQrFallback(true);
+      return;
+    }
+    createLiveUpiQr();
+  }, [
+    showPaymentModal,
+    activePayTab,
+    config.autoQrEnabled,
+    config.razorpayEnabled,
+    liveQr,
+    liveQrLoading,
+    liveQrExpired,
+    liveQrFallback,
+  ]);
+
+  useEffect(() => {
+    if (!showPaymentModal || !liveQr || liveQrExpired) return;
+    let cancelled = false;
+    let inFlight = false;
+
+    const checkStatus = async () => {
+      if (cancelled || inFlight) return;
+      inFlight = true;
+      try {
+        const res = await fetch(`/api/razorpay/qr-status/${encodeURIComponent(liveQr.qrId)}`, {
+          headers: { 'x-qr-token': liveQr.statusToken },
+        });
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) return;
+        const data = await res.json();
+        if (cancelled) return;
+        if (res.ok && data?.paid && data?.donation) {
+          liveQrRef.current = null;
+          setLiveQr(null);
+          saveReceiptLocally(data.donation);
+          setRecentReceipts(getLocalReceipts());
+          setReceiptData(data.donation);
+          setIsProcessing(false);
+          setShowPaymentModal(false);
+          setStep(4);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        if (res.ok && data?.qrStatus === 'closed' && data?.closeReason !== 'paid') {
+          setLiveQrExpired(true);
+        }
+      } catch {
+        // Retry on next interval
+      } finally {
+        inFlight = false;
+      }
+    };
+
+    const pollTimer = window.setInterval(checkStatus, 3000);
+    const countdownTimer = window.setInterval(() => {
+      const left = Math.max(0, liveQr.closeBy - Math.floor(Date.now() / 1000));
+      setLiveQrRemainingSec(left);
+      if (left <= 0) {
+        setLiveQrExpired(true);
+      }
+    }, 1000);
+
+    const handleVis = () => {
+      if (document.visibilityState === 'visible') {
+        checkStatus();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVis);
+    window.addEventListener('focus', checkStatus);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(pollTimer);
+      window.clearInterval(countdownTimer);
+      document.removeEventListener('visibilitychange', handleVis);
+      window.removeEventListener('focus', checkStatus);
+    };
+  }, [showPaymentModal, liveQr, liveQrExpired]);
+
+  useEffect(() => {
+    if (
+      step !== 4 ||
+      !receiptData ||
+      receiptData.status !== 'SUCCESS' ||
+      !receiptData.receiptAccessToken
+    ) {
+      return;
+    }
+    if (
+      receiptData.receiptStatus === 'EMAIL_SENT' ||
+      receiptData.receiptStatus === 'EMAIL_FAILED'
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+    let polls = 0;
+    const maxPolls = 6;
+    const recNo = receiptData.receiptNumber;
+    const accessToken = receiptData.receiptAccessToken;
+
+    const checkEmailStatus = async () => {
+      if (cancelled || polls >= maxPolls) return;
+      polls += 1;
+      try {
+        const res = await fetch(
+          `/api/donations/receipt-email-status/${encodeURIComponent(recNo)}?token=${encodeURIComponent(accessToken)}`
+        );
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) return;
+        const data = await res.json();
+        if (cancelled) return;
+        if (data?.receiptStatus) {
+          setReceiptData((prev) =>
+            prev && prev.receiptNumber === recNo
+              ? {
+                  ...prev,
+                  receiptStatus: data.receiptStatus,
+                  receiptEmailSentAt: data.emailSentAt ?? prev.receiptEmailSentAt,
+                  receiptEmailAttempts: data.emailAttempts ?? prev.receiptEmailAttempts,
+                  receiptEmailError: data.lastError ?? prev.receiptEmailError,
+                }
+              : prev
+          );
+          if (data.receiptStatus === 'EMAIL_SENT' || data.receiptStatus === 'EMAIL_FAILED') {
+            window.clearInterval(intervalId);
+          }
+        }
+      } catch {
+        // Ignore transient status check failures
+      }
+    };
+
+    const initialTimer = window.setTimeout(checkEmailStatus, 1200);
+    const intervalId = window.setInterval(checkEmailStatus, 2500);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(initialTimer);
+      window.clearInterval(intervalId);
+    };
+  }, [
+    step,
+    receiptData?.receiptNumber,
+    receiptData?.receiptAccessToken,
+    receiptData?.receiptStatus,
+    receiptData?.status,
+  ]);
 
   const activeDialCountry = useMemo(
     () => findCountryByDialCode(details.countryCode, details.country),
@@ -375,6 +672,10 @@ export function DonationPage() {
           const data = result.data;
           setConfig({
             razorpayEnabled: Boolean(data.razorpayEnabled),
+            autoQrEnabled: Boolean(data.autoQrEnabled ?? data.razorpayEnabled),
+            qrAddonActive: Boolean(data.qrAddonActive),
+            recurringPlanConfigured: Boolean(data.recurringPlanConfigured),
+            internationalEnabled: Boolean(data.internationalEnabled),
             razorpayKeyId: cleanRazorpayKey(data.razorpayKeyId || ENV_RAZORPAY_KEY_ID),
             upi: data.upi || DEFAULT_CONFIG.upi,
             bank: data.bank || DEFAULT_CONFIG.bank,
@@ -405,8 +706,12 @@ export function DonationPage() {
     { id: 'card', name: dt.methods.card, icon: <CreditCard size={20} />, sub: dt.methods.cardSub },
     { id: 'netbanking', name: dt.methods.netbanking, icon: <Landmark size={20} />, sub: dt.methods.netbankingSub },
     { id: 'wallet', name: dt.methods.wallet, icon: <Wallet size={20} />, sub: dt.methods.walletSub },
-    { id: 'applepay', name: dt.methods.applepay, icon: <Smartphone size={20} />, sub: dt.methods.applepaySub },
-    { id: 'int_card', name: dt.methods.int_card, icon: <CreditCard size={20} />, sub: dt.methods.int_cardSub },
+    ...(config.internationalEnabled || donorType !== 'indian'
+      ? [
+          { id: 'applepay', name: dt.methods.applepay, icon: <Smartphone size={20} />, sub: dt.methods.applepaySub },
+          { id: 'int_card', name: dt.methods.int_card, icon: <CreditCard size={20} />, sub: dt.methods.int_cardSub },
+        ]
+      : []),
   ];
 
   const getDonationAmount = () => customAmount || amount || '0';
@@ -587,99 +892,13 @@ export function DonationPage() {
     }
 
     setPaymentError('');
-    setUtrNumber('');
+    setUpiAppLaunched(false);
+    setReturnedFromUpi(false);
+    closeActiveLiveQr();
+    setLiveQrFallback(false);
     setActivePayTab('upi');
     setIsModalScrolled(false);
     setShowPaymentModal(true);
-  };
-
-  const handleDirectSubmit = async (method: 'upi' | 'bank_transfer') => {
-    const cleanUtr = utrNumber.trim();
-    if (cleanUtr.length < 6) {
-      setPaymentError(dt.alertEnterUtr);
-      return;
-    }
-
-    setPaymentError('');
-    setIsProcessing(true);
-    const cleanDigits = details.mobile.replace(/\D/g, '');
-    const buildClientReceipt = (): DonationReceipt => ({
-      receiptNumber: createLocalReceiptNumber(),
-      orderId: `DIRECT-${Date.now()}`,
-      paymentId: cleanUtr,
-      utrNumber: cleanUtr,
-      amount: getNumericAmount(),
-      currency: 'INR',
-      cause,
-      donorType,
-      frequency,
-      donorName: details.fullName.trim(),
-      donorEmail: details.email.trim(),
-      donorMobile: `${details.countryCode}${cleanDigits}`,
-      country: details.country.trim(),
-      city: details.city.trim(),
-      pan: details.pan.trim().toUpperCase(),
-      require80G: details.require80G,
-      paymentMethod: method,
-      status: 'PENDING_VERIFICATION',
-      createdAt: new Date().toISOString()
-    });
-
-    try {
-      const response = await fetch('/api/donations/submit-direct', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          amount: getNumericAmount(),
-          currency: 'INR',
-          donorName: details.fullName.trim(),
-          donorEmail: details.email.trim(),
-          countryCode: details.countryCode,
-          mobile: cleanDigits,
-          donorMobile: `${details.countryCode}${cleanDigits}`,
-          donorType,
-          frequency,
-          country: details.country.trim(),
-          city: details.city.trim(),
-          pan: details.pan.trim().toUpperCase(),
-          require80G: details.require80G,
-          prayerRequest: details.prayerRequest.trim(),
-          cause,
-          paymentMethod: method,
-          utrNumber: cleanUtr
-        })
-      });
-
-      const contentType = response.headers.get('content-type') || '';
-      if (!contentType.includes('application/json')) {
-        // Static hosting (e.g. Netlify) without backend API: generate official donor receipt locally
-        setReceiptData(buildClientReceipt());
-        setIsProcessing(false);
-        setShowPaymentModal(false);
-        setStep(4);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-
-      const data = await response.json();
-      if (!response.ok || !data.success) {
-        setPaymentError(data.error || 'Could not record donation. Please check your UTR reference.');
-        setIsProcessing(false);
-        return;
-      }
-
-      setReceiptData(data.donation);
-      setIsProcessing(false);
-      setShowPaymentModal(false);
-      setStep(4);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch {
-      setReceiptData(buildClientReceipt());
-      setIsProcessing(false);
-      setShowPaymentModal(false);
-      setStep(4);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
   };
 
   const handleProcessRazorpay = async (methodId: string) => {
@@ -712,7 +931,7 @@ export function DonationPage() {
         }
       }
 
-      if (!effectiveKey) {
+      if (!effectiveKey || !serverOrdersEnabled) {
         setPaymentError(dt.gatewayUnavailableNotice);
         setIsProcessing(false);
         return;
@@ -730,48 +949,67 @@ export function DonationPage() {
       const formattedContact = cleanDialDigits ? `+${cleanDialDigits}${cleanDigits}` : cleanDigits;
       const amountToPay = getNumericAmount();
       const amountInPaise = Math.round(amountToPay * 100);
-      let serverOrder: { id: string; amount: number; currency: string; receiptNumber?: string } | null = null;
+      let serverOrder: {
+        id: string;
+        amount: number;
+        currency: string;
+        receiptNumber?: string;
+        statusToken?: string;
+        closeBy?: number;
+      } | null = null;
 
-      // Use server-side Orders API when both Key ID & Secret are configured on Express or Netlify Functions.
-      if (serverOrdersEnabled) {
-        const orderResult = await fetchJsonWithFallback(
-          ['/api/razorpay/create-order', '/.netlify/functions/razorpay-create-order'],
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              amount: amountToPay,
-              currency: 'INR',
-              donorName: details.fullName.trim(),
-              donorEmail: details.email.trim(),
-              countryCode: details.countryCode,
-              mobile: cleanDigits,
-              donorMobile: formattedContact,
-              donorType,
-              frequency,
-              country: details.country.trim(),
-              city: details.city.trim(),
-              pan: details.pan.trim().toUpperCase(),
-              require80G: details.require80G,
-              prayerRequest: details.prayerRequest.trim(),
-              paymentMethod: `razorpay_${methodId}`,
-              cause
-            })
-          }
-        );
-
-        if (orderResult) {
-          const { res: orderRes, data: order } = orderResult;
-          if (orderRes.status === 503 && order?.code === 'MISSING_SECRET') {
-            serverOrder = null;
-          } else if (!orderRes.ok || order.error) {
-            setPaymentError(order.error || 'Could not initiate payment order.');
-            setIsProcessing(false);
-            return;
-          } else if (order?.id) {
-            serverOrder = order;
-          }
+      const orderResult = await fetchJsonWithFallback(
+        ['/api/razorpay/create-order', '/.netlify/functions/razorpay-create-order'],
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            amount: amountToPay,
+            currency: 'INR',
+            donorName: details.fullName.trim(),
+            donorEmail: details.email.trim(),
+            countryCode: details.countryCode,
+            mobile: cleanDigits,
+            donorMobile: formattedContact,
+            donorType,
+            frequency,
+            mandateConsent: frequency === 'monthly',
+            country: details.country.trim(),
+            city: details.city.trim(),
+            pan: details.pan.trim().toUpperCase(),
+            require80G: details.require80G,
+            prayerRequest: details.prayerRequest.trim(),
+            paymentMethod: `razorpay_${methodId}`,
+            cause
+          })
         }
+      );
+
+      if (orderResult) {
+        const { res: orderRes, data: order } = orderResult;
+        if (!orderRes.ok || order.error || !order?.id) {
+          setPaymentError(order?.error || 'Could not initiate payment order.');
+          setIsProcessing(false);
+          return;
+        }
+        serverOrder = order;
+        if (order.statusToken) {
+          const trackedOrder = {
+            qrId: String(order.id),
+            imageUrl: liveQrRef.current?.imageUrl || '',
+            closeBy: Number(order.closeBy || Math.floor(Date.now() / 1000) + 1200),
+            receiptNumber: String(order.receiptNumber || ''),
+            statusToken: String(order.statusToken),
+          };
+          liveQrRef.current = trackedOrder;
+          setLiveQr(trackedOrder);
+          setLiveQrExpired(false);
+          setLiveQrRemainingSec(Math.max(0, trackedOrder.closeBy - Math.floor(Date.now() / 1000)));
+        }
+      } else {
+        setPaymentError('Could not connect to payment verification server. Please try again.');
+        setIsProcessing(false);
+        return;
       }
 
       // Razorpay Checkout iframe requires an absolute HTTPS URL for the logo
@@ -779,6 +1017,15 @@ export function DonationPage() {
         window.location.protocol === 'https:'
           ? `${window.location.origin}/logo.png`
           : undefined;
+
+      const checkoutMethodMap: Record<string, string> = {
+        upi: 'upi',
+        card: 'card',
+        int_card: 'card',
+        netbanking: 'netbanking',
+        wallet: 'wallet',
+      };
+      const targetInstrument = checkoutMethodMap[methodId];
 
       const options: Record<string, unknown> = {
         key: effectiveKey,
@@ -788,6 +1035,31 @@ export function DonationPage() {
         description: cause,
         ...(logoUrl ? { image: logoUrl } : {}),
         ...(serverOrder ? { order_id: serverOrder.id } : {}),
+        ...(targetInstrument
+          ? {
+              config: {
+                display: {
+                  blocks: {
+                    preferred: {
+                      name:
+                        methodId === 'upi'
+                          ? 'Pay via UPI QR / Apps'
+                          : methodId === 'netbanking'
+                          ? 'Pay via NetBanking'
+                          : methodId === 'wallet'
+                          ? 'Pay via Wallets'
+                          : 'Pay via Card',
+                      instruments: [{ method: targetInstrument }],
+                    },
+                  },
+                  sequence: ['block.preferred'],
+                  preferences: {
+                    show_default_blocks: true,
+                  },
+                },
+              },
+            }
+          : {}),
         notes: {
           cause,
           donor_name: details.fullName.trim(),
@@ -814,60 +1086,37 @@ export function DonationPage() {
             paymentMethod: `razorpay_${methodId}`
           };
 
-          if (serverOrder) {
-            const verifyResult = await fetchJsonWithFallback(
-              ['/api/razorpay/verify', '/.netlify/functions/razorpay-verify'],
-              {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  ...response,
-                  donationDetails: donationMeta
-                })
-              }
-            );
-            if (verifyResult) {
-              const { data: result } = verifyResult;
-              if (result.success && result.donation) {
-                setReceiptData(result.donation);
-                setIsProcessing(false);
-                setShowPaymentModal(false);
-                setStep(4);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                return;
-              } else {
-                setPaymentError(result.message || 'Payment verification failed!');
-                setIsProcessing(false);
-                return;
-              }
+          const verifyResult = await fetchJsonWithFallback(
+            ['/api/razorpay/verify', '/.netlify/functions/razorpay-verify'],
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                ...response,
+                donationDetails: donationMeta
+              })
             }
+          );
+
+          if (verifyResult) {
+            const { res: verifyRes, data: result } = verifyResult;
+            if (verifyRes.ok && result?.success && result?.donation) {
+              saveReceiptLocally(result.donation);
+              setRecentReceipts(getLocalReceipts());
+              setReceiptData(result.donation);
+              setIsProcessing(false);
+              setShowPaymentModal(false);
+              setStep(4);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              return;
+            }
+            setPaymentError(result?.message || 'Payment verification failed on server.');
+            setIsProcessing(false);
+            return;
           }
 
-          const directReceipt: DonationReceipt = {
-            receiptNumber: donationMeta.receiptNumber,
-            orderId: response.razorpay_order_id || `RZP-${Date.now()}`,
-            paymentId: response.razorpay_payment_id || `PAY-${Date.now()}`,
-            amount: amountToPay,
-            currency: 'INR',
-            cause,
-            donorType,
-            frequency,
-            donorName: details.fullName.trim(),
-            donorEmail: details.email.trim(),
-            donorMobile: formattedContact,
-            country: details.country.trim(),
-            city: details.city.trim(),
-            pan: details.pan.trim().toUpperCase(),
-            require80G: details.require80G,
-            paymentMethod: `razorpay_${methodId}`,
-            status: 'SUCCESS',
-            createdAt: new Date().toISOString()
-          };
-          setReceiptData(directReceipt);
+          setPaymentError('Unable to verify payment signature with server. Please use your Transaction ID in Verify Receipt below.');
           setIsProcessing(false);
-          setShowPaymentModal(false);
-          setStep(4);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
         },
         prefill: {
           name: details.fullName.trim(),
@@ -902,8 +1151,35 @@ export function DonationPage() {
     }
   };
 
-  const handleDownloadReceipt = () => {
-    if (!receiptData) return;
+  const handleDownloadReceipt = async () => {
+    if (!receiptData || isDownloadingPdf) return;
+
+    if (receiptData.status === 'SUCCESS' && receiptData.receiptAccessToken) {
+      setIsDownloadingPdf(true);
+      try {
+        const res = await fetch(
+          `/api/donations/receipt-pdf/${encodeURIComponent(receiptData.receiptNumber)}?token=${encodeURIComponent(receiptData.receiptAccessToken)}`
+        );
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/pdf')) {
+          const pdfBlob = await res.blob();
+          const url = URL.createObjectURL(pdfBlob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `Maulai-Growh-Foundation-Receipt-${receiptData.receiptNumber}.pdf`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          return;
+        }
+      } catch {
+        // Fall through to printable receipt fallback if server PDF is unreachable
+      } finally {
+        setIsDownloadingPdf(false);
+      }
+    }
+
     const formattedDate = new Date(receiptData.createdAt).toLocaleString();
     const causeText = dt.causes[receiptData.cause as keyof typeof dt.causes] || receiptData.cause;
     const methodLabel =
@@ -913,7 +1189,11 @@ export function DonationPage() {
         ? dt.methodBank
         : dt.methodGateway;
     const statusLabel =
-      receiptData.status === 'SUCCESS' ? dt.statusVerified : dt.statusPendingVerify;
+      receiptData.status === 'SUCCESS'
+        ? dt.statusVerified
+        : receiptData.status === 'CONFIRMED'
+        ? dt.statusConfirmed
+        : dt.statusPendingVerify;
 
     const receiptHtml = `<!DOCTYPE html>
 <html lang="en">
@@ -961,7 +1241,6 @@ export function DonationPage() {
       <tr><td class="label">Cause</td><td class="value">${escapeHtml(causeText)}</td></tr>
       <tr><td class="label">Frequency</td><td class="value">${escapeHtml(receiptData.frequency === 'monthly' ? 'Monthly' : 'One Time')}</td></tr>
       <tr><td class="label">Payment Method</td><td class="value">${escapeHtml(methodLabel)}</td></tr>
-      ${receiptData.pan ? `<tr><td class="label">PAN (80G)</td><td class="value">${escapeHtml(receiptData.pan)}</td></tr>` : ''}
     </table>
     <div class="footer">
       <p>Offered as Nazar-o-Niyaz / Khums in service of humanity.</p>
@@ -981,6 +1260,58 @@ export function DonationPage() {
     link.click();
     document.body.removeChild(link);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const handleResendReceiptEmail = async () => {
+    if (
+      !receiptData ||
+      receiptData.status !== 'SUCCESS' ||
+      !receiptData.receiptAccessToken ||
+      isResendingEmail
+    ) {
+      return;
+    }
+    setIsResendingEmail(true);
+    setResendEmailFeedback(null);
+    try {
+      const res = await fetch('/api/donations/resend-receipt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          receiptNumber: receiptData.receiptNumber,
+          token: receiptData.receiptAccessToken,
+        }),
+      });
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json') ? await res.json() : null;
+      if (res.ok && data?.success) {
+        setReceiptData((prev) =>
+          prev
+            ? {
+                ...prev,
+                receiptStatus: data.receiptStatus || 'EMAIL_SENT',
+                receiptEmailSentAt: data.emailSentAt ?? new Date().toISOString(),
+                receiptEmailError: null,
+              }
+            : prev
+        );
+        setResendEmailFeedback({ type: 'success', text: dt.resendSuccessMsg });
+      } else {
+        setReceiptData((prev) =>
+          prev
+            ? {
+                ...prev,
+                receiptStatus: data?.receiptStatus || 'EMAIL_FAILED',
+              }
+            : prev
+        );
+        setResendEmailFeedback({ type: 'error', text: dt.resendFailedMsg });
+      }
+    } catch {
+      setResendEmailFeedback({ type: 'error', text: dt.resendFailedMsg });
+    } finally {
+      setIsResendingEmail(false);
+    }
   };
 
   const handleShareReceipt = async () => {
@@ -1003,10 +1334,9 @@ export function DonationPage() {
     setTimeout(() => setShareFeedback(''), 3000);
   };
 
-  const handleVerifyReceiptLookup = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const ref = lookupRef.trim();
-    if (ref.length < 4) {
+  const runReceiptLookup = async (rawInput: string) => {
+    const cleanRef = normalizeReceiptQuery(rawInput);
+    if (cleanRef.length < 4) {
       setLookupError(dt.verifyReceiptPlaceholder);
       setLookupResult(null);
       return;
@@ -1014,24 +1344,56 @@ export function DonationPage() {
     setLookupLoading(true);
     setLookupError('');
     setLookupResult(null);
+
+    const notFoundMessage = isUrdu
+      ? 'اس رسید نمبر یا UTR / ٹرانزیکشن آئی ڈی کا کوئی ریکارڈ نہیں ملا۔ براہ کرم درست نمبر درج کریں۔'
+      : isHindi
+      ? 'इस रसीद नंबर या UTR / ट्रांज़ैक्शन आईडी का कोई रिकॉर्ड नहीं मिला। कृपया सही नंबर दर्ज करें।'
+      : 'No donation or Deg booking record found for that Receipt No. or UTR / Transaction ID.';
+
     try {
-      const res = await fetch(`/api/donations/verify-receipt/${encodeURIComponent(ref)}`);
-      const data = await res.json();
-      if (!res.ok || !data.found) {
-        setLookupError(data.error || 'No donation record found.');
-      } else {
-        setLookupResult(data.receipt);
+      const res = await fetch(`/api/donations/verify-receipt?ref=${encodeURIComponent(cleanRef)}`);
+      const contentType = res.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const data = await res.json();
+        if (res.ok && data?.found && data?.receipt) {
+          setLookupResult(data.receipt);
+          setLookupLoading(false);
+          return;
+        }
       }
+
+      // Fallback to locally stored receipts (covers static hosting & recent device submissions)
+      const localMatch = findLocalReceiptByRef(cleanRef);
+      if (localMatch) {
+        setLookupResult(localMatch);
+        setLookupLoading(false);
+        return;
+      }
+
+      setLookupError(notFoundMessage);
     } catch {
-      setLookupError('Unable to verify receipt right now. Please try again.');
+      const localMatch = findLocalReceiptByRef(cleanRef);
+      if (localMatch) {
+        setLookupResult(localMatch);
+      } else {
+        setLookupError(notFoundMessage);
+      }
     } finally {
       setLookupLoading(false);
     }
   };
 
+  const handleVerifyReceiptLookup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await runReceiptLookup(lookupRef);
+  };
+
   const handleResetDonation = () => {
     setReceiptData(null);
-    setUtrNumber('');
+    setResendEmailFeedback(null);
+    setUpiAppLaunched(false);
+    setReturnedFromUpi(false);
     setPaymentError('');
     setStep2Error('');
     setStep1Error('');
@@ -1042,32 +1404,38 @@ export function DonationPage() {
 
   const amountVal = getNumericAmount() > 0 ? getNumericAmount() : 0;
   const upiUri = `upi://pay?pa=${encodeURIComponent(config.upi.id)}&pn=${encodeURIComponent(config.upi.payeeName)}&am=${encodeURIComponent(String(amountVal))}&cu=INR&tn=${encodeURIComponent(`MGF - ${cause}`)}`;
-  const upiQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
-
-  const whatsappModalUrl = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(
-    `Assalamu Alaikum, I have made a donation of ₹${getDonationAmount()} towards "${cause}".\nName: ${details.fullName}\nEmail: ${details.email}\n${utrNumber ? `UTR / Ref: ${utrNumber}` : ''}`
-  )}`;
+  const upiQrUrl = useLocalQrDataUrl(upiUri, 220);
 
   const whatsappReceiptUrl = receiptData
     ? `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(
-        `Assalamu Alaikum, please find my donation details:\nReceipt No: ${receiptData.receiptNumber}\nTransaction / UTR ID: ${receiptData.paymentId}\nAmount: ₹${receiptData.amount}\nCause: ${receiptData.cause}\nDonor: ${receiptData.donorName}`
+        `Assalamu Alaikum, please find my donation details:\nReceipt No: ${receiptData.receiptNumber}\nReference ID: ${receiptData.paymentId}\nAmount: ₹${receiptData.amount}\nCause: ${receiptData.cause}\nDonor: ${receiptData.donorName}`
       )}`
     : `https://wa.me/${config.whatsapp}`;
 
   if (step === 4 && receiptData) {
-    const isVerified = receiptData.status === 'SUCCESS';
+    const isVerified = receiptData.status === 'SUCCESS' || receiptData.status === 'CONFIRMED';
+    const receiptStatusText =
+      receiptData.status === 'SUCCESS'
+        ? dt.statusVerified
+        : receiptData.status === 'CONFIRMED'
+        ? dt.statusConfirmed
+        : receiptData.status === 'REFUNDED'
+        ? dt.statusRefunded
+        : receiptData.status === 'FAILED'
+        ? dt.statusFailed
+        : dt.statusPendingVerify;
     return (
-      <div className={`relative bg-brand-black min-h-screen pt-32 pb-20 px-4 ${isUrdu ? 'rtl' : 'ltr'}`}>
+      <div className={`donate-receipt-page relative bg-brand-black min-h-screen pt-32 pb-20 px-4 ${isUrdu ? 'rtl' : 'ltr'}`}>
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-5 mix-blend-overlay z-0" />
         <div className="max-w-3xl mx-auto relative z-10 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-[#111] p-6 sm:p-10 rounded-3xl border border-brand-gold/30 shadow-[0_0_50px_rgba(212,175,55,0.15)] relative overflow-hidden"
+            className="donate-receipt-card bg-[#111] p-6 sm:p-10 rounded-3xl border border-brand-gold/30 shadow-[0_0_50px_rgba(212,175,55,0.15)] relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-brand-gold/5 rounded-full blur-[80px] pointer-events-none" />
 
-            <div className={`w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center mx-auto mb-6 border ${isVerified ? 'bg-green-500/20 border-green-500/30' : 'bg-brand-gold/15 border-brand-gold/40'}`}>
+            <div className={`donate-receipt-icon w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center mx-auto mb-6 border ${isVerified ? 'bg-green-500/20 border-green-500/30' : 'bg-brand-gold/15 border-brand-gold/40'}`}>
               {isVerified ? (
                 <CheckCircle2 size={44} className="text-green-500" />
               ) : (
@@ -1075,13 +1443,13 @@ export function DonationPage() {
               )}
             </div>
 
-            <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-4 border ${
+            <div className={`donate-receipt-status inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-4 border ${
               isVerified
                 ? 'bg-green-500/10 text-green-400 border-green-500/30'
                 : 'bg-brand-gold/10 text-brand-gold border-brand-gold/30'
             }`}>
               <ShieldCheck size={14} />
-              {isVerified ? dt.statusVerified : dt.statusPendingVerify}
+              {receiptStatusText}
             </div>
 
             <h2 className={`text-3xl md:text-4xl text-brand-gold mb-4 ${t.fontClassSerif}`}>{dt.successTitle}</h2>
@@ -1089,7 +1457,7 @@ export function DonationPage() {
               {dt.successDesc.replace('{name}', receiptData.donorName || details.fullName)}
             </p>
 
-            <div className={`bg-black/50 border border-white/10 rounded-2xl p-5 sm:p-6 mb-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-y-5 ${isUrdu ? 'text-right' : 'text-left'}`}>
+            <div className={`donate-receipt-grid bg-black/50 border border-white/10 rounded-2xl p-5 sm:p-6 mb-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-y-5 ${isUrdu ? 'text-right' : 'text-left'}`}>
               <div>
                 <p className="text-xs text-gray-500 uppercase tracking-widest mb-1">{dt.receiptNoLabel}</p>
                 <p className="text-brand-gold font-mono font-bold text-sm sm:text-base break-all">{receiptData.receiptNumber}</p>
@@ -1122,18 +1490,64 @@ export function DonationPage() {
               </div>
             </div>
 
+            {receiptData.status === 'SUCCESS' && receiptData.receiptAccessToken && (
+              <div
+                className={`mb-6 rounded-2xl px-4 py-3.5 border flex items-start gap-3 ${isUrdu ? 'text-right' : 'text-left'} ${
+                  receiptData.receiptStatus === 'EMAIL_SENT'
+                    ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                    : receiptData.receiptStatus === 'EMAIL_FAILED'
+                    ? 'bg-amber-500/10 border-amber-500/30 text-amber-200'
+                    : 'bg-brand-gold/10 border-brand-gold/30 text-brand-gold'
+                }`}
+              >
+                <Mail size={18} className="shrink-0 mt-0.5" />
+                <p className="text-xs sm:text-sm leading-relaxed">
+                  {receiptData.receiptStatus === 'EMAIL_SENT'
+                    ? dt.emailReceiptSentBanner
+                    : receiptData.receiptStatus === 'EMAIL_FAILED'
+                    ? dt.emailReceiptFailedBanner
+                    : dt.emailReceiptSendingBanner}
+                </p>
+              </div>
+            )}
+
+            {resendEmailFeedback && (
+              <p
+                className={`text-xs sm:text-sm mb-4 font-medium ${
+                  resendEmailFeedback.type === 'success' ? 'text-emerald-400' : 'text-amber-300'
+                }`}
+              >
+                {resendEmailFeedback.text}
+              </p>
+            )}
+
             {shareFeedback && (
               <p className="text-green-400 text-sm mb-4 font-medium">{shareFeedback}</p>
             )}
 
-            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <div className="donate-receipt-actions flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={handleDownloadReceipt}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-gold text-black hover:bg-white transition-all flex items-center justify-center gap-2 font-bold uppercase tracking-widest text-xs sm:text-sm cursor-pointer"
+                disabled={isDownloadingPdf}
+                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-gold text-black hover:bg-white transition-all flex items-center justify-center gap-2 font-bold uppercase tracking-widest text-xs sm:text-sm cursor-pointer disabled:opacity-70"
               >
-                <Download size={18} /> {dt.btnReceipt}
+                <Download size={18} />{' '}
+                {receiptData.status === 'SUCCESS' && receiptData.receiptAccessToken
+                  ? dt.btnDownloadPdf
+                  : dt.btnReceipt}
               </button>
+              {receiptData.status === 'SUCCESS' && receiptData.receiptAccessToken && (
+                <button
+                  type="button"
+                  onClick={handleResendReceiptEmail}
+                  disabled={isResendingEmail}
+                  className="w-full sm:w-auto px-7 py-3.5 rounded-xl border border-brand-gold/40 bg-brand-gold/10 text-brand-gold hover:bg-brand-gold hover:text-black transition-all flex items-center justify-center gap-2 font-bold uppercase tracking-widest text-xs sm:text-sm cursor-pointer disabled:opacity-60"
+                >
+                  <Mail size={18} />{' '}
+                  {isResendingEmail ? dt.btnResendingReceipt : dt.btnResendReceipt}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleShareReceipt}
@@ -1151,7 +1565,7 @@ export function DonationPage() {
               </a>
             </div>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div className="donate-receipt-links mt-8 flex flex-col sm:flex-row items-center justify-center gap-6">
               <button
                 type="button"
                 onClick={handleResetDonation}
@@ -1174,12 +1588,12 @@ export function DonationPage() {
   }
 
   return (
-    <div className={`relative bg-brand-black w-full overflow-hidden min-h-screen pb-32 ${isUrdu ? 'rtl' : 'ltr'}`}>
+    <div className={`general-donation-page relative bg-brand-black w-full overflow-hidden min-h-screen pb-32 ${isUrdu ? 'rtl' : 'ltr'}`}>
 
       {/* Initial Humble Request Note */}
       <AnimatePresence>
         {showNote && (
-          <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
+          <div className="humble-note-overlay fixed inset-0 z-[120] flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -1193,7 +1607,7 @@ export function DonationPage() {
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               className="humble-note-modal relative w-full max-w-lg mx-auto bg-[#111] border-2 border-brand-gold rounded-2xl p-5 sm:p-6 md:p-8 shadow-[0_0_50px_rgba(212,175,55,0.15)] overflow-hidden"
             >
-              <div className="absolute top-0 right-0 p-3 sm:p-4">
+              <div className="humble-note-close-wrap absolute top-0 right-0 p-3 sm:p-4">
                 <button
                   onClick={() => setShowNote(false)}
                   className="text-gray-400 hover:text-white transition-colors bg-white/5 rounded-full p-1.5 sm:p-2"
@@ -1203,7 +1617,7 @@ export function DonationPage() {
               </div>
 
               <div className="flex flex-col items-center text-center">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-brand-gold/10 flex items-center justify-center mb-4 sm:mb-6">
+                <div className="humble-note-icon w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-brand-gold/10 flex items-center justify-center mb-4 sm:mb-6">
                   <AlertCircle className="text-brand-gold w-6 h-6 sm:w-8 sm:h-8" />
                 </div>
                 <h3
@@ -1242,7 +1656,7 @@ export function DonationPage() {
                 </p>
                 <button
                   onClick={() => setShowNote(false)}
-                  className="w-full py-3 sm:py-4 rounded-xl bg-brand-gold text-black font-bold uppercase tracking-widest hover:bg-white transition-colors"
+                  className="humble-note-cta w-full py-3 sm:py-4 rounded-xl bg-brand-gold text-black font-bold uppercase tracking-widest hover:bg-white transition-colors"
                   style={
                     isUrdu
                       ? {
@@ -1271,7 +1685,7 @@ export function DonationPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="absolute inset-0 bg-black/80 backdrop-blur-sm"
-              onClick={() => !isProcessing && setShowPaymentModal(false)}
+              onClick={handleClosePaymentModal}
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -1287,7 +1701,7 @@ export function DonationPage() {
                 }`}
               >
                 <button
-                  onClick={() => setShowPaymentModal(false)}
+                  onClick={handleClosePaymentModal}
                   disabled={isProcessing}
                   className={`payment-modal-close absolute text-gray-400 hover:text-white p-2 rounded-full transition-all duration-300 disabled:opacity-50 ${
                     isModalScrolled ? 'top-3 right-4' : 'top-6 right-6'
@@ -1316,7 +1730,7 @@ export function DonationPage() {
                       className={`payment-modal-title text-white transition-all duration-300 font-bold ${t.fontClassSerif}`}
                       style={
                         isUrdu
-                          ? { fontSize: isModalScrolled ? '22px' : '29px', fontFamily: 'Georgia, serif' }
+                          ? { fontSize: isModalScrolled ? '22px' : '29px', fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" }
                           : { fontSize: isModalScrolled ? '19px' : '25px' }
                       }
                     >
@@ -1328,7 +1742,7 @@ export function DonationPage() {
                       }`}
                       style={
                         isUrdu
-                          ? { fontSize: '20px', fontFamily: 'Georgia, serif' }
+                          ? { fontSize: '20px', fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" }
                           : { fontSize: '16px' }
                       }
                     >
@@ -1377,7 +1791,7 @@ export function DonationPage() {
                   className="payment-modal-badge order-1 flex items-center gap-2 justify-center mb-6 text-xs md:text-sm text-green-500 font-bold uppercase tracking-widest bg-green-500/10 py-2.5 px-5 rounded-full w-fit mx-auto border border-green-500/20 shrink-0"
                   style={
                     isUrdu
-                      ? { fontSize: '20px', fontFamily: 'Georgia, serif' }
+                      ? { fontSize: '20px', fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" }
                       : { fontSize: '16px' }
                   }
                 >
@@ -1393,7 +1807,7 @@ export function DonationPage() {
                 ) : (
                   <div className="order-2 space-y-5">
                     {/* Payment Method Selector Tabs */}
-                    <div className="grid grid-cols-3 gap-2 bg-black/70 p-1.5 rounded-xl border border-white/10">
+                    <div className="payment-tabs-bar grid grid-cols-3 gap-2 bg-black/70 p-1.5 rounded-xl border border-white/10">
                       <button
                         type="button"
                         onClick={() => { setActivePayTab('upi'); setPaymentError(''); }}
@@ -1436,12 +1850,34 @@ export function DonationPage() {
                     {activePayTab === 'upi' && (
                       <div className="payment-tab-upi space-y-5">
                         <div className="bg-black/60 border border-brand-gold/25 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-5">
-                          <div className="bg-white p-2.5 rounded-xl border-2 border-brand-gold/40 shrink-0 shadow-lg">
-                            <img
-                              src={upiQrUrl}
-                              alt="UPI Payment QR Code"
-                              className="w-40 h-40 object-contain"
-                            />
+                          <div className="bg-white p-2.5 rounded-xl border-2 border-brand-gold/40 shrink-0 shadow-lg flex flex-col items-center justify-center relative">
+                            {liveQrExpired ? (
+                              <div className="w-40 h-40 flex flex-col items-center justify-center gap-2 text-center px-3 bg-gray-100 rounded-lg">
+                                <Clock size={26} className="text-amber-700" />
+                                <button
+                                  type="button"
+                                  onClick={createLiveUpiQr}
+                                  className="px-3 py-1.5 rounded-lg bg-[#8a6d21] text-white text-xs font-bold flex items-center gap-1.5 hover:bg-black transition-colors cursor-pointer"
+                                >
+                                  <RefreshCw size={13} />
+                                  {dt.qrRefreshBtn}
+                                </button>
+                              </div>
+                            ) : liveQr?.imageUrl || upiQrUrl ? (
+                              <img
+                                src={liveQr?.imageUrl || upiQrUrl}
+                                alt="UPI Payment QR Code"
+                                className="w-40 h-40 object-contain"
+                              />
+                            ) : (
+                              <div
+                                role="img"
+                                aria-label="UPI Payment QR Code"
+                                className="w-40 h-40 flex items-center justify-center bg-white text-xs font-mono text-gray-500"
+                              >
+                                UPI QR
+                              </div>
+                            )}
                           </div>
                           <div className={`flex-1 min-w-0 w-full space-y-3 ${isUrdu ? 'text-right' : 'text-center sm:text-left'}`}>
                             <div>
@@ -1464,6 +1900,7 @@ export function DonationPage() {
                             </div>
                             <a
                               href={upiUri}
+                              onClick={() => setUpiAppLaunched(true)}
                               className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-brand-gold hover:text-black text-white text-xs sm:text-sm font-bold transition-colors border border-white/10"
                             >
                               <ExternalLink size={15} />
@@ -1472,54 +1909,48 @@ export function DonationPage() {
                           </div>
                         </div>
 
-                        {/* UTR Confirmation Form */}
-                        <div className="bg-black/50 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-3">
-                          <h5 className="text-brand-gold text-xs sm:text-sm font-bold uppercase tracking-wider">
-                            {dt.utrStepTitle}
-                          </h5>
-                          <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
-                            {dt.utrHelper}
-                          </p>
-                          <div className="space-y-2">
-                            <label className="block text-xs text-gray-300 font-semibold">
-                              {dt.utrLabel} <span className="text-brand-crimson">*</span>
-                            </label>
-                            <input
-                              type="text"
-                              value={utrNumber}
-                              onChange={(e) => {
-                                setUtrNumber(e.target.value);
-                                if (paymentError) setPaymentError('');
-                              }}
-                              placeholder={dt.utrPlaceholder}
-                              className="w-full bg-black border border-white/15 rounded-xl px-4 py-3 text-white font-mono text-sm focus:outline-none focus:border-brand-gold transition-colors uppercase placeholder:normal-case placeholder:text-gray-600"
-                            />
+                        {liveQrExpired ? (
+                          <div className="space-y-3">
+                            <p className="text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-center">
+                              {dt.qrExpiredTitle}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={createLiveUpiQr}
+                              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gold text-black hover:bg-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                            >
+                              <RefreshCw size={15} />
+                              {dt.qrRefreshBtn}
+                            </button>
                           </div>
-
-                          {paymentError && (
-                            <div className="flex items-start gap-2 text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-xs sm:text-sm">
-                              <AlertCircle size={16} className="shrink-0 mt-0.5" />
-                              <span>{paymentError}</span>
+                        ) : (
+                          <div className="bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-4 py-3 flex items-start justify-between gap-3">
+                            <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
+                              <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                                <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
+                                  {dt.qrAutoWaiting}
+                                </p>
+                                <p className="text-gray-400 text-[11px] sm:text-xs mt-1">
+                                  {dt.qrAutoSubNote}
+                                </p>
+                              </div>
                             </div>
-                          )}
+                            {liveQr && liveQrRemainingSec > 0 && (
+                              <span dir="ltr" className="font-mono text-xs font-bold text-brand-gold bg-black/40 border border-brand-gold/25 rounded-lg px-2.5 py-1 shrink-0">
+                                {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
+                                {String(liveQrRemainingSec % 60).padStart(2, '0')}
+                              </span>
+                            )}
+                          </div>
+                        )}
 
-                          <button
-                            type="button"
-                            onClick={() => handleDirectSubmit('upi')}
-                            className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#8a6d21] to-[#d4af37] text-black font-bold uppercase tracking-wider text-xs sm:text-sm hover:brightness-110 transition-all shadow-[0_0_20px_rgba(212,175,55,0.25)] cursor-pointer"
-                          >
-                            {dt.btnConfirmUtr}
-                          </button>
-
-                          <a
-                            href={whatsappModalUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full py-2.5 px-4 rounded-xl border border-green-500/30 bg-green-500/10 text-green-400 hover:bg-green-500/20 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
-                          >
-                            <MessageCircle size={15} /> {dt.whatsappProofBtn}
-                          </a>
-                        </div>
+                        {paymentError && (
+                          <div className="flex items-start gap-2 text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-xs sm:text-sm">
+                            <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                            <span>{paymentError}</span>
+                          </div>
+                        )}
                       </div>
                     )}
 
@@ -1558,50 +1989,48 @@ export function DonationPage() {
                           ))}
                         </div>
 
-                        <div className="bg-black/50 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-3">
-                          <h5 className="text-brand-gold text-xs sm:text-sm font-bold uppercase tracking-wider">
-                            {dt.utrStepTitle}
-                          </h5>
-                          <div className="space-y-2">
-                            <label className="block text-xs text-gray-300 font-semibold">
-                              {dt.bankUtrLabel} <span className="text-brand-crimson">*</span>
-                            </label>
-                            <input
-                              type="text"
-                              value={utrNumber}
-                              onChange={(e) => {
-                                setUtrNumber(e.target.value);
-                                if (paymentError) setPaymentError('');
-                              }}
-                              placeholder={dt.bankUtrPlaceholder}
-                              className="w-full bg-black border border-white/15 rounded-xl px-4 py-3 text-white font-mono text-sm focus:outline-none focus:border-brand-gold transition-colors uppercase placeholder:normal-case placeholder:text-gray-600"
-                            />
+                        {liveQrExpired ? (
+                          <div className="space-y-3">
+                            <p className="text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-center">
+                              {dt.qrExpiredTitle}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={createLiveUpiQr}
+                              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gold text-black hover:bg-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                            >
+                              <RefreshCw size={15} />
+                              {dt.qrRefreshBtn}
+                            </button>
                           </div>
-
-                          {paymentError && (
-                            <div className="flex items-start gap-2 text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-xs sm:text-sm">
-                              <AlertCircle size={16} className="shrink-0 mt-0.5" />
-                              <span>{paymentError}</span>
+                        ) : (
+                          <div className="bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-4 py-3 flex items-start justify-between gap-3">
+                            <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
+                              <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                                <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
+                                  {dt.bankAutoWaiting}
+                                </p>
+                                <p className="text-gray-400 text-[11px] sm:text-xs mt-1">
+                                  {dt.qrAutoSubNote}
+                                </p>
+                              </div>
                             </div>
-                          )}
+                            {liveQr && liveQrRemainingSec > 0 && (
+                              <span dir="ltr" className="font-mono text-xs font-bold text-brand-gold bg-black/40 border border-brand-gold/25 rounded-lg px-2.5 py-1 shrink-0">
+                                {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
+                                {String(liveQrRemainingSec % 60).padStart(2, '0')}
+                              </span>
+                            )}
+                          </div>
+                        )}
 
-                          <button
-                            type="button"
-                            onClick={() => handleDirectSubmit('bank_transfer')}
-                            className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#8a6d21] to-[#d4af37] text-black font-bold uppercase tracking-wider text-xs sm:text-sm hover:brightness-110 transition-all shadow-[0_0_20px_rgba(212,175,55,0.25)] cursor-pointer"
-                          >
-                            {dt.btnConfirmUtr}
-                          </button>
-
-                          <a
-                            href={whatsappModalUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full py-2.5 px-4 rounded-xl border border-green-500/30 bg-green-500/10 text-green-400 hover:bg-green-500/20 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
-                          >
-                            <MessageCircle size={15} /> {dt.whatsappProofBtn}
-                          </a>
-                        </div>
+                        {paymentError && (
+                          <div className="flex items-start gap-2 text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl p-3 text-xs sm:text-sm">
+                            <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                            <span>{paymentError}</span>
+                          </div>
+                        )}
                       </div>
                     )}
 
@@ -1657,13 +2086,27 @@ export function DonationPage() {
                                 </h4>
                                 <p
                                   className="payment-method-sub text-xs text-gray-500 leading-tight"
-                                  style={isUrdu ? { fontSize: '20px', fontFamily: 'Georgia, serif' } : { fontSize: '15px' }}
+                                  style={isUrdu ? { fontSize: '20px', fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : { fontSize: '15px' }}
                                 >
                                   {method.sub}
                                 </p>
                               </div>
                             </button>
                           ))}
+                        </div>
+
+                        <div className="bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-4 py-3 flex items-start justify-between gap-3">
+                          <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
+                            <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                              <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
+                                {dt.gatewayAutoWaiting}
+                              </p>
+                              <p className="text-gray-400 text-[11px] sm:text-xs mt-1">
+                                {dt.qrAutoSubNote}
+                              </p>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     )}
@@ -1675,7 +2118,7 @@ export function DonationPage() {
         )}
       </AnimatePresence>
 
-      <section className="relative pt-32 pb-16 px-4 lg:px-8 border-b border-brand-gold/10">
+      <section className="donate-hero relative pt-32 pb-16 px-4 lg:px-8 border-b border-brand-gold/10">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-b from-brand-black via-brand-black/90 to-brand-black z-10" />
           <img
@@ -1718,13 +2161,13 @@ export function DonationPage() {
         </div>
       </section>
 
-      <section className="relative py-12 px-4 lg:px-8 z-20">
+      <section className="donate-main-section relative py-12 px-4 lg:px-8 z-20">
         <div className="max-w-3xl mx-auto space-y-8">
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-gradient-to-br from-[#1a1a1a] via-[#0f0f0f] to-[#050505] p-4 sm:p-6 md:p-10 rounded-2xl md:rounded-3xl border border-brand-gold/30 shadow-[0_30px_60px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(212,175,55,0.2)] relative overflow-hidden"
+            className="donate-card bg-gradient-to-br from-[#1a1a1a] via-[#0f0f0f] to-[#050505] p-4 sm:p-6 md:p-10 rounded-2xl md:rounded-3xl border border-brand-gold/30 shadow-[0_30px_60px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(212,175,55,0.2)] relative overflow-hidden"
           >
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 pointer-events-none z-0" />
             <div className="absolute top-[-20%] right-[-10%] w-96 h-96 bg-brand-gold/15 rounded-full blur-[100px] pointer-events-none z-0" />
@@ -1736,16 +2179,16 @@ export function DonationPage() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 20 }}
-                className="flex flex-col relative z-10"
+                className="donate-step1 flex flex-col relative z-10"
               >
                 {/* Donor Type Tabs */}
-                <div className="flex border-b border-white/10 mb-6 md:mb-8 relative">
+                <div className="donate-donor-tabs flex border-b border-white/10 mb-6 md:mb-8 relative">
                   {['indian', 'nri', 'international'].map((type) => (
                     <button
                       key={type}
                       onClick={() => setDonorType(type)}
-                      className={`flex-1 pb-3 md:pb-4 text-xs md:text-sm lg:text-base tracking-[0.1em] md:tracking-widest font-bold uppercase transition-colors relative ${
-                        donorType === type ? 'text-brand-gold' : 'text-gray-500 hover:text-white'
+                      className={`donate-donor-tab flex-1 pb-3 md:pb-4 text-xs md:text-sm lg:text-base tracking-[0.1em] md:tracking-widest font-bold uppercase transition-colors relative ${
+                        donorType === type ? 'is-active text-brand-gold' : 'text-gray-500 hover:text-white'
                       }`}
                       style={
                         isUrdu
@@ -1763,16 +2206,16 @@ export function DonationPage() {
                       {donorType === type && (
                         <motion.div
                           layoutId="activeTab"
-                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand-gold"
+                          className="donate-tab-underline absolute bottom-0 left-0 right-0 h-[2px] bg-brand-gold"
                         />
                       )}
                     </button>
                   ))}
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-6 md:mb-8">
+                <div className="donate-step1-topgrid grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-6 md:mb-8">
                   <div className="space-y-4">
-                    <h3
+                    <h2
                       className="text-xs md:text-sm lg:text-base text-gray-400 uppercase tracking-[0.15em] md:tracking-widest font-bold"
                       style={
                         isUrdu
@@ -1783,8 +2226,8 @@ export function DonationPage() {
                       }
                     >
                       {dt.frequencyLabel}
-                    </h3>
-                    <div className="grid grid-cols-2 gap-2 bg-black p-1.5 rounded-xl border border-white/10">
+                    </h2>
+                    <div className="donate-freq-grid grid grid-cols-2 gap-2 bg-black p-1.5 rounded-xl border border-white/10">
                       <button
                         onClick={() => setFrequency('once')}
                         className={`py-2.5 md:py-3.5 rounded-lg text-xs md:text-sm font-bold tracking-[0.15em] md:tracking-widest uppercase transition-all ${frequency === 'once' ? 'bg-[#991b1b] text-white shadow-lg' : 'text-gray-400 hover:text-white'}`}
@@ -1812,10 +2255,15 @@ export function DonationPage() {
                         <Heart size={16} className={frequency === 'monthly' ? 'animate-pulse' : ''} /> {dt.freqMonthly}
                       </button>
                     </div>
+                    {frequency === 'monthly' && (
+                      <p className="text-[11px] sm:text-xs text-amber-300/90 bg-brand-gold/10 border border-brand-gold/25 rounded-lg px-3 py-2 leading-relaxed">
+                        {config.recurringPlanConfigured ? dt.monthlyRecurringNotice : dt.monthlySinglePaymentNotice}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-4">
-                    <h3
+                    <h2
                       className="text-xs md:text-sm lg:text-base text-gray-400 uppercase tracking-[0.15em] md:tracking-widest font-bold"
                       style={
                         isUrdu
@@ -1826,12 +2274,12 @@ export function DonationPage() {
                       }
                     >
                       {dt.causeLabel}
-                    </h3>
-                    <div className="relative">
+                    </h2>
+                    <div className="donate-cause-wrap relative">
                       <select
                         value={cause}
                         onChange={(e) => setCause(e.target.value)}
-                        className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 md:py-3.5 text-sm md:text-base text-white focus:outline-none focus:border-brand-gold transition-colors appearance-none cursor-pointer"
+                        className="donate-cause-select w-full bg-black border border-white/10 rounded-xl px-4 py-3 md:py-3.5 text-sm md:text-base text-white focus:outline-none focus:border-brand-gold transition-colors appearance-none cursor-pointer"
                         style={
                           isUrdu
                             ? { fontSize: '20px', fontFamily: "'Noto Naskh Arabic', serif" }
@@ -1844,7 +2292,7 @@ export function DonationPage() {
                           <option key={c} value={c}>{dt.causes[c as keyof typeof dt.causes] || c}</option>
                         ))}
                       </select>
-                      <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                      <div className="donate-cause-chevron absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
                         ▼
                       </div>
                     </div>
@@ -1853,7 +2301,7 @@ export function DonationPage() {
 
                 <div className="space-y-3 md:space-y-4 mb-8 md:mb-10">
                   <div className="flex items-center justify-between">
-                    <h3
+                    <h2
                       className="text-xs md:text-sm lg:text-base text-gray-400 uppercase tracking-[0.15em] md:tracking-widest font-bold"
                       style={
                         isUrdu
@@ -1864,7 +2312,7 @@ export function DonationPage() {
                       }
                     >
                       {dt.selectAmount}
-                    </h3>
+                    </h2>
                     <span
                       className="text-xs md:text-sm text-brand-gold font-bold uppercase tracking-wider"
                       style={
@@ -1880,16 +2328,16 @@ export function DonationPage() {
                   </div>
 
                   <div
-                    className="grid grid-cols-3 sm:grid-cols-6 gap-2 md:gap-3 mb-3 md:mb-4"
+                    className="donate-amount-grid grid grid-cols-3 sm:grid-cols-6 gap-2 md:gap-3 mb-3 md:mb-4"
                     style={!isUrdu && !isHindi ? { fontSize: '17px' } : undefined}
                   >
                     {predefinedAmounts.map((amt) => (
                       <button
                         key={amt}
                         onClick={() => { setAmount(amt); setCustomAmount(''); setStep1Error(''); }}
-                        className={`py-2.5 md:py-3.5 rounded-lg md:rounded-xl border transition-all duration-300 text-sm md:text-base font-bold ${
+                        className={`donate-amount-btn py-2.5 md:py-3.5 rounded-lg md:rounded-xl border transition-all duration-300 text-sm md:text-base font-bold ${
                           amount === amt && !customAmount
-                            ? 'bg-brand-gold text-black border-brand-gold shadow-[0_0_15px_rgba(212,175,55,0.4)] transform scale-105'
+                            ? 'is-selected bg-brand-gold text-black border-brand-gold shadow-[0_0_15px_rgba(212,175,55,0.4)] transform scale-105'
                             : 'bg-black border-white/10 text-gray-300 hover:border-brand-gold/50 hover:text-brand-gold'
                         }`}
                         style={
@@ -1905,8 +2353,8 @@ export function DonationPage() {
                     ))}
                   </div>
 
-                  <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-base md:text-lg">₹</span>
+                  <div className="donate-custom-amount relative">
+                    <span className="donate-currency-prefix absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-base md:text-lg">₹</span>
                     <input
                       type="number"
                       min="1"
@@ -1936,7 +2384,7 @@ export function DonationPage() {
 
                 <button
                   onClick={handleProceedToDonate}
-                  className="w-full relative overflow-hidden group px-4 md:px-6 py-4 md:py-5 flex items-center justify-center rounded-lg md:rounded-xl bg-gradient-to-r from-[#8a6d21] to-[#d4af37] shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] transition-all duration-300 cursor-pointer"
+                  className="donate-proceed-btn w-full relative overflow-hidden group px-4 md:px-6 py-4 md:py-5 flex items-center justify-center rounded-lg md:rounded-xl bg-gradient-to-r from-[#8a6d21] to-[#d4af37] shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] transition-all duration-300 cursor-pointer"
                 >
                   <span
                     className="relative z-10 text-xs md:text-base uppercase tracking-[0.15em] md:tracking-[0.2em] font-bold text-black flex items-center justify-center gap-2"
@@ -1969,12 +2417,12 @@ export function DonationPage() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="flex flex-col relative z-10"
+                className="donate-step2 flex flex-col relative z-10"
               >
-                <div className="flex items-center justify-between border-b border-white/10 pb-4 md:pb-6 mb-6 md:mb-8">
+                <div className="donate-step2-header flex items-center justify-between border-b border-white/10 pb-4 md:pb-6 mb-6 md:mb-8">
                   <button
                     onClick={() => { setStep(1); setStep2Error(''); }}
-                    className="text-gray-400 hover:text-white flex items-center gap-2 transition-colors font-bold text-xs md:text-sm uppercase tracking-widest group cursor-pointer"
+                    className="donate-back-btn text-gray-400 hover:text-white flex items-center gap-2 transition-colors font-bold text-xs md:text-sm uppercase tracking-widest group cursor-pointer"
                     style={isUrdu ? { fontSize: '22px' } : isHindi ? { fontSize: '19px' } : { fontSize: '18px' }}
                   >
                     <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
@@ -1982,10 +2430,10 @@ export function DonationPage() {
                     </div>
                     {dt.btnBack}
                   </button>
-                  <div className={isUrdu ? 'text-left' : 'text-right'}>
+                  <div className={`donate-step2-summary ${isUrdu ? 'text-left' : 'text-right'}`}>
                     <p
                       className="text-xs md:text-sm text-gray-500 uppercase tracking-widest mb-1"
-                      style={isUrdu ? { fontSize: '28px', fontFamily: 'Georgia, serif' } : { fontSize: '18px' }}
+                      style={isUrdu ? { fontSize: '28px', fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : { fontSize: '18px' }}
                     >
                       {dt.donationAmountLabel}
                     </p>
@@ -1998,13 +2446,13 @@ export function DonationPage() {
                   </div>
                 </div>
 
-                <div className="bg-gradient-to-r from-brand-gold/10 to-transparent border-l-2 border-brand-gold p-4 md:p-5 mb-6 md:mb-8 rounded-r-lg md:rounded-r-xl">
+                <div className="donate-humble-inline bg-gradient-to-r from-brand-gold/10 to-transparent border-l-2 border-brand-gold p-4 md:p-5 mb-6 md:mb-8 rounded-r-lg md:rounded-r-xl">
                   <div className="flex gap-4 items-start">
                     <AlertCircle className="text-brand-gold shrink-0 mt-0.5" size={22} />
                     <div>
                       <h4
                         className="text-brand-gold font-bold mb-1 uppercase tracking-widest text-xs md:text-sm"
-                        style={isUrdu ? { fontSize: '22px', fontFamily: 'Georgia, serif' } : isHindi ? { fontSize: '22px', fontFamily: "'Amita', cursive, sans-serif" } : { fontSize: '18px' }}
+                        style={isUrdu ? { fontSize: '22px', fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : isHindi ? { fontSize: '22px', fontFamily: "'Amita', cursive, sans-serif" } : { fontSize: '18px' }}
                       >
                         {dt.humbleRequestTitle}
                       </h4>
@@ -2029,11 +2477,11 @@ export function DonationPage() {
                 </div>
 
                 <div className="space-y-4 md:space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+                  <div className="donate-form-grid grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
                     <div className="space-y-2">
                       <label
                         className="text-xs md:text-sm text-gray-400 uppercase tracking-[0.1em] md:tracking-widest font-bold flex gap-1"
-                        style={isUrdu ? { fontSize: '24px', fontFamily: 'Georgia, serif' } : { fontSize: '18px' }}
+                        style={isUrdu ? { fontSize: '24px', fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : { fontSize: '18px' }}
                       >
                         {dt.fullNameLabel} <span className="text-brand-crimson">*</span>
                       </label>
@@ -2066,7 +2514,7 @@ export function DonationPage() {
                     <div className="space-y-2">
                       <label
                         className="text-xs md:text-sm text-gray-400 uppercase tracking-[0.1em] md:tracking-widest font-bold flex gap-1"
-                        style={isUrdu ? { fontSize: '24px', fontFamily: 'Georgia, serif' } : { fontSize: '18px' }}
+                        style={isUrdu ? { fontSize: '24px', fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : { fontSize: '18px' }}
                       >
                         {dt.emailLabel} <span className="text-brand-crimson">*</span>
                       </label>
@@ -2120,11 +2568,11 @@ export function DonationPage() {
                     <div className="space-y-2 relative" ref={codeDropdownRef}>
                       <label
                         className="text-xs md:text-sm text-gray-400 uppercase tracking-[0.1em] md:tracking-widest font-bold flex gap-1"
-                        style={isUrdu ? { fontFamily: 'Georgia, serif', fontSize: '24px' } : { fontSize: '18px' }}
+                        style={isUrdu ? { fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif", fontSize: '24px' } : { fontSize: '18px' }}
                       >
                         {dt.mobileLabel} <span className="text-brand-crimson">*</span>
                       </label>
-                      <div className="flex gap-2 relative">
+                      <div className="donate-phone-row flex gap-2 relative">
                         <button
                           type="button"
                           onClick={() => {
@@ -2134,7 +2582,7 @@ export function DonationPage() {
                           }}
                           aria-haspopup="listbox"
                           aria-expanded={codeDropdownOpen}
-                          className={`w-[108px] sm:w-[118px] shrink-0 bg-black/50 border rounded-xl px-2.5 py-3 text-sm md:text-base text-white flex items-center justify-between gap-1.5 focus:outline-none transition-colors cursor-pointer ${
+                          className={`donate-dial-btn w-[108px] sm:w-[118px] shrink-0 bg-black/50 border rounded-xl px-2.5 py-3 text-sm md:text-base text-white flex items-center justify-between gap-1.5 focus:outline-none transition-colors cursor-pointer ${
                             codeDropdownOpen
                               ? 'border-brand-gold bg-black/80'
                               : 'border-white/10 hover:border-brand-gold/50'
@@ -2175,7 +2623,7 @@ export function DonationPage() {
                         />
                         {codeDropdownOpen && (
                           <div
-                            className={`absolute top-full ${isUrdu ? 'right-0' : 'left-0'} mt-1.5 w-[275px] sm:w-[310px] z-50 rounded-xl bg-[#111111] border border-brand-gold/35 shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden`}
+                            className={`donate-dial-dropdown absolute top-full ${isUrdu ? 'right-0' : 'left-0'} mt-1.5 w-[275px] sm:w-[310px] z-50 rounded-xl bg-[#111111] border border-brand-gold/35 shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden`}
                             dir="ltr"
                           >
                             <div className="p-2 border-b border-white/10 bg-black/60">
@@ -2247,7 +2695,7 @@ export function DonationPage() {
                     <div className="space-y-2 relative" ref={countryDropdownRef}>
                       <label
                         className="text-xs md:text-sm text-gray-400 uppercase tracking-[0.1em] md:tracking-widest font-bold flex gap-1"
-                        style={isUrdu ? { fontSize: '24px', fontFamily: 'Georgia, serif' } : { fontSize: '18px' }}
+                        style={isUrdu ? { fontSize: '24px', fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : { fontSize: '18px' }}
                       >
                         {dt.countryLabel} <span className="text-brand-crimson">*</span>
                       </label>
@@ -2361,7 +2809,7 @@ export function DonationPage() {
                     <div className="space-y-2 relative" ref={cityDropdownRef}>
                       <label
                         className="text-xs md:text-sm text-gray-400 uppercase tracking-[0.1em] md:tracking-widest font-bold flex gap-1"
-                        style={isUrdu ? { fontSize: '24px', fontFamily: 'Georgia, serif' } : { fontSize: '18px' }}
+                        style={isUrdu ? { fontSize: '24px', fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : { fontSize: '18px' }}
                       >
                         {dt.cityLabel} <span className="text-brand-crimson">*</span>
                       </label>
@@ -2487,7 +2935,7 @@ export function DonationPage() {
                     <div className="space-y-2">
                       <label
                         className="text-xs md:text-sm text-gray-400 uppercase tracking-[0.1em] md:tracking-widest font-bold flex gap-1"
-                        style={isUrdu ? { fontSize: '24px', fontFamily: 'Georgia, serif' } : { fontSize: '18px' }}
+                        style={isUrdu ? { fontSize: '24px', fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : { fontSize: '18px' }}
                       >
                         {dt.panLabel} <span className="text-gray-600 font-normal normal-case">{dt.panOptional}</span>
                       </label>
@@ -2519,65 +2967,10 @@ export function DonationPage() {
                     </div>
                   </div>
 
-                  <div className="p-5 bg-black/30 rounded-xl border border-white/5 space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <div>
-                        <h4
-                          className="text-sm md:text-base text-white font-bold mb-1"
-                          style={isUrdu ? { fontFamily: 'Georgia, serif', fontSize: '24px' } : { fontSize: '19px' }}
-                        >
-                          {dt.taxExemptionTitle}
-                        </h4>
-                        <p
-                          className="text-xs md:text-sm text-gray-500"
-                          style={
-                            isUrdu
-                              ? {
-                                  fontSize: '22px',
-                                  fontFamily: "'Noto Naskh Arabic', serif",
-                                  paddingLeft: '0px',
-                                  marginLeft: '7px',
-                                  marginBottom: '0px',
-                                  paddingRight: '0px',
-                                  fontWeight: 'bold',
-                                }
-                              : { fontSize: '16px' }
-                          }
-                        >
-                          {dt.taxExemptionDesc}
-                        </p>
-                      </div>
-                      <div className="flex bg-black p-1 rounded-lg border border-white/10 w-fit shrink-0">
-                        <button
-                          onClick={() => {
-                            const next = { ...details, require80G: true };
-                            setDetails(next);
-                            if (fieldErrors.pan) validateSingleField('pan', next);
-                          }}
-                          className={`px-4 py-2 md:px-5 md:py-2.5 rounded-md text-xs md:text-sm font-bold tracking-wider uppercase transition-colors ${details.require80G ? 'bg-brand-gold text-black' : 'text-gray-400 hover:text-white'}`}
-                          style={isUrdu ? { fontSize: '19px', fontFamily: "'Noto Nastaliq Urdu', serif" } : { fontSize: '18px' }}
-                        >
-                          {dt.yes}
-                        </button>
-                        <button
-                          onClick={() => {
-                            const next = { ...details, require80G: false };
-                            setDetails(next);
-                            if (fieldErrors.pan) validateSingleField('pan', next);
-                          }}
-                          className={`px-4 py-2 md:px-5 md:py-2.5 rounded-md text-xs md:text-sm font-bold tracking-wider uppercase transition-colors ${!details.require80G ? 'bg-brand-gold text-black' : 'text-gray-400 hover:text-white'}`}
-                          style={isUrdu ? { fontSize: '19px', fontFamily: "'Noto Nastaliq Urdu', serif" } : { fontSize: '18px' }}
-                        >
-                          {dt.no}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
                   <div className="space-y-2">
                     <label
                       className="text-xs md:text-sm text-gray-400 uppercase tracking-[0.15em] md:tracking-widest font-bold"
-                      style={isUrdu ? { fontSize: '25px', fontFamily: 'Georgia, serif' } : { fontSize: '18px' }}
+                      style={isUrdu ? { fontSize: '25px', fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : { fontSize: '18px' }}
                     >
                       {dt.prayerLabel} <span className="text-gray-600 font-normal normal-case">{dt.prayerOptional}</span>
                     </label>
@@ -2601,11 +2994,11 @@ export function DonationPage() {
                   </p>
                 )}
 
-                <div className="mt-8 pt-6 border-t border-white/10">
+                <div className="donate-complete-wrap mt-8 pt-6 border-t border-white/10">
                   <button
                     onClick={handleDonateNow}
                     disabled={isValidatingDetails}
-                    className="w-full relative overflow-hidden group px-6 py-5 flex items-center justify-center rounded-xl bg-gradient-to-r from-[#8a6d21] to-[#d4af37] shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] transition-all duration-300 cursor-pointer disabled:opacity-70"
+                    className="donate-complete-btn w-full relative overflow-hidden group px-6 py-5 flex items-center justify-center rounded-xl bg-gradient-to-r from-[#8a6d21] to-[#d4af37] shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] transition-all duration-300 cursor-pointer disabled:opacity-70"
                     style={
                       isUrdu
                         ? {
@@ -2648,7 +3041,7 @@ export function DonationPage() {
           </motion.div>
 
           {/* Official Receipt Verification Lookup */}
-          <div className="bg-[#0e0e0e] border border-brand-gold/20 rounded-2xl p-5 sm:p-7 shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
+          <div className="donate-verify-card bg-[#0e0e0e] border border-brand-gold/20 rounded-2xl p-5 sm:p-7 shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
                 <h3 className={`text-brand-gold font-bold text-lg sm:text-xl ${t.fontClassSerif}`}>
@@ -2660,11 +3053,15 @@ export function DonationPage() {
               </div>
             </div>
 
-            <form onSubmit={handleVerifyReceiptLookup} className="flex flex-col sm:flex-row gap-3">
+            <form onSubmit={handleVerifyReceiptLookup} className="donate-verify-form flex flex-col sm:flex-row gap-3">
               <input
                 type="text"
+                dir="ltr"
                 value={lookupRef}
-                onChange={(e) => setLookupRef(e.target.value)}
+                onChange={(e) => {
+                  setLookupRef(e.target.value);
+                  if (lookupError) setLookupError('');
+                }}
                 placeholder={dt.verifyReceiptPlaceholder}
                 className="flex-1 bg-black/70 border border-white/15 rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-brand-gold placeholder:font-sans placeholder:text-gray-600"
               />
@@ -2678,6 +3075,32 @@ export function DonationPage() {
               </button>
             </form>
 
+            {recentReceipts.length > 0 && (
+              <div className="donate-recent-receipts mt-3 flex flex-wrap items-center gap-2 text-xs text-gray-400">
+                <span>
+                  {isUrdu
+                    ? 'آپ کی حالیہ رسیدیں:'
+                    : isHindi
+                    ? 'आपकी हालिया रसीदें:'
+                    : 'Recent on this device:'}
+                </span>
+                {recentReceipts.slice(0, 3).map((rec) => (
+                  <button
+                    key={rec.receiptNumber}
+                    type="button"
+                    dir="ltr"
+                    onClick={() => {
+                      setLookupRef(rec.receiptNumber);
+                      runReceiptLookup(rec.receiptNumber);
+                    }}
+                    className="font-mono text-brand-gold/90 hover:text-brand-gold underline underline-offset-4 cursor-pointer"
+                  >
+                    {rec.receiptNumber}
+                  </button>
+                ))}
+              </div>
+            )}
+
             {lookupError && (
               <p className="mt-4 text-xs sm:text-sm text-red-400 bg-red-500/10 border border-red-500/25 rounded-xl px-4 py-2.5 flex items-center gap-2">
                 <AlertCircle size={15} className="shrink-0" />
@@ -2686,35 +3109,85 @@ export function DonationPage() {
             )}
 
             {lookupResult && (
-              <div className="mt-5 bg-black/60 border border-brand-gold/30 rounded-xl p-4 sm:p-5 space-y-3">
+              <div className="donate-lookup-result mt-5 bg-black/60 border border-brand-gold/30 rounded-xl p-4 sm:p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                   <span className="text-xs font-bold uppercase tracking-wider text-green-400 flex items-center gap-1.5">
                     <CheckCircle2 size={15} /> {dt.receiptVerifiedBanner}
                   </span>
                   <span className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${
-                    lookupResult.status === 'SUCCESS'
+                    lookupResult.status === 'SUCCESS' || lookupResult.status === 'CONFIRMED'
                       ? 'bg-green-500/10 text-green-400 border-green-500/30'
+                      : lookupResult.status === 'REFUNDED' || lookupResult.status === 'FAILED'
+                      ? 'bg-red-500/10 text-red-400 border-red-500/30'
                       : 'bg-brand-gold/10 text-brand-gold border-brand-gold/30'
                   }`}>
-                    {lookupResult.status === 'SUCCESS' ? dt.statusVerified : dt.statusPendingVerify}
+                    {lookupResult.status === 'SUCCESS'
+                      ? dt.statusVerified
+                      : lookupResult.status === 'CONFIRMED'
+                      ? dt.statusConfirmed
+                      : lookupResult.status === 'REFUNDED'
+                      ? dt.statusRefunded
+                      : lookupResult.status === 'FAILED'
+                      ? dt.statusFailed
+                      : lookupResult.status === 'BOOKING_RESERVED'
+                      ? (isUrdu ? 'بکنگ محفوظ' : isHindi ? 'बुकिंग आरक्षित' : 'Booking Reserved')
+                      : dt.statusPendingVerify}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs sm:text-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
                   <div>
                     <p className="text-gray-500 text-[11px] uppercase">{dt.receiptNoLabel}</p>
-                    <p className="text-brand-gold font-mono font-bold break-all">{lookupResult.receiptNumber}</p>
+                    <p dir="ltr" className="text-brand-gold font-mono font-bold break-all">
+                      {lookupResult.receiptNumber}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-gray-500 text-[11px] uppercase">{dt.txnId}</p>
+                    <p dir="ltr" className="text-white font-mono break-all">
+                      {lookupResult.paymentId || lookupResult.utrNumber || lookupResult.orderId}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-gray-500 text-[11px] uppercase">{dt.amount}</p>
+                    <p dir="ltr" className="text-white font-bold">
+                      ₹{Number(lookupResult.amount || 0).toLocaleString('en-IN')}
+                    </p>
                   </div>
                   <div>
                     <p className="text-gray-500 text-[11px] uppercase">{dt.donorNameLabel}</p>
                     <p className="text-white font-medium">{lookupResult.donorName}</p>
                   </div>
                   <div>
-                    <p className="text-gray-500 text-[11px] uppercase">{dt.amount}</p>
-                    <p className="text-white font-bold">₹{lookupResult.amount.toLocaleString('en-IN')}</p>
+                    <p className="text-gray-500 text-[11px] uppercase">{dt.paymentMethodLabel}</p>
+                    <p className="text-gray-200">
+                      {lookupResult.paymentMethod === 'upi'
+                        ? dt.methodUpi
+                        : lookupResult.paymentMethod === 'bank_transfer'
+                        ? dt.methodBank
+                        : lookupResult.paymentMethod === 'desk_reservation'
+                        ? (isUrdu ? 'اجمیر ڈیسک بکنگ' : isHindi ? 'अजमेर डेस्क बुकिंग' : 'Ajmer Desk Reservation')
+                        : dt.methodGateway}
+                    </p>
                   </div>
                   <div>
+                    <p className="text-gray-500 text-[11px] uppercase">{dt.date}</p>
+                    <p dir="ltr" className="text-gray-200">
+                      {lookupResult.createdAt
+                        ? new Date(lookupResult.createdAt).toLocaleString('en-IN', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })
+                        : '—'}
+                    </p>
+                  </div>
+                  <div className="sm:col-span-2 md:col-span-3 pt-2 border-t border-white/10">
                     <p className="text-gray-500 text-[11px] uppercase">{dt.cause}</p>
-                    <p className="text-gray-200">{dt.causes[lookupResult.cause as keyof typeof dt.causes] || lookupResult.cause}</p>
+                    <p className="text-gray-200">
+                      {dt.causes[lookupResult.cause as keyof typeof dt.causes] || lookupResult.cause}
+                    </p>
                   </div>
                 </div>
               </div>

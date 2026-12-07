@@ -513,22 +513,23 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(() => {
+  const [language, setLanguageState] = useState<Language>('en');
+
+  useEffect(() => {
     try {
-      const savedLang = localStorage.getItem('app_language');
+      const savedLang = window.localStorage.getItem('app_language');
       if (savedLang === 'en' || savedLang === 'ur' || savedLang === 'hi') {
-        return savedLang;
+        setLanguageState(savedLang);
       }
     } catch {
       // localStorage may not be accessible in some environments
     }
-    return 'en';
-  });
+  }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     try {
-      localStorage.setItem('app_language', lang);
+      window.localStorage.setItem('app_language', lang);
     } catch {
       // ignore storage errors
     }

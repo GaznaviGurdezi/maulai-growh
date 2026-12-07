@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-29T15:49:19.923Z",
+  "sponsorships": [],
+  "emailLogs": [],
+  "budgetItems": [
+    {
+      "code": "food_procurement",
+      "label": "Food Procurement Expenses",
+      "description": "Grains, basmati rice, lentils, cooking oil, spices, meat/vegetables & fresh produce",
+      "estimated_amount": 850000,
+      "actual_spent": 0,
+      "sort_order": 1,
+      "updated_at": "2026-11-24 00:02:28"
+    },
+    {
+      "code": "cooking_kitchen",
+      "label": "Cooking & Kitchen Expenses",
+      "description": "Large cauldrons (degs), culinary staff, fuel/wood/gas, hygienic kitchen setup & utensils",
+      "estimated_amount": 325000,
+      "actual_spent": 0,
+      "sort_order": 2,
+      "updated_at": "2026-11-24 00:02:28"
+    },
+    {
+      "code": "logistics_distribution",
+      "label": "Logistics & Distribution Expenses",
+      "description": "Food-grade packaging, transport, serving counters, drinking water & community distribution",
+      "estimated_amount": 200000,
+      "actual_spent": 0,
+      "sort_order": 3,
+      "updated_at": "2026-11-24 00:02:28"
+    },
+    {
+      "code": "operational",
+      "label": "Operational & Coordination Expenses",
+      "description": "Sanitation, volunteer coordination, safety arrangements, documentation & audit compliance",
+      "estimated_amount": 125000,
+      "actual_spent": 0,
+      "sort_order": 4,
+      "updated_at": "2026-11-24 00:02:28"
+    }
+  ]
+}

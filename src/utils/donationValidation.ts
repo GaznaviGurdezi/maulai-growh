@@ -262,6 +262,50 @@ export function validatePanNumber(pan: string, required: boolean): FieldErrorCod
   return null;
 }
 
+export function sanitizePrayerRequest(raw: string, maxLength = 500): string {
+  return String(raw || '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, maxLength);
+}
+
+export function validateUtrReference(rawUtr: string): {
+  valid: boolean;
+  normalized: string;
+  reason?: 'empty' | 'format' | 'fake_pattern';
+} {
+  const normalized = String(rawUtr || '')
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, '');
+  if (!normalized) {
+    return { valid: false, normalized: '', reason: 'empty' };
+  }
+  if (normalized.length < 6 || normalized.length > 36 || !/^[A-Z0-9/_-]+$/.test(normalized)) {
+    return { valid: false, normalized, reason: 'format' };
+  }
+  if (
+    /^([A-Z0-9])\1{5,}$/.test(normalized) ||
+    [
+      '123456',
+      '12345678',
+      '123456789',
+      '1234567890',
+      '123456789012',
+      '012345678901',
+      '987654321098',
+      'TEST1234',
+      'TEST123456',
+      'DUMMY123',
+      'FAKE123456'
+    ].includes(normalized)
+  ) {
+    return { valid: false, normalized, reason: 'fake_pattern' };
+  }
+  return { valid: true, normalized };
+}
+
 export function parseCombinedMobile(combinedMobile: string): { countryCode: string; digits: string } {
   const clean = String(combinedMobile || '').trim();
   const knownCodes = [
@@ -283,3 +327,4 @@ export function parseCombinedMobile(combinedMobile: string): { countryCode: stri
   }
   return { countryCode: '+91', digits: clean };
 }
+

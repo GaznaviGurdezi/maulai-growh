@@ -49,7 +49,9 @@ export function KhwajaMoinuddin() {
               <div className="relative w-full h-full rounded-[10px] md:rounded-[12px] border-[4px] border-black overflow-hidden group">
                 <img
                   src="https://swadharma.in/wp-content/uploads/2024/02/Moinuddin-Chishti.jpg"
-                  alt="Khawaja Moinuddin Chishty (AS)"
+                  alt="Hazrat Khwaja Moinuddin Hasan Chishti (AS) — Khwaja Garib Nawaz of Ajmer Sharif"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover object-[center_25%]"
                 />
 

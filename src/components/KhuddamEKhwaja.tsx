@@ -107,6 +107,8 @@ export function KhuddamEKhwaja() {
                   <img 
                     src={sections[0].image} 
                     alt={sections[0].title} 
+                    loading="lazy"
+                    decoding="async"
                     className={`w-full h-full ${sections[0].objectClass} grayscale-[15%] group-hover:grayscale-0 transition-transform duration-1000 group-hover:scale-105`}
                   />
                 </div>
@@ -166,6 +168,8 @@ export function KhuddamEKhwaja() {
                 <img 
                   src={sections[1].image} 
                   alt={sections[1].title} 
+                  loading="lazy"
+                  decoding="async"
                   className={`w-full h-full ${sections[1].objectClass} grayscale-[15%] group-hover:grayscale-0 transition-transform duration-1000 group-hover:scale-105`}
                 />
               </div>

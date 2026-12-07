@@ -105,7 +105,7 @@ export function SacredDegs() {
                 <div className="w-full h-[220px] sm:h-[260px] md:w-full md:h-auto md:aspect-[1183/853] relative shrink-0 overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent z-10 md:hidden pointer-events-none" />
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-1000 z-10 pointer-events-none" />
-                  <img src="https://www.chishtiyasufifoundation.com/assets/img/deg/bigdeg.jpg" alt="Bari Deg" className="w-full h-full object-cover transform group-hover:scale-110 transition-all duration-1000" />
+                  <img src="https://www.chishtiyasufifoundation.com/assets/img/deg/bigdeg.jpg" alt="Shahi Bari Deg cauldron for sacred Niyaz at Ajmer Sharif Dargah" loading="lazy" decoding="async" className="w-full h-full object-cover transform group-hover:scale-110 transition-all duration-1000" />
                   {/* Elegant framing */}
                   <div className="absolute inset-2 border border-brand-gold/20 z-20 pointer-events-none transition-all duration-700 group-hover:scale-[0.98] group-hover:border-brand-gold/40" />
                 </div>
@@ -140,7 +140,7 @@ export function SacredDegs() {
                 <div className="w-full h-[220px] sm:h-[260px] md:w-full md:h-auto md:aspect-[1183/853] relative shrink-0 overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent z-10 md:hidden pointer-events-none" />
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-1000 z-10 pointer-events-none" />
-                  <img src="https://www.chishtiyasufifoundation.com/assets/img/deg/chotideg.jpg" alt="Chhoti Deg" className="w-full h-full object-cover transform group-hover:scale-110 transition-all duration-1000" />
+                  <img src="https://www.chishtiyasufifoundation.com/assets/img/deg/chotideg.jpg" alt="Historic Chhoti Deg cauldron for vegetarian saffron rice Niyaz at Ajmer Sharif" loading="lazy" decoding="async" className="w-full h-full object-cover transform group-hover:scale-110 transition-all duration-1000" />
                   {/* Elegant framing */}
                   <div className="absolute inset-2 border border-brand-gold/20 z-20 pointer-events-none transition-all duration-700 group-hover:scale-[0.98] group-hover:border-brand-gold/40" />
                 </div>
@@ -192,7 +192,7 @@ export function SacredDegs() {
                 <span className={`text-brand-gold ${isMobileEn ? 'text-[50px]' : 'text-[46px]'} md:text-[64px] leading-none font-bold font-serif tracking-tight drop-shadow-[0_0_15px_rgba(212,175,55,0.4)]`}>15</span>
               </div>
               <span className={`text-white/80 uppercase tracking-[0.1em] ${isMobileEn ? 'text-[13px]' : 'text-[12px]'} md:text-sm border-b border-brand-gold/30 pb-4 mb-6 w-full text-center`}>{dt.perPersonLabel}</span>
-              <button onClick={() => navigate('/donate')} className={`w-full py-3 bg-brand-gold text-brand-black uppercase tracking-[0.15em] font-bold ${isMobileEn ? 'text-[15px]' : 'text-[13px]'} md:text-sm rounded-full hover:bg-white transition-colors duration-300 shadow-[0_0_20px_rgba(212,175,55,0.3)]`}>{dt.contributeNowBtn}</button>
+              <button onClick={() => navigate('/deg-booking?mode=partial')} className={`w-full py-3 bg-brand-gold text-brand-black uppercase tracking-[0.15em] font-bold ${isMobileEn ? 'text-[15px]' : 'text-[13px]'} md:text-sm rounded-full hover:bg-white transition-colors duration-300 shadow-[0_0_20px_rgba(212,175,55,0.3)]`}>{dt.contributeNowBtn}</button>
             </div>
           </div>
         </motion.div>
@@ -240,7 +240,7 @@ export function SacredDegs() {
                   </div>
                 </div>
                 
-                <button onClick={() => navigate('/donate')} className={`mt-10 px-8 py-3 bg-transparent border border-brand-gold text-brand-gold uppercase tracking-[0.2em] font-bold ${isUrdu ? 'text-[20px]' : (isHindi ? 'text-[17px]' : (isMobileEn ? 'text-[16px]' : 'text-[12px]'))} md:text-sm rounded-full hover:bg-brand-gold hover:text-black transition-colors duration-300 w-full`}>
+                <button onClick={() => navigate('/deg-booking?deg=bari')} className={`mt-10 px-8 py-3 bg-transparent border border-brand-gold text-brand-gold uppercase tracking-[0.2em] font-bold ${isUrdu ? 'text-[20px]' : (isHindi ? 'text-[17px]' : (isMobileEn ? 'text-[16px]' : 'text-[12px]'))} md:text-sm rounded-full hover:bg-brand-gold hover:text-black transition-colors duration-300 w-full`}>
                   {dt.supportBariBtn}
                 </button>
               </div>
@@ -282,7 +282,7 @@ export function SacredDegs() {
                   </div>
                 </div>
 
-                <button onClick={() => navigate('/donate')} className={`mt-10 px-8 py-3 bg-transparent border border-brand-gold text-brand-gold uppercase tracking-[0.2em] font-bold ${isUrdu ? 'text-[20px]' : (isHindi ? 'text-[17px]' : (isMobileEn ? 'text-[16px]' : 'text-[12px]'))} md:text-sm rounded-full hover:bg-brand-gold hover:text-black transition-colors duration-300 w-full`}>
+                <button onClick={() => navigate('/deg-booking?deg=chhoti')} className={`mt-10 px-8 py-3 bg-transparent border border-brand-gold text-brand-gold uppercase tracking-[0.2em] font-bold ${isUrdu ? 'text-[20px]' : (isHindi ? 'text-[17px]' : (isMobileEn ? 'text-[16px]' : 'text-[12px]'))} md:text-sm rounded-full hover:bg-brand-gold hover:text-black transition-colors duration-300 w-full`}>
                   {dt.supportChhotiBtn}
                 </button>
               </div>
@@ -421,7 +421,7 @@ export function SacredDegs() {
             {/* Image (Mobile, Tablet, Desktop) */}
             <div className="w-full h-[250px] sm:h-[350px] md:h-[400px] lg:h-[500px] rounded-[1.5rem] lg:rounded-[3rem] overflow-hidden border border-brand-gold/10 shadow-[0_30px_60px_rgba(0,0,0,0.8)] relative group mt-8 lg:mt-0">
               <div className="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-700 z-10 pointer-events-none"></div>
-              <img src="https://i.postimg.cc/dtrxPPs6/Whats-App-Image-2026-08-07-at-2-08-55-AM.png" alt="Devotees at Bari Deg" className="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-1000" />
+              <img src="https://i.postimg.cc/dtrxPPs6/Whats-App-Image-2026-08-07-at-2-08-55-AM.png" alt="Devotees gathering around the sacred Bari Deg at Ajmer Sharif Dargah" loading="lazy" decoding="async" className="w-full h-full object-cover transform group-hover:scale-105 transition-all duration-1000" />
             </div>
           </motion.div>
         </div>
@@ -449,7 +449,7 @@ export function SacredDegs() {
             </p>
             
             <button 
-              onClick={() => navigate('/donate')}
+              onClick={() => navigate('/deg-booking')}
               className={`inline-flex items-center justify-center px-12 py-5 bg-gradient-to-r from-brand-gold to-[#fff1a0] text-black uppercase tracking-[0.2em] font-extrabold ${isMobileEn ? 'text-[13px]' : 'text-[11px]'} md:text-[15px] rounded-full shadow-[0_0_30px_rgba(212,175,55,0.3)] hover:shadow-[0_0_50px_rgba(212,175,55,0.6)] transition-all duration-300 hover:-translate-y-1`}
             >
               {dt.ctaBtn}

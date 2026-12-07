@@ -73,7 +73,7 @@ export function AboutChairman() {
               
               {/* Image Mask (Arch) */}
               <div className="relative z-10 w-full aspect-[3/4.2] rounded-t-full rounded-b-xl overflow-hidden border-2 border-[#d4af37]/60 shadow-[0_0_50px_rgba(212,175,55,0.15)] group bg-[#0a0a0a]">
-                <img src="/chairman.png" alt="Syed Gous Gaznavi Gurdezi" className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-1000 group-hover:scale-105" />
+                <img src="/chairman.png" alt="Syed Gous Gaznavi Gurdezi — Chairman of Maulai Growh Foundation, Ajmer Sharif" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-1000 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-black/95 via-brand-black/20 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100"></div>
                 
                 {/* Floating Name in Image */}
@@ -101,7 +101,7 @@ export function AboutChairman() {
               <div className="h-[1px] w-8 md:w-12 bg-[#d4af37] hidden lg:block"></div>
             </div>
 
-            <h2 style={language === 'ur' ? { fontFamily: "Georgia" } : {}} className={` ${t.fontClassSerif} ${language === 'en' ? 'text-[22px] sm:text-[28px] md:text-[36px]' : 'text-[32px] sm:text-[40px] md:text-[42px]'} lg:text-[44px] text-white mb-6 leading-[1.2]`}>
+            <h2 style={language === 'ur' ? { fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : {}} className={` ${t.fontClassSerif} ${language === 'en' ? 'text-[22px] sm:text-[28px] md:text-[36px]' : 'text-[32px] sm:text-[40px] md:text-[42px]'} lg:text-[44px] text-white mb-6 leading-[1.2]`}>
               {content.titleStart} <span className="text-[#d4af37] italic pr-1">{content.titleHighlight}</span><br />
               {content.titleEnd}
             </h2>
