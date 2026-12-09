@@ -2,8 +2,9 @@ import "dotenv/config";
 import express from "express";
 import Razorpay from "razorpay";
 import crypto from "crypto";
-import { DatabaseSync } from "node:sqlite";
-import dns from "node:dns/promises";
+import { createRequire } from "module";
+import type { DatabaseSync } from "node:sqlite";
+import dns from "dns/promises";
 import nodemailer from "nodemailer";
 import {
   parseCombinedMobile,
@@ -25,6 +26,31 @@ import {
 } from "./receiptPdf";
 import { getDefaultDbPath } from "./runtimePaths";
 
+type NodeSqliteModule = {
+  DatabaseSync: new (location: string) => DatabaseSync;
+};
+
+function loadNodeSqlite(): NodeSqliteModule {
+  // Construct the "node:sqlite" specifier dynamically so Netlify's esbuild bundler
+  // cannot rewrite it into a bare require("sqlite") call (node:sqlite is prefix-only).
+  const specifier = ["node", "sqlite"].join(":");
+  const getBuiltin = (
+    process as unknown as { getBuiltinModule?: (id: string) => unknown }
+  ).getBuiltinModule;
+  if (typeof getBuiltin === "function") {
+    const builtinMod = getBuiltin(specifier) as NodeSqliteModule | undefined;
+    if (builtinMod && typeof builtinMod.DatabaseSync === "function") {
+      return builtinMod;
+    }
+  }
+
+  const runtimeRequire: NodeRequire =
+    typeof require === "function"
+      ? require
+      : createRequire(`${process.cwd()}/package.json`);
+  return runtimeRequire(specifier) as NodeSqliteModule;
+}
+
 export interface ApiAppContext {
   app: express.Express;
   db: DatabaseSync;
@@ -36,7 +62,8 @@ export function createApiApp(options?: { dbPath?: string }): ApiAppContext {
   // Initialize SQLite database with immediate direct-flush persistence (DELETE journal + FULL sync)
   // Avoids uncheckpointed WAL/SHM loss across server restarts, code edits, or serverless syncs
   const resolvedDbPath = options?.dbPath || getDefaultDbPath();
-  const db = new DatabaseSync(resolvedDbPath);
+  const { DatabaseSync: SqliteDatabaseSync } = loadNodeSqlite();
+  const db = new SqliteDatabaseSync(resolvedDbPath);
   try {
     db.exec("PRAGMA wal_checkpoint(TRUNCATE);");
   } catch {
