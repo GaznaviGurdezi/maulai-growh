@@ -43,7 +43,10 @@ export function installNetlifyApiFallback(): void {
 
   const nativeFetch = window.fetch.bind(window);
 
-  window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+  const wrappedFetch: typeof window.fetch = async (
+    input: RequestInfo | URL,
+    init?: RequestInit
+  ): Promise<Response> => {
     const rawUrl =
       typeof input === 'string'
         ? input
@@ -73,4 +76,22 @@ export function installNetlifyApiFallback(): void {
     }
     return nativeFetch(fallbackUrl, init);
   };
+
+  try {
+    const descriptor = Object.getOwnPropertyDescriptor(window, 'fetch');
+    if (descriptor && !descriptor.writable && descriptor.set === undefined) {
+      if (descriptor.configurable) {
+        Object.defineProperty(window, 'fetch', {
+          value: wrappedFetch,
+          writable: true,
+          configurable: true,
+        });
+      }
+      return;
+    }
+    window.fetch = wrappedFetch;
+  } catch {
+    // Environments with a non-configurable getter-only window.fetch (e.g. sandboxed preview)
+    // serve /api/* directly via Express and do not need the Netlify fallback override.
+  }
 }

@@ -112,7 +112,8 @@ function normalizeNetlifyApiPath(rawPath: string): string {
 
 function normalizeNetlifyEvent(event: any): any {
   if (!event || typeof event !== "object") return event;
-  const normalizedPath = normalizeNetlifyApiPath(event.path || "/");
+  const sourcePath = event.requestPath || event.rawPath || event.path || "/";
+  const normalizedPath = normalizeNetlifyApiPath(sourcePath);
   let normalizedRawUrl = event.rawUrl;
   if (typeof event.rawUrl === "string" && event.rawUrl) {
     try {
@@ -126,6 +127,8 @@ function normalizeNetlifyEvent(event: any): any {
   return {
     ...event,
     path: normalizedPath,
+    ...(typeof event.rawPath === "string" ? { rawPath: normalizedPath } : {}),
+    ...(typeof event.requestPath === "string" ? { requestPath: normalizedPath } : {}),
     ...(normalizedRawUrl ? { rawUrl: normalizedRawUrl } : {}),
   };
 }
