@@ -190,6 +190,8 @@ async function run() {
   if (!templateHtml.includes('<div id="root"></div>')) {
     throw new Error('Could not find <div id="root"></div> mount point in dist/index.html');
   }
+  // Preserve clean Vite HTML shell for the Cloudflare Pages SSR worker build step
+  fs.writeFileSync(path.join(DIST_DIR, ".ssr-shell.html"), templateHtml, "utf-8");
 
   const serverModule = (await import(pathToFileURL(ssrEntryPath).href)) as {
     render: (url: string) => string;

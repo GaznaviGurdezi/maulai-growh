@@ -12,7 +12,8 @@ import {
 
 async function startServer() {
   const { app, close } = createApiApp();
-  const PORT = 3000;
+  app.set("trust proxy", 1);
+  const PORT = Number(process.env.PORT) || 3000;
 
   // Serve favicon.ico, robots.txt, and sitemap.xml with explicit MIME types and crawl-friendly headers
   const publicDir = path.join(process.cwd(), "public");
