@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { IS_RAZORPAY_UI_ENABLED } from '../config/paymentFeatures';
 
 interface PolicySection {
   id: string;
@@ -85,11 +86,18 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
       {
         id: 'payment-security',
         icon: 'card',
-        title: '3. Payment Gateway & Financial Security',
-        paragraphs: [
-          'Online donations via Credit/Debit Cards, Net Banking, Wallets, and UPI Gateway are processed through trusted, PCI-DSS compliant payment processors such as Razorpay using encrypted HTTPS connections.',
-          'Maulai Growh Foundation does NOT collect, view, or store your credit/debit card numbers, CVV codes, UPI PINs, or net banking passwords on our servers.'
-        ],
+        title: IS_RAZORPAY_UI_ENABLED
+          ? '3. Payment Gateway & Financial Security'
+          : '3. Payment Channels & Financial Security',
+        paragraphs: IS_RAZORPAY_UI_ENABLED
+          ? [
+              'Online donations via Credit/Debit Cards, Net Banking, Wallets, and UPI Gateway are processed through trusted, PCI-DSS compliant payment processors such as Razorpay using encrypted HTTPS connections.',
+              'Maulai Growh Foundation does NOT collect, view, or store your credit/debit card numbers, CVV codes, UPI PINs, or net banking passwords on our servers.'
+            ]
+          : [
+              'Contributions are accepted through Direct UPI QR, Direct Bank Transfer (IMPS / NEFT / RTGS), or in-person Offline Cash at our Ajmer Sharif office over encrypted HTTPS pages.',
+              'Maulai Growh Foundation NEVER asks for, collects, views, or stores your UPI PIN, net banking passwords, OTPs, or bank login credentials on our servers.'
+            ],
         bullets: [
           'For direct UPI QR or Bank Transfer (IMPS / NEFT / RTGS) donations, we only record the UTR / Transaction Reference ID you submit so our accounts team can verify and issue your official receipt.',
           'Public receipt verification on our Donate page displays only non-sensitive receipt confirmation details and never exposes your email address, phone number, or PAN.'
@@ -104,7 +112,9 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
           'Information is shared only under strict, necessary circumstances:'
         ],
         bullets: [
-          'Authorized payment gateway partners (such as Razorpay) and banking institutions strictly to complete and verify your transaction.',
+          IS_RAZORPAY_UI_ENABLED
+            ? 'Authorized payment gateway partners (such as Razorpay) and banking institutions strictly to complete and verify your transaction.'
+            : 'Authorized banking institutions strictly to reconcile and verify direct UPI QR or Bank Transfer contributions.',
           'Essential technical or email delivery services used solely to send your donation receipt or respond to your inquiry.',
           'Government, legal, or regulatory authorities when required by applicable Indian law or statutory audit obligations.'
         ]
@@ -195,11 +205,18 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
       {
         id: 'payment-security',
         icon: 'card',
-        title: '3. آن لائن ادائیگی اور مالی تحفظ',
-        paragraphs: [
-          'کریڈٹ/ڈیبٹ کارڈ، نیٹ بینکنگ، والیٹس اور UPI گیٹ وے کے ذریعے تمام آن لائن ادائیگیاں معتبر اور PCI-DSS مصدقہ گیٹ وے (جیسے Razorpay) کے ذریعے انکرپٹڈ HTTPS کنکشن پر مکمل ہوتی ہیں۔',
-          'مولائی گروہ فاؤنڈیشن کبھی بھی آپ کا کارڈ نمبر، CVV، UPI پن یا نیٹ بینکنگ پاس ورڈ جمع نہیں کرتی اور نہ ہی اپنے سرور پر محفوظ کرتی ہے۔'
-        ],
+        title: IS_RAZORPAY_UI_ENABLED
+          ? '3. آن لائن ادائیگی اور مالی تحفظ'
+          : '3. ادائیگی کے ذرائع اور مالی تحفظ',
+        paragraphs: IS_RAZORPAY_UI_ENABLED
+          ? [
+              'کریڈٹ/ڈیبٹ کارڈ، نیٹ بینکنگ، والیٹس اور UPI گیٹ وے کے ذریعے تمام آن لائن ادائیگیاں معتبر اور PCI-DSS مصدقہ گیٹ وے (جیسے Razorpay) کے ذریعے انکرپٹڈ HTTPS کنکشن پر مکمل ہوتی ہیں۔',
+              'مولائی گروہ فاؤنڈیشن کبھی بھی آپ کا کارڈ نمبر، CVV، UPI پن یا نیٹ بینکنگ پاس ورڈ جمع نہیں کرتی اور نہ ہی اپنے سرور پر محفوظ کرتی ہے۔'
+            ]
+          : [
+              'عطیات براہِ راست UPI QR، براہِ راست بینک ٹرانسفر (IMPS / NEFT / RTGS) یا ہمارے اجمیر شریف دفتر میں نقد ادائیگی کے ذریعے انکرپٹڈ HTTPS ویب سائٹ پر قبول کیے جاتے ہیں۔',
+              'مولائی گروہ فاؤنڈیشن کبھی بھی آپ کا UPI پن، OTP یا بینکنگ پاس ورڈ طلب نہیں کرتی اور نہ ہی اپنے سرور پر محفوظ کرتی ہے۔'
+            ],
         bullets: [
           'براہِ راست UPI QR یا بینک ٹرانسفر (IMPS / NEFT / RTGS) کی صورت میں ہم صرف آپ کا درج کردہ UTR / ریفرنس نمبر ریکارڈ کرتے ہیں تاکہ اکاؤنٹس ٹیم تصدیق کے بعد رسید جاری کر سکے۔',
           'ویب سائٹ پر عوامی رسید تصدیق (Verify Receipt) میں کبھی بھی آپ کا ای میل، موبائل نمبر یا PAN ظاہر نہیں کیا جاتا۔'
@@ -214,7 +231,9 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
           'معلومات صرف درج ذیل ناگزیر صورتوں میں محدود طور پر استعمال ہوتی ہیں:'
         ],
         bullets: [
-          'مستند پیمنٹ گیٹ وے (جیسے Razorpay) اور بینکنگ شراکت داروں کے ساتھ صرف ادائیگی مکمل اور تصدیق کرنے کے لیے۔',
+          IS_RAZORPAY_UI_ENABLED
+            ? 'مستند پیمنٹ گیٹ وے (جیسے Razorpay) اور بینکنگ شراکت داروں کے ساتھ صرف ادائیگی مکمل اور تصدیق کرنے کے لیے۔'
+            : 'متعلقہ بینکنگ اداروں کے ساتھ صرف براہِ راست UPI QR یا بینک ٹرانسفر کی تصدیق کرنے کے لیے۔',
           'رسید ارسال کرنے یا آپ کے استفسار کا جواب دینے کے لیے ضروری تکنیکی سروسز کے ساتھ۔',
           'قانونی تقاضے یا سرکاری آڈٹ کے تحت صرف مجاز حکام کے طلب کرنے پر۔'
         ]
@@ -305,11 +324,18 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
       {
         id: 'payment-security',
         icon: 'card',
-        title: '3. भुगतान गेटवे और वित्तीय सुरक्षा',
-        paragraphs: [
-          'क्रेडिट/डेबिट कार्ड, नेट बैंकिंग, वॉलेट और UPI गेटवे से होने वाले सभी ऑनलाइन दान विश्वसनीय और PCI-DSS प्रमाणित पेमेंट गेटवे (जैसे Razorpay) द्वारा एन्क्रिप्टेड HTTPS कनेक्शन पर सुरक्षित रूप से प्रोसेस किए जाते हैं।',
-          'मौलाई ग्रोह फाउंडेशन कभी भी आपका क्रेडिट/डेबिट कार्ड नंबर, CVV, UPI पिन या नेट बैंकिंग पासवर्ड अपने सर्वर पर एकत्र या सेव नहीं करता।'
-        ],
+        title: IS_RAZORPAY_UI_ENABLED
+          ? '3. भुगतान गेटवे और वित्तीय सुरक्षा'
+          : '3. भुगतान माध्यम और वित्तीय सुरक्षा',
+        paragraphs: IS_RAZORPAY_UI_ENABLED
+          ? [
+              'क्रेडिट/डेबिट कार्ड, नेट बैंकिंग, वॉलेट और UPI गेटवे से होने वाले सभी ऑनलाइन दान विश्वसनीय और PCI-DSS प्रमाणित पेमेंट गेटवे (जैसे Razorpay) द्वारा एन्क्रिप्टेड HTTPS कनेक्शन पर सुरक्षित रूप से प्रोसेस किए जाते हैं।',
+              'मौलाई ग्रोह फाउंडेशन कभी भी आपका क्रेडिट/डेबिट कार्ड नंबर, CVV, UPI पिन या नेट बैंकिंग पासवर्ड अपने सर्वर पर एकत्र या सेव नहीं करता।'
+            ]
+          : [
+              'दान सीधे UPI QR, सीधे बैंक ट्रांसफर (IMPS / NEFT / RTGS) या हमारे अजमेर शरीफ कार्यालय में ऑफ़लाइन नकद के माध्यम से सुरक्षित HTTPS वेबसाइट पर स्वीकार किए जाते हैं।',
+              'मौलाई ग्रोह फाउंडेशन कभी भी आपका UPI पिन, OTP या नेट बैंकिंग पासवर्ड नहीं मांगता और न ही अपने सर्वर पर सेव करता है।'
+            ],
         bullets: [
           'सीधे UPI QR या बैंक ट्रांसफर (IMPS / NEFT / RTGS) के मामले में हम केवल आपके द्वारा दर्ज UTR / संदर्भ संख्या रिकॉर्ड करते हैं ताकि हमारी अकाउंट्स टीम सत्यापन के बाद रसीद जारी कर सके।',
           'वेबसाइट पर सार्वजनिक रसीद सत्यापन (Verify Receipt) में आपका ईमेल, मोबाइल नंबर या PAN कभी प्रदर्शित नहीं किया जाता।'
@@ -324,7 +350,9 @@ const privacyTranslations: Record<'en' | 'ur' | 'hi', PrivacyContent> = {
           'जानकारी केवल अत्यंत आवश्यक परिस्थितियों में सीमित रूप से साझा की जाती है:'
         ],
         bullets: [
-          'अधिकृत पेमेंट गेटवे पार्टनर (जैसे Razorpay) और बैंकों के साथ केवल आपके लेन-देन को पूर्ण व सत्यापित करने हेतु।',
+          IS_RAZORPAY_UI_ENABLED
+            ? 'अधिकृत पेमेंट गेटवे पार्टनर (जैसे Razorpay) और बैंकों के साथ केवल आपके लेन-देन को पूर्ण व सत्यापित करने हेतु।'
+            : 'संबंधित बैंकिंग संस्थानों के साथ केवल सीधे UPI QR या बैंक ट्रांसफर लेन-देन को सत्यापित करने हेतु।',
           'आधिकारिक रसीद भेजने या आपकी पूछताछ का उत्तर देने के लिए आवश्यक ईमेल/तकनीकी सेवाओं हेतु।',
           'यदि भारतीय कानून या वैधानिक ऑडिट के तहत सरकारी अथवा विधिक प्राधिकरण द्वारा अनिवार्य रूप से मांगा जाए।'
         ]

@@ -558,9 +558,15 @@ export const LangarAdminDashboard: React.FC<LangarAdminDashboardProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: trimmedEmail, password: passwordInput }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setAuthError(data.error || 'Invalid administrator credentials.');
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json') ? await res.json() : null;
+      if (!res.ok || !data) {
+        setAuthError(
+          data?.error ||
+            (!contentType.includes('application/json')
+              ? 'Backend API is unreachable on this host. Please redeploy with the updated Netlify Functions.'
+              : 'Invalid administrator credentials.')
+        );
         return;
       }
 

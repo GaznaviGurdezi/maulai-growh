@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { IS_RAZORPAY_UI_ENABLED } from '../config/paymentFeatures';
 
 interface PolicySection {
   id: string;
@@ -70,11 +71,16 @@ const termsTranslations: Record<'en' | 'ur' | 'hi', TermsContent> = {
         icon: 'card',
         title: '2. Payment Methods & Receipt Verification',
         paragraphs: [
-          'Contributions may be completed via Razorpay (Credit/Debit Cards, UPI, Net Banking, Wallets), direct UPI QR, Bank Transfer (IMPS/NEFT/RTGS), or in-person Cash at our Ajmer Sharif office.',
+          IS_RAZORPAY_UI_ENABLED
+            ? 'Contributions may be completed via Razorpay (Credit/Debit Cards, UPI, Net Banking, Wallets), direct UPI QR, Bank Transfer (IMPS/NEFT/RTGS), or in-person Cash at our Ajmer Sharif office.'
+            : 'Contributions may be completed via direct UPI QR, Direct Bank Transfer (IMPS/NEFT/RTGS), or in-person Offline Cash at our Ajmer Sharif office.',
         ],
         bullets: [
-          'Online Razorpay payments are verified automatically via encrypted signatures and instant receipt generation.',
+          ...(IS_RAZORPAY_UI_ENABLED
+            ? ['Online Razorpay payments are verified automatically via encrypted signatures and instant receipt generation.']
+            : []),
           'Direct UPI and Bank Transfers are verified by our accounts desk against the submitted UTR / Transaction Reference ID before final confirmation.',
+          'In-person Offline Cash reservations are recorded as pending until cash is received and verified at our Ajmer Sharif office desk.',
           'All prices and contribution amounts are stated transparently in Indian Rupees (INR) with no hidden website surcharges.',
         ],
       },
@@ -153,11 +159,16 @@ const termsTranslations: Record<'en' | 'ur' | 'hi', TermsContent> = {
         icon: 'card',
         title: '2. ادائیگی کے ذرائع اور رسید کی تصدیق',
         paragraphs: [
-          'عطیات Razorpay (کارڈ، UPI، نیٹ بینکنگ، والیٹس)، براہِ راست UPI QR، بینک ٹرانسفر (IMPS/NEFT/RTGS) یا اجمیر شریف دفتر میں نقد جمع کرائے جا سکتے ہیں۔',
+          IS_RAZORPAY_UI_ENABLED
+            ? 'عطیات Razorpay (کارڈ، UPI، نیٹ بینکنگ، والیٹس)، براہِ راست UPI QR، بینک ٹرانسفر (IMPS/NEFT/RTGS) یا اجمیر شریف دفتر میں نقد جمع کرائے جا سکتے ہیں۔'
+            : 'عطیات براہِ راست UPI QR، براہِ راست بینک ٹرانسفر (IMPS/NEFT/RTGS) یا اجمیر شریف دفتر میں نقد (Offline Cash) جمع کرائے جا سکتے ہیں۔',
         ],
         bullets: [
-          'Razorpay کے ذریعے آن لائن ادائیگیاں انکرپٹڈ تصدیق کے ساتھ فوراً مکمل اور رسید جاری ہو جاتی ہیں۔',
+          ...(IS_RAZORPAY_UI_ENABLED
+            ? ['Razorpay کے ذریعے آن لائن ادائیگیاں انکرپٹڈ تصدیق کے ساتھ فوراً مکمل اور رسید جاری ہو جاتی ہیں۔']
+            : []),
           'براہِ راست UPI یا بینک ٹرانسفر کی تصدیق ہماری اکاؤنٹس ٹیم UTR / ٹرانزیکشن ریفرنس نمبر کی جانچ کے بعد کرتی ہے۔',
+          'دفتر میں نقد ادائیگی کی بکنگ اجمیر شریف دفتر میں رقم کی وصولی اور تصدیق تک زیرِ التواء (Pending) رہتی ہے۔',
           'تمام رقوم بھارتی روپے (INR) میں واضح طور پر درج ہیں اور کوئی پوشیدہ فیس نہیں ہے۔',
         ],
       },
@@ -236,11 +247,16 @@ const termsTranslations: Record<'en' | 'ur' | 'hi', TermsContent> = {
         icon: 'card',
         title: '2. भुगतान माध्यम एवं रसीद सत्यापन',
         paragraphs: [
-          'योगदान Razorpay (क्रेडिट/डेबिट कार्ड, UPI, नेट बैंकिंग, वॉलेट), सीधे UPI QR, बैंक ट्रांसफर (IMPS/NEFT/RTGS) या अजमेर शरीफ कार्यालय में नकद द्वारा किया जा सकता है।',
+          IS_RAZORPAY_UI_ENABLED
+            ? 'योगदान Razorpay (क्रेडिट/डेबिट कार्ड, UPI, नेट बैंकिंग, वॉलेट), सीधे UPI QR, बैंक ट्रांसफर (IMPS/NEFT/RTGS) या अजमेर शरीफ कार्यालय में नकद द्वारा किया जा सकता है।'
+            : 'योगदान सीधे UPI QR, सीधे बैंक ट्रांसफर (IMPS/NEFT/RTGS) या हमारे अजमेर शरीफ कार्यालय में ऑफ़लाइन नकद द्वारा किया जा सकता है।',
         ],
         bullets: [
-          'Razorpay के माध्यम से ऑनलाइन भुगतान एन्क्रिप्टेड सत्यापन के साथ तुरंत पूर्ण होते हैं और तत्काल रसीद जारी होती है।',
+          ...(IS_RAZORPAY_UI_ENABLED
+            ? ['Razorpay के माध्यम से ऑनलाइन भुगतान एन्क्रिप्टेड सत्यापन के साथ तुरंत पूर्ण होते हैं और तत्काल रसीद जारी होती है।']
+            : []),
           'सीधे UPI और बैंक ट्रांसफर की पुष्टि हमारी अकाउंट्स टीम द्वारा UTR / ट्रांज़ैक्शन संदर्भ संख्या के सत्यापन के बाद की जाती है।',
+          'अजमेर शरीफ कार्यालय में ऑफ़लाइन नकद आरक्षण तब तक लंबित रहता है जब तक कार्यालय में नकद प्राप्त कर सत्यापित न कर लिया जाए।',
           'सभी राशियाँ भारतीय रुपये (INR) में स्पष्ट रूप से दर्शाई गई हैं और वेबसाइट पर कोई छिपा हुआ शुल्क नहीं है।',
         ],
       },

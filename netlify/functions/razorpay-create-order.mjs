@@ -93,14 +93,20 @@ export const handler = async (event) => {
     const data = await rzpRes.json();
 
     if (!rzpRes.ok || data.error) {
+      const rawErr =
+        data?.error?.description ||
+        data?.error?.reason ||
+        "Could not create Razorpay order. Please verify your Razorpay API keys.";
+      const isAuthFailure =
+        rzpRes.status === 401 || /authentication failed/i.test(String(rawErr));
       return {
-        statusCode: rzpRes.status >= 400 ? rzpRes.status : 502,
+        statusCode: isAuthFailure ? 502 : rzpRes.status >= 400 ? rzpRes.status : 502,
         headers: JSON_HEADERS,
         body: JSON.stringify({
-          error:
-            data?.error?.description ||
-            data?.error?.reason ||
-            "Could not create Razorpay order. Please verify your Razorpay API keys.",
+          error: isAuthFailure
+            ? "Razorpay authentication failed: RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET do not match or this API key is inactive in Razorpay Dashboard. Please update both keys in Netlify Environment Variables."
+            : rawErr,
+          ...(isAuthFailure ? { code: "RAZORPAY_AUTH_FAILED" } : {}),
         }),
       };
     }

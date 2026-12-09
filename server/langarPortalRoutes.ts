@@ -35,6 +35,11 @@ import {
   generateLangarSponsorshipPdf,
   generateLangarVerifiedReceiptPdf,
 } from "./langarSponsorshipPdf";
+import {
+  getWritableUploadsDir,
+  signStatelessAdminToken,
+  verifyStatelessAdminToken,
+} from "./runtimePaths";
 
 const OFFICIAL_FOUNDATION_ADDRESS =
   "Hotel Khwaja Mahal, Langar Khana Street, Ajmer, Rajasthan 305001, India";
@@ -50,9 +55,9 @@ const OTP_RESEND_COOLDOWN_MS = 60 * 1000; // 60 seconds
 const MAX_OTP_CHALLENGE_ATTEMPTS = 5;
 const MAX_PROOF_BYTES = 3 * 1024 * 1024; // 3 MB
 
-const UPLOADS_ROOT = path.resolve(process.cwd(), "uploads", "langar-proofs");
-const PDFS_ROOT = path.resolve(process.cwd(), "uploads", "langar-pdfs");
-const REGISTRY_BACKUP_FILE = path.resolve(process.cwd(), "uploads", "langar-registry-backup.json");
+const UPLOADS_ROOT = getWritableUploadsDir("langar-proofs");
+const PDFS_ROOT = getWritableUploadsDir("langar-pdfs");
+const REGISTRY_BACKUP_FILE = getWritableUploadsDir("langar-registry-backup.json");
 const EPHEMERAL_PDF_TOKEN_KEY = crypto.randomBytes(32).toString("hex");
 
 const ALLOWED_PROOF_MIMES: Record<string, string> = {
@@ -461,6 +466,11 @@ export function createLangarPortalRouter(db: DatabaseSync) {
       user_agent TEXT DEFAULT '',
       details TEXT DEFAULT '',
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS langar_admin_revoked_sessions (
+      token_hash TEXT PRIMARY KEY,
+      expires_at INTEGER NOT NULL
     );
   `);
 
@@ -1513,11 +1523,23 @@ export function createLangarPortalRouter(db: DatabaseSync) {
     }
   }
 
+  const stmtRevokeSession = db.prepare(
+    "INSERT OR REPLACE INTO langar_admin_revoked_sessions (token_hash, expires_at) VALUES (?, ?)"
+  );
+  const stmtIsSessionRevoked = db.prepare(
+    "SELECT token_hash FROM langar_admin_revoked_sessions WHERE token_hash = ? LIMIT 1"
+  );
+  const stmtCleanupRevokedSessions = db.prepare(
+    "DELETE FROM langar_admin_revoked_sessions WHERE expires_at < ?"
+  );
+
   function issueAdminSession(role: string): string {
-    stmtCleanupExpiredSessions.run(Date.now());
-    const rawToken = crypto.randomBytes(32).toString("hex");
+    const now = Date.now();
+    stmtCleanupExpiredSessions.run(now);
+    stmtCleanupRevokedSessions.run(now);
+    const rawToken = signStatelessAdminToken("langar", role, SESSION_TTL_MS);
     const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
-    stmtInsertSession.run(tokenHash, role, Date.now() + SESSION_TTL_MS);
+    stmtInsertSession.run(tokenHash, role, now + SESSION_TTL_MS);
     return rawToken;
   }
   const stmtUpdateSponsorAdmin = db.prepare(`
@@ -1668,13 +1690,31 @@ export function createLangarPortalRouter(db: DatabaseSync) {
     if (!rawToken || rawToken.length < 20) {
       return res.status(401).json({ error: "Invalid session token." });
     }
+    const now = Date.now();
     const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
-    stmtCleanupExpiredSessions.run(Date.now());
+    stmtCleanupExpiredSessions.run(now);
+    stmtCleanupRevokedSessions.run(now);
+
+    const revoked = stmtIsSessionRevoked.get(tokenHash) as { token_hash: string } | undefined;
+    if (revoked) {
+      return res.status(401).json({ error: "Admin session expired. Please sign in again." });
+    }
+
+    const signed = verifyStatelessAdminToken(rawToken, "langar");
+    if (signed) {
+      (req as any).adminSession = {
+        token_hash: tokenHash,
+        role: signed.role,
+        expires_at: signed.exp,
+      };
+      return next();
+    }
+
     const session = stmtFindSession.get(tokenHash) as
       | { token_hash: string; role: string; expires_at: number }
       | undefined;
 
-    if (!session || session.expires_at < Date.now()) {
+    if (!session || session.expires_at < now) {
       return res.status(401).json({ error: "Admin session expired. Please sign in again." });
     }
     (req as any).adminSession = session;
@@ -2927,6 +2967,10 @@ export function createLangarPortalRouter(db: DatabaseSync) {
     const session = (req as any).adminSession;
     if (session?.token_hash) {
       stmtDeleteSession.run(session.token_hash);
+      stmtRevokeSession.run(
+        session.token_hash,
+        Number(session.expires_at || Date.now() + SESSION_TTL_MS)
+      );
     }
     return res.json({ success: true });
   });

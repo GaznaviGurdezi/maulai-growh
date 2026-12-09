@@ -698,10 +698,16 @@ export function ShahiDegAdminDashboard() {
           password: passwordInput,
         }),
       });
-      const data = await res.json();
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json') ? await res.json() : null;
       if (!res.ok || !data?.token) {
         if (data?.setupRequired) setSetupRequired(true);
-        setAuthError(data?.error || at.msgAuthFailed);
+        setAuthError(
+          data?.error ||
+            (!contentType.includes('application/json')
+              ? at.msgServerUnreachable
+              : at.msgAuthFailed)
+        );
         return;
       }
       setAdminToken(data.token);

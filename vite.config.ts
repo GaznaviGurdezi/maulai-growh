@@ -55,9 +55,9 @@ function spaFallbackPlugin(isSsrBuild: boolean): Plugin {
         type: 'asset',
         fileName: '_redirects',
         source: [
-          '/api/donations/config /.netlify/functions/donations-config 200!',
-          '/api/razorpay/create-order /.netlify/functions/razorpay-create-order 200!',
-          '/api/razorpay/verify /.netlify/functions/razorpay-verify 200!',
+          '/api/* /.netlify/functions/api/:splat 200!',
+          '/shahi-deg-admin /index.html 200',
+          '/hussaini-langar-admin /index.html 200',
           '/* /404.html 404',
           '',
         ].join('\n'),

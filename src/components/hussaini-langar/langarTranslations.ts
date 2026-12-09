@@ -692,7 +692,7 @@ export const langarTranslations: Record<Language, LangarPortalTranslation> = {
       gatewayLabel: 'Online Payment Gateway:',
       gatewayActive: 'Active & ready for instant verification.',
       gatewayPending:
-        'Ready for Razorpay / gateway activation once official keys are configured.',
+        'Direct UPI QR, Bank Transfer, and Offline Cash at Ajmer Sharif Office are active.',
       securityFooterNote:
         'All sponsor records are protected with server-side validation and audited by authorised Foundation administrators.',
 
@@ -1210,7 +1210,7 @@ export const langarTranslations: Record<Language, LangarPortalTranslation> = {
       bankUnconfiguredBodyAfterStatus: 'स्थिति के साथ अपना संकल्प दर्ज कर सकते हैं।',
       gatewayLabel: 'ऑनलाइन पेमेंट गेटवे:',
       gatewayActive: 'सक्रिय है और त्वरित सत्यापन के लिए तैयार है।',
-      gatewayPending: 'आधिकारिक कुंजी जुड़ते ही Razorpay / गेटवे सक्रियण के लिए तैयार।',
+      gatewayPending: 'सीधा UPI QR, बैंक ट्रांसफर और अजमेर शरीफ कार्यालय में ऑफ़लाइन नकद सक्रिय हैं।',
       securityFooterNote:
         'सभी स्पॉन्सर रिकॉर्ड सर्वर-साइड सत्यापन से सुरक्षित हैं और अधिकृत फाउंडेशन एडमिन द्वारा ऑडिट किए जाते हैं।',
 
@@ -1727,7 +1727,7 @@ export const langarTranslations: Record<Language, LangarPortalTranslation> = {
       bankUnconfiguredBodyAfterStatus: 'حالت کے ساتھ اپنا عہد درج کر سکتے ہیں۔',
       gatewayLabel: 'آن لائن پیمنٹ گیٹ وے:',
       gatewayActive: 'فعال ہے اور فوری تصدیق کے لیے تیار ہے۔',
-      gatewayPending: 'باضابطہ کلیدیں شامل ہوتے ہی Razorpay / گیٹ وے فعال ہو جائے گا۔',
+      gatewayPending: 'براہِ راست UPI QR، بینک ٹرانسفر اور اجمیر شریف دفتر میں نقد ادائیگی فعال ہیں۔',
       securityFooterNote:
         'تمام اسپانسر ریکارڈ سرور سائیڈ جانچ سے محفوظ ہیں اور مجاز فاؤنڈیشن منتظمین کے زیرِ آڈٹ ہیں۔',
 

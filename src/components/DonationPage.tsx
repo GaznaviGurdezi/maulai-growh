@@ -10,6 +10,7 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { donationTranslations } from './DonationTranslations';
 import { useLocalQrDataUrl } from './LocalQrCode';
+import { IS_RAZORPAY_UI_ENABLED } from '../config/paymentFeatures';
 import {
   FieldErrorCode,
   getMobileMaxLength,
@@ -204,6 +205,8 @@ export function DonationPage() {
   const [isModalScrolled, setIsModalScrolled] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [activePayTab, setActivePayTab] = useState<'upi' | 'bank' | 'gateway'>('upi');
+  const [directUtr, setDirectUtr] = useState('');
+  const [isSubmittingDirect, setIsSubmittingDirect] = useState(false);
   const [upiAppLaunched, setUpiAppLaunched] = useState(false);
   const [returnedFromUpi, setReturnedFromUpi] = useState(false);
   const [copiedField, setCopiedField] = useState<string | null>(null);
@@ -343,6 +346,10 @@ export function DonationPage() {
   };
 
   const createLiveUpiQr = async () => {
+    if (!IS_RAZORPAY_UI_ENABLED) {
+      setLiveQrFallback(true);
+      return;
+    }
     const amountToPay = Number(customAmount || amount || '0');
     if (!Number.isFinite(amountToPay) || amountToPay < 1) return;
     closeActiveLiveQr();
@@ -404,6 +411,7 @@ export function DonationPage() {
   };
 
   useEffect(() => {
+    if (!IS_RAZORPAY_UI_ENABLED) return;
     if (!showPaymentModal || (activePayTab !== 'upi' && activePayTab !== 'bank')) return;
     if (liveQr || liveQrLoading || liveQrExpired || liveQrFallback) return;
     if (!config.autoQrEnabled && !config.razorpayEnabled) {
@@ -892,6 +900,7 @@ export function DonationPage() {
     }
 
     setPaymentError('');
+    setDirectUtr('');
     setUpiAppLaunched(false);
     setReturnedFromUpi(false);
     closeActiveLiveQr();
@@ -901,7 +910,71 @@ export function DonationPage() {
     setShowPaymentModal(true);
   };
 
+  const handleSubmitDirectPayment = async (method: 'upi' | 'bank_transfer') => {
+    if (isSubmittingDirect) return;
+    const cleanUtr = directUtr.trim().toUpperCase();
+    if (cleanUtr.length < 6) {
+      setPaymentError(dt.alertEnterUtr);
+      return;
+    }
+    setPaymentError('');
+    setIsSubmittingDirect(true);
+    try {
+      const cleanDigits = details.mobile.replace(/\D/g, '');
+      const cleanDialDigits = details.countryCode.replace(/\D/g, '');
+      const formattedContact = cleanDialDigits ? `+${cleanDialDigits}${cleanDigits}` : cleanDigits;
+      const amountToPay = getNumericAmount();
+      const res = await fetch('/api/donations/submit-direct', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: amountToPay,
+          currency: 'INR',
+          donorName: details.fullName.trim(),
+          donorEmail: details.email.trim(),
+          countryCode: details.countryCode,
+          mobile: cleanDigits,
+          donorMobile: formattedContact,
+          donorType,
+          frequency,
+          country: details.country.trim(),
+          city: details.city.trim(),
+          pan: details.pan.trim().toUpperCase(),
+          require80G: details.require80G,
+          prayerRequest: details.prayerRequest.trim(),
+          paymentMethod: method,
+          utrNumber: cleanUtr,
+          cause,
+        }),
+      });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setPaymentError('Unable to reach server right now. Please try again.');
+        return;
+      }
+      const data = await res.json();
+      if (!res.ok || !data?.success || !data?.donation) {
+        setPaymentError(data?.error || 'Could not record payment reference. Please check and try again.');
+        return;
+      }
+      saveReceiptLocally(data.donation);
+      setRecentReceipts(getLocalReceipts());
+      setReceiptData(data.donation);
+      setShowPaymentModal(false);
+      setStep(4);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      setPaymentError('Network error while recording donation. Please try again.');
+    } finally {
+      setIsSubmittingDirect(false);
+    }
+  };
+
   const handleProcessRazorpay = async (methodId: string) => {
+    if (!IS_RAZORPAY_UI_ENABLED) {
+      setPaymentError(dt.gatewayUnavailableNotice);
+      return;
+    }
     setPaymentError('');
     setIsProcessing(true);
 
@@ -1187,12 +1260,16 @@ export function DonationPage() {
         ? dt.methodUpi
         : receiptData.paymentMethod === 'bank_transfer'
         ? dt.methodBank
+        : receiptData.paymentMethod === 'desk_reservation'
+        ? dt.methodCash
         : dt.methodGateway;
     const statusLabel =
       receiptData.status === 'SUCCESS'
         ? dt.statusVerified
         : receiptData.status === 'CONFIRMED'
         ? dt.statusConfirmed
+        : receiptData.status === 'BOOKING_RESERVED'
+        ? dt.statusBooked
         : dt.statusPendingVerify;
 
     const receiptHtml = `<!DOCTYPE html>
@@ -1392,6 +1469,7 @@ export function DonationPage() {
   const handleResetDonation = () => {
     setReceiptData(null);
     setResendEmailFeedback(null);
+    setDirectUtr('');
     setUpiAppLaunched(false);
     setReturnedFromUpi(false);
     setPaymentError('');
@@ -1419,6 +1497,8 @@ export function DonationPage() {
         ? dt.statusVerified
         : receiptData.status === 'CONFIRMED'
         ? dt.statusConfirmed
+        : receiptData.status === 'BOOKING_RESERVED'
+        ? dt.statusBooked
         : receiptData.status === 'REFUNDED'
         ? dt.statusRefunded
         : receiptData.status === 'FAILED'
@@ -1468,7 +1548,7 @@ export function DonationPage() {
               </div>
               <div>
                 <p className="text-xs text-gray-500 uppercase tracking-widest mb-1">{dt.amount}</p>
-                <p className="text-brand-gold font-bold text-xl">₹{receiptData.amount.toLocaleString('en-IN')}</p>
+                <p className="text-brand-gold font-bold text-xl tabular-nums">₹{receiptData.amount.toLocaleString('en-IN')}</p>
               </div>
               <div>
                 <p className="text-xs text-gray-500 uppercase tracking-widest mb-1">{dt.date}</p>
@@ -1485,6 +1565,8 @@ export function DonationPage() {
                     ? dt.methodUpi
                     : receiptData.paymentMethod === 'bank_transfer'
                     ? dt.methodBank
+                    : receiptData.paymentMethod === 'desk_reservation'
+                    ? dt.methodCash
                     : dt.methodGateway}
                 </p>
               </div>
@@ -1807,7 +1889,11 @@ export function DonationPage() {
                 ) : (
                   <div className="order-2 space-y-5">
                     {/* Payment Method Selector Tabs */}
-                    <div className="payment-tabs-bar grid grid-cols-3 gap-2 bg-black/70 p-1.5 rounded-xl border border-white/10">
+                    <div
+                      className={`payment-tabs-bar grid ${
+                        IS_RAZORPAY_UI_ENABLED ? 'grid-cols-3' : 'grid-cols-2'
+                      } gap-2 bg-black/70 p-1.5 rounded-xl border border-white/10`}
+                    >
                       <button
                         type="button"
                         onClick={() => { setActivePayTab('upi'); setPaymentError(''); }}
@@ -1832,26 +1918,28 @@ export function DonationPage() {
                         <Landmark size={16} className="shrink-0" />
                         <span>{dt.tabBank}</span>
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => { setActivePayTab('gateway'); setPaymentError(''); }}
-                        className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-lg text-[11px] sm:text-sm font-bold text-center leading-tight transition-all cursor-pointer ${
-                          activePayTab === 'gateway'
-                            ? 'bg-brand-gold text-black shadow-md'
-                            : 'text-gray-300 hover:text-white hover:bg-white/5'
-                        }`}
-                      >
-                        <CreditCard size={16} className="shrink-0" />
-                        <span>{dt.tabOnline}</span>
-                      </button>
+                      {IS_RAZORPAY_UI_ENABLED && (
+                        <button
+                          type="button"
+                          onClick={() => { setActivePayTab('gateway'); setPaymentError(''); }}
+                          className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-2 sm:px-3 rounded-lg text-[11px] sm:text-sm font-bold text-center leading-tight transition-all cursor-pointer ${
+                            activePayTab === 'gateway'
+                              ? 'bg-brand-gold text-black shadow-md'
+                              : 'text-gray-300 hover:text-white hover:bg-white/5'
+                          }`}
+                        >
+                          <CreditCard size={16} className="shrink-0" />
+                          <span>{dt.tabOnline}</span>
+                        </button>
+                      )}
                     </div>
 
-                    {/* UPI QR & App Instant Payment */}
+                    {/* UPI QR & App Payment */}
                     {activePayTab === 'upi' && (
                       <div className="payment-tab-upi space-y-5">
                         <div className="bg-black/60 border border-brand-gold/25 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-5">
                           <div className="bg-white p-2.5 rounded-xl border-2 border-brand-gold/40 shrink-0 shadow-lg flex flex-col items-center justify-center relative">
-                            {liveQrExpired ? (
+                            {IS_RAZORPAY_UI_ENABLED && liveQrExpired ? (
                               <div className="w-40 h-40 flex flex-col items-center justify-center gap-2 text-center px-3 bg-gray-100 rounded-lg">
                                 <Clock size={26} className="text-amber-700" />
                                 <button
@@ -1863,9 +1951,9 @@ export function DonationPage() {
                                   {dt.qrRefreshBtn}
                                 </button>
                               </div>
-                            ) : liveQr?.imageUrl || upiQrUrl ? (
+                            ) : (IS_RAZORPAY_UI_ENABLED ? liveQr?.imageUrl : '') || upiQrUrl ? (
                               <img
-                                src={liveQr?.imageUrl || upiQrUrl}
+                                src={(IS_RAZORPAY_UI_ENABLED ? liveQr?.imageUrl : '') || upiQrUrl}
                                 alt="UPI Payment QR Code"
                                 className="w-40 h-40 object-contain"
                               />
@@ -1887,7 +1975,7 @@ export function DonationPage() {
                             <div className="bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
                               <div className="min-w-0">
                                 <p className="text-[10px] text-gray-400 uppercase tracking-wider">{dt.upiIdLabel}</p>
-                                <p className="text-brand-gold font-mono text-xs sm:text-sm font-bold truncate">{config.upi.id}</p>
+                                <p dir="ltr" className="text-brand-gold font-mono text-xs sm:text-sm font-bold truncate">{config.upi.id}</p>
                               </div>
                               <button
                                 type="button"
@@ -1901,7 +1989,7 @@ export function DonationPage() {
                             <a
                               href={upiUri}
                               onClick={() => setUpiAppLaunched(true)}
-                              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-brand-gold hover:text-black text-white text-xs sm:text-sm font-bold transition-colors border border-white/10"
+                              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-brand-gold hover:text-black text-white text-xs sm:text-sm font-bold transition-colors border border-white/10 tabular-nums"
                             >
                               <ExternalLink size={15} />
                               {dt.openUpiApp} (₹{getNumericAmount().toLocaleString('en-IN')})
@@ -1909,39 +1997,79 @@ export function DonationPage() {
                           </div>
                         </div>
 
-                        {liveQrExpired ? (
-                          <div className="space-y-3">
-                            <p className="text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-center">
-                              {dt.qrExpiredTitle}
-                            </p>
+                        {IS_RAZORPAY_UI_ENABLED ? (
+                          liveQrExpired ? (
+                            <div className="space-y-3">
+                              <p className="text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-center">
+                                {dt.qrExpiredTitle}
+                              </p>
+                              <button
+                                type="button"
+                                onClick={createLiveUpiQr}
+                                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gold text-black hover:bg-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                              >
+                                <RefreshCw size={15} />
+                                {dt.qrRefreshBtn}
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-4 py-3 flex items-start justify-between gap-3">
+                              <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
+                                <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                                  <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
+                                    {dt.qrAutoWaiting}
+                                  </p>
+                                  <p className="text-gray-400 text-[11px] sm:text-xs mt-1">
+                                    {dt.qrAutoSubNote}
+                                  </p>
+                                </div>
+                              </div>
+                              {liveQr && liveQrRemainingSec > 0 && (
+                                <span dir="ltr" className="font-mono text-xs font-bold text-brand-gold bg-black/40 border border-brand-gold/25 rounded-lg px-2.5 py-1 shrink-0">
+                                  {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
+                                  {String(liveQrRemainingSec % 60).padStart(2, '0')}
+                                </span>
+                              )}
+                            </div>
+                          )
+                        ) : (
+                          <div className={`bg-black/60 border border-brand-gold/25 rounded-2xl p-4 sm:p-5 space-y-3.5 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                            <div>
+                              <h5 className="text-brand-gold text-xs sm:text-sm font-bold uppercase tracking-wider">
+                                {dt.utrStepTitle}
+                              </h5>
+                              <p className="text-gray-400 text-xs mt-1 leading-relaxed">
+                                {returnedFromUpi ? dt.returnedFromUpiHint : dt.utrHelper}
+                              </p>
+                            </div>
+                            <div className="space-y-1.5">
+                              <label htmlFor="donate-upi-utr" className="block text-xs font-semibold text-gray-200">
+                                {dt.utrLabel} <span className="text-brand-crimson">*</span>
+                              </label>
+                              <input
+                                id="donate-upi-utr"
+                                type="text"
+                                dir="ltr"
+                                maxLength={36}
+                                value={directUtr}
+                                onChange={(e) => {
+                                  setDirectUtr(e.target.value.toUpperCase());
+                                  if (paymentError) setPaymentError('');
+                                }}
+                                placeholder={dt.utrPlaceholder}
+                                className="w-full bg-black/70 border border-white/15 focus:border-brand-gold rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none placeholder:font-sans placeholder:text-gray-600"
+                              />
+                              <p className="text-[11px] text-gray-500">{dt.utrDirectNote}</p>
+                            </div>
                             <button
                               type="button"
-                              onClick={createLiveUpiQr}
-                              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gold text-black hover:bg-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                              disabled={isSubmittingDirect}
+                              onClick={() => handleSubmitDirectPayment('upi')}
+                              className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#8a6d21] to-[#d4af37] hover:brightness-110 disabled:opacity-60 text-black font-bold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer"
                             >
-                              <RefreshCw size={15} />
-                              {dt.qrRefreshBtn}
+                              {isSubmittingDirect ? dt.submittingLabel : dt.btnConfirmUtr}
                             </button>
-                          </div>
-                        ) : (
-                          <div className="bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-4 py-3 flex items-start justify-between gap-3">
-                            <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
-                              <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
-                                <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
-                                  {dt.qrAutoWaiting}
-                                </p>
-                                <p className="text-gray-400 text-[11px] sm:text-xs mt-1">
-                                  {dt.qrAutoSubNote}
-                                </p>
-                              </div>
-                            </div>
-                            {liveQr && liveQrRemainingSec > 0 && (
-                              <span dir="ltr" className="font-mono text-xs font-bold text-brand-gold bg-black/40 border border-brand-gold/25 rounded-lg px-2.5 py-1 shrink-0">
-                                {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
-                                {String(liveQrRemainingSec % 60).padStart(2, '0')}
-                              </span>
-                            )}
                           </div>
                         )}
 
@@ -1971,7 +2099,7 @@ export function DonationPage() {
                             <div key={row.id} className="flex items-center justify-between gap-3 bg-white/5 rounded-xl px-3.5 py-2.5 border border-white/5">
                               <div className="min-w-0">
                                 <p className="text-[11px] text-gray-400 uppercase tracking-wider">{row.label}</p>
-                                <p className={`text-sm sm:text-base text-white font-semibold truncate ${row.mono ? 'font-mono text-brand-gold' : ''}`}>
+                                <p dir="ltr" className={`text-sm sm:text-base text-white font-semibold truncate ${row.mono ? 'font-mono text-brand-gold' : ''}`}>
                                   {row.val}
                                 </p>
                               </div>
@@ -1989,39 +2117,76 @@ export function DonationPage() {
                           ))}
                         </div>
 
-                        {liveQrExpired ? (
-                          <div className="space-y-3">
-                            <p className="text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-center">
-                              {dt.qrExpiredTitle}
-                            </p>
+                        {IS_RAZORPAY_UI_ENABLED ? (
+                          liveQrExpired ? (
+                            <div className="space-y-3">
+                              <p className="text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-center">
+                                {dt.qrExpiredTitle}
+                              </p>
+                              <button
+                                type="button"
+                                onClick={createLiveUpiQr}
+                                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gold text-black hover:bg-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                              >
+                                <RefreshCw size={15} />
+                                {dt.qrRefreshBtn}
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-4 py-3 flex items-start justify-between gap-3">
+                              <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
+                                <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                                  <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
+                                    {dt.bankAutoWaiting}
+                                  </p>
+                                  <p className="text-gray-400 text-[11px] sm:text-xs mt-1">
+                                    {dt.qrAutoSubNote}
+                                  </p>
+                                </div>
+                              </div>
+                              {liveQr && liveQrRemainingSec > 0 && (
+                                <span dir="ltr" className="font-mono text-xs font-bold text-brand-gold bg-black/40 border border-brand-gold/25 rounded-lg px-2.5 py-1 shrink-0">
+                                  {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
+                                  {String(liveQrRemainingSec % 60).padStart(2, '0')}
+                                </span>
+                              )}
+                            </div>
+                          )
+                        ) : (
+                          <div className={`bg-black/60 border border-brand-gold/25 rounded-2xl p-4 sm:p-5 space-y-3.5 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                            <div>
+                              <h5 className="text-brand-gold text-xs sm:text-sm font-bold uppercase tracking-wider">
+                                {dt.utrStepTitle}
+                              </h5>
+                              <p className="text-gray-400 text-xs mt-1 leading-relaxed">{dt.utrDirectNote}</p>
+                            </div>
+                            <div className="space-y-1.5">
+                              <label htmlFor="donate-bank-utr" className="block text-xs font-semibold text-gray-200">
+                                {dt.bankUtrLabel} <span className="text-brand-crimson">*</span>
+                              </label>
+                              <input
+                                id="donate-bank-utr"
+                                type="text"
+                                dir="ltr"
+                                maxLength={36}
+                                value={directUtr}
+                                onChange={(e) => {
+                                  setDirectUtr(e.target.value.toUpperCase());
+                                  if (paymentError) setPaymentError('');
+                                }}
+                                placeholder={dt.bankUtrPlaceholder}
+                                className="w-full bg-black/70 border border-white/15 focus:border-brand-gold rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none placeholder:font-sans placeholder:text-gray-600"
+                              />
+                            </div>
                             <button
                               type="button"
-                              onClick={createLiveUpiQr}
-                              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gold text-black hover:bg-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                              disabled={isSubmittingDirect}
+                              onClick={() => handleSubmitDirectPayment('bank_transfer')}
+                              className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#8a6d21] to-[#d4af37] hover:brightness-110 disabled:opacity-60 text-black font-bold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer"
                             >
-                              <RefreshCw size={15} />
-                              {dt.qrRefreshBtn}
+                              {isSubmittingDirect ? dt.submittingLabel : dt.btnConfirmUtr}
                             </button>
-                          </div>
-                        ) : (
-                          <div className="bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-4 py-3 flex items-start justify-between gap-3">
-                            <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
-                              <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
-                                <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
-                                  {dt.bankAutoWaiting}
-                                </p>
-                                <p className="text-gray-400 text-[11px] sm:text-xs mt-1">
-                                  {dt.qrAutoSubNote}
-                                </p>
-                              </div>
-                            </div>
-                            {liveQr && liveQrRemainingSec > 0 && (
-                              <span dir="ltr" className="font-mono text-xs font-bold text-brand-gold bg-black/40 border border-brand-gold/25 rounded-lg px-2.5 py-1 shrink-0">
-                                {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
-                                {String(liveQrRemainingSec % 60).padStart(2, '0')}
-                              </span>
-                            )}
                           </div>
                         )}
 
@@ -2034,8 +2199,8 @@ export function DonationPage() {
                       </div>
                     )}
 
-                    {/* Razorpay Online Gateway (Card / NetBanking / Wallets / International) */}
-                    {activePayTab === 'gateway' && (
+                    {/* Razorpay Online Gateway (Only shown when IS_RAZORPAY_UI_ENABLED is true) */}
+                    {IS_RAZORPAY_UI_ENABLED && activePayTab === 'gateway' && (
                       <div className="space-y-4">
                         <p className="text-xs sm:text-sm text-gray-400 text-center">{dt.gatewayCardsNote}</p>
 
@@ -2110,6 +2275,7 @@ export function DonationPage() {
                         </div>
                       </div>
                     )}
+
                   </div>
                 )}
               </div>

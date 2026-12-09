@@ -44,6 +44,7 @@ import {
 } from './langarTypes';
 import { useLanguage } from '../../context/LanguageContext';
 import { EasyDatePicker } from '../EasyDatePicker';
+import { IS_RAZORPAY_UI_ENABLED } from '../../config/paymentFeatures';
 import { langarTranslations } from './langarTranslations';
 import { donationTranslations } from '../DonationTranslations';
 import { degBookingTranslations } from '../DegBookingTranslations';
@@ -1190,8 +1191,12 @@ export function LangarRegistrationForm({
     scrollToFormTop();
   };
 
-  // Generate Live Auto-Verify Razorpay QR (same endpoint & behavior as Deg Form)
+  // Generate Live Auto-Verify Razorpay QR (only when Razorpay UI is enabled)
   const createLiveLangarQr = async () => {
+    if (!IS_RAZORPAY_UI_ENABLED) {
+      setLiveQrFallback(true);
+      return;
+    }
     if (!Number.isFinite(numericAmount) || numericAmount < 1) return;
     closeActiveLiveQr();
     setLiveQrLoading(true);
@@ -1252,6 +1257,7 @@ export function LangarRegistrationForm({
   };
 
   useEffect(() => {
+    if (!IS_RAZORPAY_UI_ENABLED) return;
     if (step !== 3 || (paymentTab !== 'upi' && paymentTab !== 'bank')) return;
     if (liveQr || liveQrLoading || liveQrExpired || liveQrFallback) return;
     if (!paymentConfig.autoQrEnabled && !paymentConfig.razorpayEnabled) {
@@ -1648,8 +1654,8 @@ export function LangarRegistrationForm({
     }
   };
 
-  // Manual NEFT / RTGS / IMPS UTR submission inside Bank Transfer Tab
-  const handleSubmitManualBankUtr = async () => {
+  // Direct UTR / Proof submission for UPI QR or Bank Transfer
+  const handleSubmitManualUtr = async (method: 'UPI' | 'Bank Transfer' = 'Bank Transfer') => {
     if (submitLockRef.current || isSubmittingBank) return;
     setPaymentError('');
     if (utrNumber.trim().length < 4) {
@@ -1683,7 +1689,7 @@ export function LangarRegistrationForm({
           require80G,
           idempotencyKey: submissionKeyRef.current,
           paymentStatus: 'Paid',
-          paymentMethod: 'Bank Transfer',
+          paymentMethod: method,
           utrNumber: utrNumber.trim().toUpperCase(),
           proofFile: proofFile
             ? { mimeType: proofFile.mimeType, dataBase64: proofFile.dataBase64 }
@@ -1708,7 +1714,7 @@ export function LangarRegistrationForm({
       closeActiveLiveQr();
       setCompletedReceipt({
         acknowledgement: data.acknowledgement,
-        mode: 'bank',
+        mode: method === 'UPI' ? 'upi' : 'bank',
         status: 'PENDING_VERIFICATION',
         paymentId: utrNumber.trim().toUpperCase(),
         pdfAccessToken: data.pdfAccessToken || undefined,
@@ -3399,8 +3405,14 @@ export function LangarRegistrationForm({
                     </p>
                   </div>
 
-                  {/* 4-Tab Payment Method Switcher (2x2 on Mobile, 4-Col Rounded Dock on Tablet, Sharp Bar on lg+) */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2 lg:p-0 lg:gap-0 rounded-2xl lg:rounded-none border border-[#4a0c0c] lg:border-[#550000] bg-[#070000] lg:bg-[#050000]">
+                  {/* Payment Method Switcher — 3-column bar when Razorpay UI is hidden */}
+                  <div
+                    className={`grid ${
+                      IS_RAZORPAY_UI_ENABLED
+                        ? 'grid-cols-2 sm:grid-cols-4'
+                        : 'grid-cols-3'
+                    } gap-2 p-2 lg:p-0 lg:gap-0 rounded-2xl lg:rounded-none border border-[#4a0c0c] lg:border-[#550000] bg-[#070000] lg:bg-[#050000]`}
+                  >
                     <button
                       type="button"
                       onClick={() => {
@@ -3439,24 +3451,26 @@ export function LangarRegistrationForm({
                       </span>
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPaymentTab('gateway');
-                        setPaymentError('');
-                      }}
-                      className={`langar-urdu-heading min-h-[64px] sm:min-h-[68px] lg:min-h-0 rounded-xl lg:rounded-none px-2.5 sm:px-3 py-2.5 lg:py-3 text-xs font-semibold flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-2 border lg:border-0 lg:border-e border-[#3d0a0a] lg:border-[#440000] active:scale-[0.98] transition-all cursor-pointer ${
-                        paymentTab === 'gateway'
-                          ? 'bg-[#cc0000] text-white border-[#ff4444] shadow-[0_4px_16px_rgba(204,0,0,0.35)] lg:shadow-none'
-                          : 'bg-[#110303] lg:bg-transparent text-stone-200 lg:text-stone-300 hover:text-white'
-                      }`}
-                    >
-                      <CreditCard size={16} className="shrink-0" />
-                      <span>{dt.tabOnline}</span>
-                      <span className={`lg:hidden text-[10px] font-normal ${paymentTab === 'gateway' ? 'text-red-100' : 'text-stone-400'}`}>
-                        {ui.mobileOnlineSub}
-                      </span>
-                    </button>
+                    {IS_RAZORPAY_UI_ENABLED && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPaymentTab('gateway');
+                          setPaymentError('');
+                        }}
+                        className={`langar-urdu-heading min-h-[64px] sm:min-h-[68px] lg:min-h-0 rounded-xl lg:rounded-none px-2.5 sm:px-3 py-2.5 lg:py-3 text-xs font-semibold flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-2 border lg:border-0 lg:border-e border-[#3d0a0a] lg:border-[#440000] active:scale-[0.98] transition-all cursor-pointer ${
+                          paymentTab === 'gateway'
+                            ? 'bg-[#cc0000] text-white border-[#ff4444] shadow-[0_4px_16px_rgba(204,0,0,0.35)] lg:shadow-none'
+                            : 'bg-[#110303] lg:bg-transparent text-stone-200 lg:text-stone-300 hover:text-white'
+                        }`}
+                      >
+                        <CreditCard size={16} className="shrink-0" />
+                        <span>{dt.tabOnline}</span>
+                        <span className={`lg:hidden text-[10px] font-normal ${paymentTab === 'gateway' ? 'text-red-100' : 'text-stone-400'}`}>
+                          {ui.mobileOnlineSub}
+                        </span>
+                      </button>
+                    )}
 
                     <button
                       type="button"
@@ -3507,7 +3521,7 @@ export function LangarRegistrationForm({
 
                       <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-center rounded-2xl lg:rounded-none border border-[#440c0c] lg:border-[#440000] bg-[#080101] lg:bg-[#050000] p-4 sm:p-5">
                         <div className="sm:col-span-5 flex justify-center">
-                          {liveQrExpired ? (
+                          {IS_RAZORPAY_UI_ENABLED && liveQrExpired ? (
                             <div className="w-[180px] h-[180px] rounded-xl lg:rounded-none flex flex-col items-center justify-center gap-2.5 text-center px-3 bg-stone-100 border border-[#ff0000]/40">
                               <Clock size={26} className="text-[#cc0000]" />
                               <button
@@ -3522,7 +3536,7 @@ export function LangarRegistrationForm({
                           ) : !qrLoadError ? (
                             <div className="bg-white p-2.5 rounded-xl lg:rounded-none border border-[#ff0000]/40">
                               <img
-                                src={liveQr?.imageUrl || qrImageUrl}
+                                src={(IS_RAZORPAY_UI_ENABLED ? liveQr?.imageUrl : '') || qrImageUrl}
                                 alt={lf.upiQrAlt}
                                 width={180}
                                 height={180}
@@ -3582,42 +3596,117 @@ export function LangarRegistrationForm({
                         </div>
                       </div>
 
-                      {liveQrExpired ? (
-                        <div className="space-y-3">
-                          <p className="rounded-xl lg:rounded-none text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 px-3.5 py-2.5 text-center">
-                            {dt.qrExpiredTitle}
-                          </p>
+                      {IS_RAZORPAY_UI_ENABLED ? (
+                        liveQrExpired ? (
+                          <div className="space-y-3">
+                            <p className="rounded-xl lg:rounded-none text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 px-3.5 py-2.5 text-center">
+                              {dt.qrExpiredTitle}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={createLiveLangarQr}
+                              className="w-full min-h-[48px] lg:min-h-0 rounded-xl lg:rounded-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#cc0000] text-white hover:bg-[#ff0000] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                            >
+                              <RefreshCw size={15} />
+                              <span>{dt.qrRefreshBtn}</span>
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="rounded-xl lg:rounded-none bg-emerald-500/10 border border-emerald-500/25 px-4 py-3 flex items-start justify-between gap-3">
+                            <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
+                              <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                                <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
+                                  {dt.qrAutoWaiting}
+                                </p>
+                                <p className="text-stone-400 text-[11px] sm:text-xs mt-1">
+                                  {dt.qrAutoSubNote}
+                                </p>
+                              </div>
+                            </div>
+                            {liveQr && liveQrRemainingSec > 0 && (
+                              <span
+                                dir="ltr"
+                                className="rounded-lg lg:rounded-none font-mono text-xs font-bold text-[#ff5555] bg-black/50 border border-[#550000] px-2.5 py-1 shrink-0"
+                              >
+                                {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
+                                {String(liveQrRemainingSec % 60).padStart(2, '0')}
+                              </span>
+                            )}
+                          </div>
+                        )
+                      ) : (
+                        <div className={`rounded-2xl lg:rounded-none overflow-hidden border border-[#440c0c] lg:border-[#440000] bg-[#070000] p-4 sm:p-5 space-y-4 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                          <div>
+                            <p className="text-xs sm:text-sm font-bold text-[#ff5555]">{dt.utrStepTitle}</p>
+                            <p className="text-xs text-stone-400 mt-1 leading-relaxed">{dt.utrHelper}</p>
+                          </div>
+
+                          <div>
+                            <label htmlFor="hl-upi-utr" className="block text-xs font-semibold text-stone-200 mb-1.5">
+                              {dt.utrLabel} <span className="text-[#ff3333]">*</span>
+                            </label>
+                            <input
+                              id="hl-upi-utr"
+                              type="text"
+                              dir="ltr"
+                              value={utrNumber}
+                              onChange={(e) => {
+                                setUtrNumber(e.target.value.toUpperCase());
+                                setPaymentError('');
+                              }}
+                              placeholder={dt.utrPlaceholder}
+                              className={`${inputBase} font-mono border-[#3f0c0c] lg:border-[#440000] focus:border-[#ff0000]`}
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-semibold text-stone-200 mb-1.5">
+                              {lf.proofUploadLabel}{' '}
+                              <span className="text-stone-500 font-normal">{lf.proofUploadHint}</span>
+                            </label>
+                            {!proofFile ? (
+                              <label className="rounded-xl lg:rounded-none flex items-center justify-center gap-2.5 border border-dashed border-[#ff0000]/40 bg-[#050000] hover:bg-[#ff0000]/5 px-4 py-4 cursor-pointer transition-colors">
+                                <Upload size={16} className="text-[#ff3333]" />
+                                <span className="text-xs text-stone-300 font-medium">
+                                  {lf.proofDropzoneText}
+                                </span>
+                                <input
+                                  type="file"
+                                  accept="image/png,image/jpeg,image/webp,application/pdf"
+                                  onChange={handleProofSelect}
+                                  className="sr-only"
+                                />
+                              </label>
+                            ) : (
+                              <div className="rounded-xl lg:rounded-none flex items-center justify-between gap-3 border border-[#ff0000]/45 bg-[#ff0000]/10 px-4 py-2.5">
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <FileText size={15} className="text-[#ff4444] shrink-0" />
+                                  <span dir="ltr" className="text-xs font-medium text-stone-100 truncate">
+                                    {proofFile.name} ({proofFile.sizeKb} KB)
+                                  </span>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => setProofFile(null)}
+                                  className="text-stone-400 hover:text-white p-1 cursor-pointer"
+                                  aria-label={lf.removeProofAria}
+                                >
+                                  <X size={15} />
+                                </button>
+                              </div>
+                            )}
+                            {proofError && <p className="mt-1 text-xs text-amber-300">{proofError}</p>}
+                          </div>
+
                           <button
                             type="button"
-                            onClick={createLiveLangarQr}
-                            className="w-full min-h-[48px] lg:min-h-0 rounded-xl lg:rounded-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#cc0000] text-white hover:bg-[#ff0000] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                            disabled={isSubmittingBank}
+                            onClick={() => handleSubmitManualUtr('UPI')}
+                            className="w-full min-h-[48px] lg:min-h-0 rounded-xl lg:rounded-none py-3.5 px-5 bg-[#cc0000] hover:bg-[#ff0000] disabled:opacity-60 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer"
                           >
-                            <RefreshCw size={15} />
-                            <span>{dt.qrRefreshBtn}</span>
+                            {isSubmittingBank ? ui.manualBankSubmittingBtn : ui.manualBankSubmitBtn}
                           </button>
-                        </div>
-                      ) : (
-                        <div className="rounded-xl lg:rounded-none bg-emerald-500/10 border border-emerald-500/25 px-4 py-3 flex items-start justify-between gap-3">
-                          <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
-                            <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
-                              <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
-                                {dt.qrAutoWaiting}
-                              </p>
-                              <p className="text-stone-400 text-[11px] sm:text-xs mt-1">
-                                {dt.qrAutoSubNote}
-                              </p>
-                            </div>
-                          </div>
-                          {liveQr && liveQrRemainingSec > 0 && (
-                            <span
-                              dir="ltr"
-                              className="rounded-lg lg:rounded-none font-mono text-xs font-bold text-[#ff5555] bg-black/50 border border-[#550000] px-2.5 py-1 shrink-0"
-                            >
-                              {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
-                              {String(liveQrRemainingSec % 60).padStart(2, '0')}
-                            </span>
-                          )}
                         </div>
                       )}
 
@@ -3674,61 +3763,70 @@ export function LangarRegistrationForm({
                         ))}
                       </div>
 
-                      {liveQrExpired ? (
-                        <div className="space-y-3">
-                          <p className="rounded-xl lg:rounded-none text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 px-3.5 py-2.5 text-center">
-                            {dt.qrExpiredTitle}
-                          </p>
-                          <button
-                            type="button"
-                            onClick={createLiveLangarQr}
-                            className="w-full min-h-[48px] lg:min-h-0 rounded-xl lg:rounded-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#cc0000] text-white hover:bg-[#ff0000] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-                          >
-                            <RefreshCw size={15} />
-                            <span>{dt.qrRefreshBtn}</span>
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="rounded-xl lg:rounded-none bg-emerald-500/10 border border-emerald-500/25 px-4 py-3 flex items-start justify-between gap-3">
-                          <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
-                            <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
-                              <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
-                                {dt.bankAutoWaiting}
-                              </p>
-                              <p className="text-stone-400 text-[11px] sm:text-xs mt-1">
-                                {dt.qrAutoSubNote}
-                              </p>
-                            </div>
-                          </div>
-                          {liveQr && liveQrRemainingSec > 0 && (
-                            <span
-                              dir="ltr"
-                              className="rounded-lg lg:rounded-none font-mono text-xs font-bold text-[#ff5555] bg-black/50 border border-[#550000] px-2.5 py-1 shrink-0"
+                      {IS_RAZORPAY_UI_ENABLED && (
+                        liveQrExpired ? (
+                          <div className="space-y-3">
+                            <p className="rounded-xl lg:rounded-none text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 px-3.5 py-2.5 text-center">
+                              {dt.qrExpiredTitle}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={createLiveLangarQr}
+                              className="w-full min-h-[48px] lg:min-h-0 rounded-xl lg:rounded-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#cc0000] text-white hover:bg-[#ff0000] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
                             >
-                              {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
-                              {String(liveQrRemainingSec % 60).padStart(2, '0')}
-                            </span>
-                          )}
-                        </div>
+                              <RefreshCw size={15} />
+                              <span>{dt.qrRefreshBtn}</span>
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="rounded-xl lg:rounded-none bg-emerald-500/10 border border-emerald-500/25 px-4 py-3 flex items-start justify-between gap-3">
+                            <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
+                              <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                                <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
+                                  {dt.bankAutoWaiting}
+                                </p>
+                                <p className="text-stone-400 text-[11px] sm:text-xs mt-1">
+                                  {dt.qrAutoSubNote}
+                                </p>
+                              </div>
+                            </div>
+                            {liveQr && liveQrRemainingSec > 0 && (
+                              <span
+                                dir="ltr"
+                                className="rounded-lg lg:rounded-none font-mono text-xs font-bold text-[#ff5555] bg-black/50 border border-[#550000] px-2.5 py-1 shrink-0"
+                              >
+                                {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
+                                {String(liveQrRemainingSec % 60).padStart(2, '0')}
+                              </span>
+                            )}
+                          </div>
+                        )
                       )}
 
-                      {/* Optional Manual NEFT / RTGS / IMPS UTR Reference Drawer */}
+                      {/* Direct NEFT / RTGS / IMPS UTR Reference Form (always expanded when Razorpay UI is disabled) */}
                       <div className="rounded-2xl lg:rounded-none overflow-hidden border border-[#440c0c] lg:border-[#440000] bg-[#070000]">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setShowManualBankForm((v) => !v);
-                            setPaymentError('');
-                          }}
-                          className="w-full min-h-[48px] lg:min-h-0 px-4 py-3 flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-red-200 hover:bg-[#ff0000]/5 transition-colors cursor-pointer"
-                        >
-                          <span>{ui.manualBankToggle}</span>
-                          <span className="text-[#ff4444] font-bold">{showManualBankForm ? '−' : '+'}</span>
-                        </button>
+                        {IS_RAZORPAY_UI_ENABLED ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowManualBankForm((v) => !v);
+                              setPaymentError('');
+                            }}
+                            className="w-full min-h-[48px] lg:min-h-0 px-4 py-3 flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-red-200 hover:bg-[#ff0000]/5 transition-colors cursor-pointer"
+                          >
+                            <span>{ui.manualBankToggle}</span>
+                            <span className="text-[#ff4444] font-bold">{showManualBankForm ? '−' : '+'}</span>
+                          </button>
+                        ) : (
+                          <div className={`px-4 pt-4 pb-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                            <p className="text-xs sm:text-sm font-bold text-[#ff5555]">{dt.utrStepTitle}</p>
+                            <p className="text-xs text-stone-400 mt-1 leading-relaxed">{dt.utrDirectNote}</p>
+                          </div>
+                        )}
 
-                        {showManualBankForm && (
-                          <div className="p-4 border-t border-[#330808] lg:border-[#330000] space-y-4">
+                        {(!IS_RAZORPAY_UI_ENABLED || showManualBankForm) && (
+                          <div className={`p-4 ${IS_RAZORPAY_UI_ENABLED ? 'border-t border-[#330808] lg:border-[#330000]' : ''} space-y-4`}>
                             <div>
                               <label htmlFor="hl-bank-utr" className="block text-xs font-semibold text-stone-200 mb-1.5">
                                 {dt.bankUtrLabel} <span className="text-[#ff3333]">*</span>
@@ -3789,7 +3887,7 @@ export function LangarRegistrationForm({
                             <button
                               type="button"
                               disabled={isSubmittingBank}
-                              onClick={handleSubmitManualBankUtr}
+                              onClick={() => handleSubmitManualUtr('Bank Transfer')}
                               className="w-full min-h-[48px] lg:min-h-0 rounded-xl lg:rounded-none py-3.5 px-5 bg-[#cc0000] hover:bg-[#ff0000] disabled:opacity-60 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer"
                             >
                               {isSubmittingBank ? ui.manualBankSubmittingBtn : ui.manualBankSubmitBtn}
@@ -3807,8 +3905,8 @@ export function LangarRegistrationForm({
                     </div>
                   )}
 
-                  {/* TAB 3: CARD / NETBANKING (RAZORPAY ONLINE GATEWAY) */}
-                  {paymentTab === 'gateway' && (
+                  {/* TAB 3: CARD / NETBANKING (Only shown when IS_RAZORPAY_UI_ENABLED is true) */}
+                  {IS_RAZORPAY_UI_ENABLED && paymentTab === 'gateway' && (
                     <div className="space-y-5">
                       <p className="text-xs sm:text-sm text-stone-400 text-center">
                         {dt.gatewayCardsNote}

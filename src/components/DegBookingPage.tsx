@@ -42,6 +42,7 @@ import {
 } from 'lucide-react';
 import { CustomPackageRecord } from '../utils/degCustomPackageCatalog';
 import { EasyDatePicker } from './EasyDatePicker';
+import { IS_RAZORPAY_UI_ENABLED } from '../config/paymentFeatures';
 import { useLanguage } from '../context/LanguageContext';
 import { degBookingTranslations } from './DegBookingTranslations';
 import { donationTranslations } from './DonationTranslations';
@@ -657,6 +658,8 @@ export function DegBookingPage() {
     statusToken: string;
   } | null>(null);
   const [receipt, setReceipt] = useState<BookingReceipt | null>(null);
+  const [directUtr, setDirectUtr] = useState<string>('');
+  const [isSubmittingDirect, setIsSubmittingDirect] = useState<boolean>(false);
   const [cashPaymentVisitDate, setCashPaymentVisitDate] = useState<string>('');
   const [cashVisitDateError, setCashVisitDateError] = useState<string>('');
   const [isSubmittingCash, setIsSubmittingCash] = useState<boolean>(false);
@@ -1307,7 +1310,7 @@ export function DegBookingPage() {
     let shahiAllotmentDeadline: string | undefined;
     let shahiAllotmentRegistered = false;
 
-    if (degType === 'bari' || degType === 'chhoti') {
+    if ((degType === 'bari' || degType === 'chhoti') && finalStatus === 'SUCCESS') {
       try {
         const shahiRes = await fetch('/api/shahi-deg/bookings', {
           method: 'POST',
@@ -1430,6 +1433,10 @@ export function DegBookingPage() {
   };
 
   const createLiveDegQr = async () => {
+    if (!IS_RAZORPAY_UI_ENABLED) {
+      setLiveQrFallback(true);
+      return;
+    }
     if (!Number.isFinite(activeAmount) || activeAmount < 1) return;
     closeActiveLiveQr();
     setLiveQrLoading(true);
@@ -1491,7 +1498,65 @@ export function DegBookingPage() {
     }
   };
 
+  const handleSubmitDirectDegUtr = async (mode: 'upi' | 'bank') => {
+    if (isSubmittingDirect) return;
+    const cleanUtr = directUtr.trim().toUpperCase();
+    if (cleanUtr.length < 6) {
+      setPaymentError(dt.alertEnterUtr);
+      return;
+    }
+    setPaymentError('');
+    setIsSubmittingDirect(true);
+    try {
+      const cleanDigits = mobile.replace(/\D/g, '');
+      const cleanDialDigits = countryCode.replace(/\D/g, '');
+      const formattedContact = cleanDialDigits ? `+${cleanDialDigits}${cleanDigits}` : cleanDigits;
+      const res = await fetch('/api/donations/submit-direct', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: activeAmount,
+          currency: 'INR',
+          donorName: sponsorName.trim(),
+          donorEmail: email.trim(),
+          countryCode,
+          mobile: cleanDigits,
+          donorMobile: formattedContact,
+          donorType: country.toLowerCase() === 'india' ? 'indian' : 'international',
+          frequency: 'once',
+          country: country.trim(),
+          city: city.trim(),
+          pan: pan.trim().toUpperCase(),
+          require80G,
+          prayerRequest: buildStructuredPrayerNote(),
+          paymentMethod: mode === 'bank' ? 'bank_transfer' : 'upi',
+          utrNumber: cleanUtr,
+          cause: buildDetailedCause(),
+          receiptPrefix: 'MGF-DEG',
+          customPackageCode: unlockedPackage?.code || '',
+        }),
+      });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setPaymentError('Unable to reach server right now. Please try again.');
+        return;
+      }
+      const data = await res.json();
+      if (!res.ok || !data?.success || !data?.donation) {
+        setPaymentError(data?.error || 'Could not record payment reference. Please check and try again.');
+        return;
+      }
+      setDirectUtr('');
+      await finalizeVerifiedBooking(data.donation, mode);
+    } catch {
+      setPaymentError('Network error while recording booking. Please try again.');
+    } finally {
+      setIsSubmittingDirect(false);
+    }
+  };
+
   useEffect(() => {
+    if (!IS_RAZORPAY_UI_ENABLED) return;
     if (step !== 3 || (paymentTab !== 'upi' && paymentTab !== 'bank')) return;
     if (liveQr || liveQrLoading || liveQrExpired || liveQrFallback) return;
     if (!paymentConfig.autoQrEnabled && !paymentConfig.razorpayEnabled) {
@@ -4138,8 +4203,14 @@ export function DegBookingPage() {
                       </div>
                     ) : (
                       <>
-                        {/* Payment Method Tabs — Clean 2x2 touch tiles on mobile, 4-column bar on sm+ */}
-                        <div className="deg-payment-tabs grid grid-cols-2 gap-2 p-2 sm:p-0 sm:gap-0 sm:grid-cols-4 rounded-xl sm:rounded-none border border-brand-gold/25 bg-[#090806]">
+                        {/* Payment Method Tabs — Clean 3-column bar when Razorpay UI is disabled */}
+                        <div
+                          className={`deg-payment-tabs grid ${
+                            IS_RAZORPAY_UI_ENABLED
+                              ? 'grid-cols-2 sm:grid-cols-4'
+                              : 'grid-cols-3'
+                          } gap-2 p-2 sm:p-0 sm:gap-0 rounded-xl sm:rounded-none border border-brand-gold/25 bg-[#090806]`}
+                        >
                           <button
                             type="button"
                             onClick={() => {
@@ -4170,21 +4241,23 @@ export function DegBookingPage() {
                             <Building2 size={15} className="shrink-0" />
                             <span>{dt.tabBank}</span>
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setPaymentTab('gateway');
-                              setPaymentError('');
-                            }}
-                            className={`deg-payment-tab min-h-[54px] sm:min-h-0 rounded-lg sm:rounded-none px-2.5 sm:px-3 py-2.5 sm:py-3 text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 border sm:border-0 sm:border-e border-brand-gold/20 transition-colors cursor-pointer ${
-                              paymentTab === 'gateway'
-                                ? 'deg-payment-tab-active bg-brand-gold text-black border-brand-gold'
-                                : 'bg-[#0e0c09] sm:bg-transparent text-stone-300 hover:text-white'
-                            }`}
-                          >
-                            <CreditCard size={15} className="shrink-0" />
-                            <span>{dt.tabOnline}</span>
-                          </button>
+                          {IS_RAZORPAY_UI_ENABLED && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setPaymentTab('gateway');
+                                setPaymentError('');
+                              }}
+                              className={`deg-payment-tab min-h-[54px] sm:min-h-0 rounded-lg sm:rounded-none px-2.5 sm:px-3 py-2.5 sm:py-3 text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 border sm:border-0 sm:border-e border-brand-gold/20 transition-colors cursor-pointer ${
+                                paymentTab === 'gateway'
+                                  ? 'deg-payment-tab-active bg-brand-gold text-black border-brand-gold'
+                                  : 'bg-[#0e0c09] sm:bg-transparent text-stone-300 hover:text-white'
+                              }`}
+                            >
+                              <CreditCard size={15} className="shrink-0" />
+                              <span>{dt.tabOnline}</span>
+                            </button>
+                          )}
                           <button
                             type="button"
                             onClick={() => {
@@ -4204,7 +4277,7 @@ export function DegBookingPage() {
                           </button>
                         </div>
 
-                        {/* TAB 1: UPI QR / APPS — Auto-Receipt on Payment (General Donations Setting) */}
+                        {/* TAB 1: UPI QR / APPS */}
                         {paymentTab === 'upi' && (
                           <div className="space-y-5">
                             {activeAmount > 100000 && (
@@ -4215,7 +4288,7 @@ export function DegBookingPage() {
 
                             <div className="deg-upi-card grid grid-cols-1 sm:grid-cols-12 gap-5 items-center border border-brand-gold/20 bg-[#0a0907] p-4 sm:p-5">
                               <div className="sm:col-span-5 flex justify-center">
-                                {liveQrExpired ? (
+                                {IS_RAZORPAY_UI_ENABLED && liveQrExpired ? (
                                   <div className="w-[180px] h-[180px] flex flex-col items-center justify-center gap-2.5 text-center px-3 bg-stone-100 border border-brand-gold/40">
                                     <Clock size={26} className="text-amber-700" />
                                     <button
@@ -4229,9 +4302,9 @@ export function DegBookingPage() {
                                   </div>
                                 ) : !qrLoadError ? (
                                   <div className="bg-white p-2.5 border border-brand-gold/40">
-                                    {liveQr?.imageUrl || qrImageUrl ? (
+                                    {(IS_RAZORPAY_UI_ENABLED ? liveQr?.imageUrl : '') || qrImageUrl ? (
                                       <img
-                                        src={liveQr?.imageUrl || qrImageUrl}
+                                        src={(IS_RAZORPAY_UI_ENABLED ? liveQr?.imageUrl : '') || qrImageUrl}
                                         alt="Maulai Growh Foundation UPI QR Code"
                                         width={180}
                                         height={180}
@@ -4308,42 +4381,82 @@ export function DegBookingPage() {
                               </div>
                             </div>
 
-                            {liveQrExpired ? (
-                              <div className="space-y-3">
-                                <p className="text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 px-3.5 py-2.5 text-center">
-                                  {dt.qrExpiredTitle}
-                                </p>
+                            {IS_RAZORPAY_UI_ENABLED ? (
+                              liveQrExpired ? (
+                                <div className="space-y-3">
+                                  <p className="text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 px-3.5 py-2.5 text-center">
+                                    {dt.qrExpiredTitle}
+                                  </p>
+                                  <button
+                                    type="button"
+                                    onClick={createLiveDegQr}
+                                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-gold text-black hover:bg-[#e5c158] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                                  >
+                                    <RefreshCw size={15} />
+                                    <span>{dt.qrRefreshBtn}</span>
+                                  </button>
+                                </div>
+                              ) : (
+                                <div className="bg-emerald-500/10 border border-emerald-500/25 px-4 py-3 flex items-start justify-between gap-3">
+                                  <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
+                                    <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                                      <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
+                                        {dt.qrAutoWaiting}
+                                      </p>
+                                      <p className="text-stone-400 text-[11px] sm:text-xs mt-1">
+                                        {dt.qrAutoSubNote}
+                                      </p>
+                                    </div>
+                                  </div>
+                                  {liveQr && liveQrRemainingSec > 0 && (
+                                    <span
+                                      dir="ltr"
+                                      className="font-mono text-xs font-bold text-brand-gold bg-black/40 border border-brand-gold/25 px-2.5 py-1 shrink-0"
+                                    >
+                                      {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
+                                      {String(liveQrRemainingSec % 60).padStart(2, '0')}
+                                    </span>
+                                  )}
+                                </div>
+                              )
+                            ) : (
+                              <div className={`border border-brand-gold/25 bg-[#0a0907] p-4 sm:p-5 space-y-3.5 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                                <div>
+                                  <p className={`text-brand-gold text-xs font-bold ${labelTracking}`}>
+                                    {dt.utrStepTitle}
+                                  </p>
+                                  <p className="text-stone-400 text-xs mt-1 leading-relaxed">
+                                    {dt.utrHelper}
+                                  </p>
+                                </div>
+                                <div className="space-y-1.5">
+                                  <label htmlFor="deg-upi-utr" className="block text-xs font-semibold text-stone-200">
+                                    {dt.utrLabel} <span className="text-brand-gold">*</span>
+                                  </label>
+                                  <input
+                                    id="deg-upi-utr"
+                                    type="text"
+                                    dir="ltr"
+                                    maxLength={36}
+                                    value={directUtr}
+                                    onChange={(e) => {
+                                      setDirectUtr(e.target.value.toUpperCase());
+                                      if (paymentError) setPaymentError('');
+                                    }}
+                                    placeholder={dt.utrPlaceholder}
+                                    className="w-full bg-[#12100b] border border-brand-gold/25 focus:border-brand-gold px-4 py-3 text-sm text-white font-mono focus:outline-none placeholder:font-sans placeholder:text-stone-600"
+                                  />
+                                  <p className="text-[11px] text-stone-400">{dt.utrDirectNote}</p>
+                                </div>
                                 <button
                                   type="button"
-                                  onClick={createLiveDegQr}
-                                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-gold text-black hover:bg-[#e5c158] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                                  disabled={isSubmittingDirect}
+                                  onClick={() => handleSubmitDirectDegUtr('upi')}
+                                  className="w-full py-3.5 px-5 bg-brand-gold hover:bg-[#e5c158] disabled:opacity-60 text-black font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer"
                                 >
-                                  <RefreshCw size={15} />
-                                  <span>{dt.qrRefreshBtn}</span>
+                                  {isSubmittingDirect ? dt.submittingLabel : dt.btnConfirmUtr}
                                 </button>
-                              </div>
-                            ) : (
-                              <div className="bg-emerald-500/10 border border-emerald-500/25 px-4 py-3 flex items-start justify-between gap-3">
-                                <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
-                                  <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
-                                    <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
-                                      {dt.qrAutoWaiting}
-                                    </p>
-                                    <p className="text-stone-400 text-[11px] sm:text-xs mt-1">
-                                      {dt.qrAutoSubNote}
-                                    </p>
-                                  </div>
-                                </div>
-                                {liveQr && liveQrRemainingSec > 0 && (
-                                  <span
-                                    dir="ltr"
-                                    className="font-mono text-xs font-bold text-brand-gold bg-black/40 border border-brand-gold/25 px-2.5 py-1 shrink-0"
-                                  >
-                                    {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
-                                    {String(liveQrRemainingSec % 60).padStart(2, '0')}
-                                  </span>
-                                )}
                               </div>
                             )}
 
@@ -4356,7 +4469,7 @@ export function DegBookingPage() {
                           </div>
                         )}
 
-                        {/* TAB 2: DIRECT BANK TRANSFER — Auto-Verification Status (General Donations Setting) */}
+                        {/* TAB 2: DIRECT BANK TRANSFER */}
                         {paymentTab === 'bank' && (
                           <div className="space-y-5">
                             <p className="text-xs text-brand-gold/90 bg-brand-gold/5 border border-brand-gold/20 px-4 py-3 leading-relaxed">
@@ -4429,42 +4542,81 @@ export function DegBookingPage() {
                               ))}
                             </div>
 
-                            {liveQrExpired ? (
-                              <div className="space-y-3">
-                                <p className="text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 px-3.5 py-2.5 text-center">
-                                  {dt.qrExpiredTitle}
-                                </p>
+                            {IS_RAZORPAY_UI_ENABLED ? (
+                              liveQrExpired ? (
+                                <div className="space-y-3">
+                                  <p className="text-amber-300 text-xs sm:text-sm bg-amber-500/10 border border-amber-500/30 px-3.5 py-2.5 text-center">
+                                    {dt.qrExpiredTitle}
+                                  </p>
+                                  <button
+                                    type="button"
+                                    onClick={createLiveDegQr}
+                                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-gold text-black hover:bg-[#e5c158] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                                  >
+                                    <RefreshCw size={15} />
+                                    <span>{dt.qrRefreshBtn}</span>
+                                  </button>
+                                </div>
+                              ) : (
+                                <div className="bg-emerald-500/10 border border-emerald-500/25 px-4 py-3 flex items-start justify-between gap-3">
+                                  <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
+                                    <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                                      <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
+                                        {dt.bankAutoWaiting}
+                                      </p>
+                                      <p className="text-stone-400 text-[11px] sm:text-xs mt-1">
+                                        {dt.qrAutoSubNote}
+                                      </p>
+                                    </div>
+                                  </div>
+                                  {liveQr && liveQrRemainingSec > 0 && (
+                                    <span
+                                      dir="ltr"
+                                      className="font-mono text-xs font-bold text-brand-gold bg-black/40 border border-brand-gold/25 px-2.5 py-1 shrink-0"
+                                    >
+                                      {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
+                                      {String(liveQrRemainingSec % 60).padStart(2, '0')}
+                                    </span>
+                                  )}
+                                </div>
+                              )
+                            ) : (
+                              <div className={`border border-brand-gold/25 bg-[#0a0907] p-4 sm:p-5 space-y-3.5 ${isUrdu ? 'text-right' : 'text-left'}`}>
+                                <div>
+                                  <p className={`text-brand-gold text-xs font-bold ${labelTracking}`}>
+                                    {dt.utrStepTitle}
+                                  </p>
+                                  <p className="text-stone-400 text-xs mt-1 leading-relaxed">
+                                    {dt.utrDirectNote}
+                                  </p>
+                                </div>
+                                <div className="space-y-1.5">
+                                  <label htmlFor="deg-bank-utr" className="block text-xs font-semibold text-stone-200">
+                                    {dt.bankUtrLabel} <span className="text-brand-gold">*</span>
+                                  </label>
+                                  <input
+                                    id="deg-bank-utr"
+                                    type="text"
+                                    dir="ltr"
+                                    maxLength={36}
+                                    value={directUtr}
+                                    onChange={(e) => {
+                                      setDirectUtr(e.target.value.toUpperCase());
+                                      if (paymentError) setPaymentError('');
+                                    }}
+                                    placeholder={dt.bankUtrPlaceholder}
+                                    className="w-full bg-[#12100b] border border-brand-gold/25 focus:border-brand-gold px-4 py-3 text-sm text-white font-mono focus:outline-none placeholder:font-sans placeholder:text-stone-600"
+                                  />
+                                </div>
                                 <button
                                   type="button"
-                                  onClick={createLiveDegQr}
-                                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-gold text-black hover:bg-[#e5c158] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                                  disabled={isSubmittingDirect}
+                                  onClick={() => handleSubmitDirectDegUtr('bank')}
+                                  className="w-full py-3.5 px-5 bg-brand-gold hover:bg-[#e5c158] disabled:opacity-60 text-black font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer"
                                 >
-                                  <RefreshCw size={15} />
-                                  <span>{dt.qrRefreshBtn}</span>
+                                  {isSubmittingDirect ? dt.submittingLabel : dt.btnConfirmUtr}
                                 </button>
-                              </div>
-                            ) : (
-                              <div className="bg-emerald-500/10 border border-emerald-500/25 px-4 py-3 flex items-start justify-between gap-3">
-                                <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping mt-1.5 shrink-0" />
-                                  <div className={`min-w-0 flex-1 ${isUrdu ? 'text-right' : 'text-left'}`}>
-                                    <p className="text-emerald-300 text-xs sm:text-sm font-semibold leading-snug">
-                                      {dt.bankAutoWaiting}
-                                    </p>
-                                    <p className="text-stone-400 text-[11px] sm:text-xs mt-1">
-                                      {dt.qrAutoSubNote}
-                                    </p>
-                                  </div>
-                                </div>
-                                {liveQr && liveQrRemainingSec > 0 && (
-                                  <span
-                                    dir="ltr"
-                                    className="font-mono text-xs font-bold text-brand-gold bg-black/40 border border-brand-gold/25 px-2.5 py-1 shrink-0"
-                                  >
-                                    {String(Math.floor(liveQrRemainingSec / 60)).padStart(2, '0')}:
-                                    {String(liveQrRemainingSec % 60).padStart(2, '0')}
-                                  </span>
-                                )}
                               </div>
                             )}
 
@@ -4477,8 +4629,8 @@ export function DegBookingPage() {
                           </div>
                         )}
 
-                        {/* TAB 3: CARD / NETBANKING (RAZORPAY ONLINE GATEWAY — General Donations Setting) */}
-                        {paymentTab === 'gateway' && (
+                        {/* TAB 3: CARD / NETBANKING (Only shown when IS_RAZORPAY_UI_ENABLED is true) */}
+                        {IS_RAZORPAY_UI_ENABLED && paymentTab === 'gateway' && (
                           <div className="space-y-5">
                             <p className="text-xs sm:text-sm text-stone-400 text-center">
                               {dt.gatewayCardsNote}
