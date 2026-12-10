@@ -1,5 +1,11 @@
 import crypto from "crypto";
-import nodemailer from "nodemailer";
+import {
+  getActiveMailerProvider,
+  isMailerConfigured,
+  isResendConfigured,
+  isSmtpConfigured,
+  sendFoundationEmail,
+} from "./emailTransport";
 
 export interface PasswordValidationResult {
   valid: boolean;
@@ -306,49 +312,22 @@ export function clearAuthFailures(key: string): void {
 }
 
 // ============================================================================
-// Email OTP Delivery (Supports SMTP via Nodemailer OR Resend HTTPS API)
+// Email OTP Delivery (SMTP + Automatic Resend Fallback, Serverless-Safe)
 // ============================================================================
 export function isAdminSmtpConfigured(): boolean {
-  const host = cleanEnvVar("SMTP_HOST");
-  const user = cleanEnvVar("SMTP_USER");
-  const pass = cleanEnvVar("SMTP_PASS");
-  return Boolean(host && user && pass && !user.includes("fake_user"));
+  return isSmtpConfigured();
 }
 
 export function isAdminResendConfigured(): boolean {
-  const key = cleanEnvVar("RESEND_API_KEY");
-  return Boolean(key && key.startsWith("re_"));
+  return isResendConfigured();
 }
 
 export function isAdminMailerConfigured(): boolean {
-  return isAdminSmtpConfigured() || isAdminResendConfigured();
+  return isMailerConfigured();
 }
 
 export function getAdminMailerProvider(): "SMTP" | "Resend" | "None" {
-  if (isAdminSmtpConfigured()) return "SMTP";
-  if (isAdminResendConfigured()) return "Resend";
-  return "None";
-}
-
-function createSmtpTransporter() {
-  const host = cleanEnvVar("SMTP_HOST");
-  const rawPass = cleanEnvVar("SMTP_PASS");
-  const pass = host.toLowerCase().includes("gmail") ? rawPass.replace(/\s+/g, "") : rawPass;
-  const port = Number(cleanEnvVar("SMTP_PORT") || 587);
-  const secure =
-    port === 465 ? true : port === 587 ? false : cleanEnvVar("SMTP_SECURE") === "true";
-  return nodemailer.createTransport({
-    host,
-    port,
-    secure,
-    auth: {
-      user: cleanEnvVar("SMTP_USER"),
-      pass,
-    },
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 15000,
-  });
+  return getActiveMailerProvider();
 }
 
 export async function sendAdminOtpEmail(params: {
@@ -361,7 +340,7 @@ export async function sendAdminOtpEmail(params: {
     return {
       sent: false,
       error:
-        "Email delivery is not configured yet. Add Gmail SMTP secrets (SMTP_HOST, SMTP_USER, SMTP_PASS) or RESEND_API_KEY in Settings → Secrets.",
+        "Email delivery is not configured yet. Add SMTP_HOST, SMTP_USER, SMTP_PASS or RESEND_API_KEY in Netlify Environment Variables.",
     };
   }
 
@@ -421,54 +400,28 @@ export async function sendAdminOtpEmail(params: {
       </div>
     `;
 
-    // Prefer SMTP when configured; otherwise use Resend API
-    if (isAdminSmtpConfigured()) {
-      const transporter = createSmtpTransporter();
-      const fromAddress =
-        cleanEnvVar("SMTP_FROM") || `"Maulai Growh Foundation" <${cleanEnvVar("SMTP_USER")}>`;
-      await transporter.sendMail({
-        from: fromAddress,
-        to: params.toEmail,
-        subject,
-        text,
-        html,
-      });
-      return { sent: true };
-    }
-
-    const resendKey = cleanEnvVar("RESEND_API_KEY");
-    const resendFrom =
-      cleanEnvVar("SMTP_FROM") || "Maulai Growh Foundation <onboarding@resend.dev>";
-    const resendRes = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: resendFrom,
-        to: [params.toEmail],
-        subject,
-        text,
-        html,
-      }),
+    const result = await sendFoundationEmail({
+      to: params.toEmail,
+      subject,
+      text,
+      html,
     });
-
-    if (!resendRes.ok) {
-      const errBody = await resendRes.text().catch(() => "");
-      console.error("Admin OTP Resend error:", resendRes.status, errBody.slice(0, 200));
+    if (!result.sent) {
       return {
         sent: false,
-        error: "Could not deliver OTP email via Resend. Check RESEND_API_KEY and verified sender.",
+        error:
+          result.error ||
+          "Could not deliver verification email. Please verify your SMTP or Resend credentials.",
       };
     }
-
     return { sent: true };
   } catch (err: any) {
     console.error("Admin OTP email send error:", err?.message || err);
     return {
       sent: false,
-      error: "Could not deliver verification email. Please verify your SMTP or Resend credentials.",
+      error:
+        String(err?.message || "").slice(0, 220) ||
+        "Could not deliver verification email. Please verify your SMTP or Resend credentials.",
     };
   }
 }

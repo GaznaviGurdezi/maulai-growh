@@ -2,9 +2,9 @@ import express, { Request, Response, NextFunction } from "express";
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
-import nodemailer from "nodemailer";
 import type { DatabaseSync } from "node:sqlite";
 import QRCode from "qrcode";
+import { sendFoundationEmail } from "./emailTransport";
 import {
   buildOtpAuthUri,
   checkAuthLockout,
@@ -38,7 +38,9 @@ import {
 import {
   getWritableUploadsDir,
   signStatelessAdminToken,
+  signStatelessOtpChallenge,
   verifyStatelessAdminToken,
+  verifyStatelessOtpChallenge,
 } from "./runtimePaths";
 
 const OFFICIAL_FOUNDATION_ADDRESS =
@@ -255,125 +257,14 @@ async function sendLangarMailerEmail(params: {
   if (!isValidAdminEmail(recipient)) {
     return { sent: false, error: "Invalid recipient email." };
   }
-
-  const smtpHost = cleanEnvVar("SMTP_HOST");
-  const smtpUser = cleanEnvVar("SMTP_USER");
-  const rawPass = cleanEnvVar("SMTP_PASS");
-  const smtpPass = smtpHost.toLowerCase().includes("gmail")
-    ? rawPass.replace(/\s+/g, "")
-    : rawPass;
-
-  if (smtpHost && smtpUser && smtpPass && !smtpUser.includes("fake_user")) {
-    const smtpFrom =
-      cleanEnvVar("SMTP_FROM") || `"Maulai Growh Foundation" <${smtpUser}>`;
-    const smtpPort = Number(cleanEnvVar("SMTP_PORT") || 587);
-    const smtpSecure =
-      smtpPort === 465
-        ? true
-        : smtpPort === 587
-        ? false
-        : cleanEnvVar("SMTP_SECURE") === "true";
-
-    const mailOptions = {
-      from: smtpFrom,
-      to: recipient,
-      subject: params.subject,
-      text: params.text,
-      html: params.html,
-      ...(params.attachments && params.attachments.length > 0
-        ? {
-            attachments: params.attachments.map((att) => ({
-              filename: att.filename,
-              content: att.content,
-              contentType: att.contentType || "application/pdf",
-            })),
-          }
-        : {}),
-    };
-
-    let lastSmtpError = "";
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      const transporter = nodemailer.createTransport({
-        host: smtpHost,
-        port: smtpPort,
-        secure: smtpSecure,
-        auth: { user: smtpUser, pass: smtpPass },
-        connectionTimeout: 12000,
-        greetingTimeout: 12000,
-        socketTimeout: 30000,
-      });
-      try {
-        await transporter.sendMail(mailOptions);
-        transporter.close();
-        return { sent: true };
-      } catch (err: any) {
-        transporter.close();
-        const code = String(err?.code || "");
-        lastSmtpError = String(err?.message || "SMTP error").slice(0, 280);
-        console.error(
-          `[LangarMailer] SMTP attempt ${attempt}/2 failed for ${recipient} (${code || "ERR"}):`,
-          lastSmtpError
-        );
-        const isTransient = /ECONNRESET|ETIMEDOUT|ESOCKET|EPIPE|EAI_AGAIN|ENOTFOUND|421/i.test(
-          `${code} ${lastSmtpError}`
-        );
-        if (attempt === 1 && isTransient) {
-          await new Promise((r) => setTimeout(r, 1200));
-          continue;
-        }
-        break;
-      }
-    }
-
-    const resendFallback = cleanEnvVar("RESEND_API_KEY");
-    if (!resendFallback || !resendFallback.startsWith("re_")) {
-      return { sent: false, error: lastSmtpError || "SMTP delivery failed." };
-    }
-  }
-
-  const resendKey = cleanEnvVar("RESEND_API_KEY");
-  const fromAddr =
-    cleanEnvVar("SMTP_FROM") || '"Maulai Growh Foundation" <no-reply@maulaigrowhfoundation.com>';
-
-  if (resendKey && resendKey.startsWith("re_")) {
-    try {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: fromAddr,
-          to: [recipient],
-          subject: params.subject,
-          text: params.text,
-          html: params.html,
-          ...(params.attachments && params.attachments.length > 0
-            ? {
-                attachments: params.attachments.map((att) => ({
-                  filename: att.filename,
-                  content: att.content.toString("base64"),
-                })),
-              }
-            : {}),
-        }),
-      });
-      if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as any;
-        const msg = String(data?.message || `Resend HTTP ${res.status}`).slice(0, 280);
-        console.error(`[LangarMailer] Resend failed for ${recipient}:`, msg);
-        return { sent: false, error: msg };
-      }
-      return { sent: true };
-    } catch (err: any) {
-      const msg = String(err?.message || "Resend error").slice(0, 280);
-      console.error(`[LangarMailer] Resend exception for ${recipient}:`, msg);
-      return { sent: false, error: msg };
-    }
-  }
-
-  return { sent: false, error: "Email delivery not configured on server." };
+  const result = await sendFoundationEmail({
+    to: recipient,
+    subject: params.subject,
+    text: params.text,
+    html: params.html,
+    attachments: params.attachments,
+  });
+  return { sent: result.sent, ...(result.error ? { error: result.error } : {}) };
 }
 
 export function createLangarPortalRouter(db: DatabaseSync) {
@@ -2705,16 +2596,25 @@ export function createLangarPortalRouter(db: DatabaseSync) {
             // If no alternative second factor (TOTP or recovery code) exists, inform admin clearly
             if (!totpEnabled && recoveryCount === 0) {
               return res.status(502).json({
-                error:
-                  "Password verified, but the 6-digit Email OTP could not be delivered. Please verify your SMTP or Resend settings.",
+                error: `Password verified, but the 6-digit Email OTP could not be delivered (${smtpDeliveryError}). Please verify your SMTP or Resend environment variables on Netlify.`,
               });
             }
           }
         }
 
         const resendAfter = emailSent ? Date.now() + OTP_RESEND_COOLDOWN_MS : 0;
+        const signedChallengeId = signStatelessOtpChallenge({
+          id: challengeId,
+          email: verifiedEmail,
+          role: pwResult.role,
+          otpHash,
+          otpSalt,
+          expiresAt,
+          resendAfter,
+          emailSent,
+        });
         stmtInsertOtpChallenge.run(
-          challengeId,
+          signedChallengeId,
           verifiedEmail,
           pwResult.role,
           otpHash,
@@ -2727,7 +2627,7 @@ export function createLangarPortalRouter(db: DatabaseSync) {
         return res.json({
           success: true,
           requiresOtp: true,
-          challengeId,
+          challengeId: signedChallengeId,
           maskedEmail: maskEmail(verifiedEmail),
           methods: {
             emailOtp: emailSent,
@@ -2785,7 +2685,37 @@ export function createLangarPortalRouter(db: DatabaseSync) {
       }
 
       stmtCleanupExpiredChallenges.run(Date.now());
-      const challenge = stmtGetOtpChallenge.get(challengeId) as any;
+      let challenge = stmtGetOtpChallenge.get(challengeId) as any;
+      if (!challenge) {
+        const stateless = verifyStatelessOtpChallenge(challengeId);
+        if (stateless) {
+          challenge = {
+            challenge_id: challengeId,
+            admin_email: stateless.email,
+            role: stateless.role || "SUPER_ADMIN",
+            otp_hash: stateless.otpHash,
+            otp_salt: stateless.otpSalt,
+            expires_at: stateless.expiresAt,
+            resend_after: stateless.resendAfter,
+            attempts: 0,
+            email_sent: stateless.emailSent ? 1 : 0,
+          };
+          try {
+            stmtInsertOtpChallenge.run(
+              challengeId,
+              challenge.admin_email,
+              challenge.role,
+              challenge.otp_hash,
+              challenge.otp_salt,
+              challenge.expires_at,
+              challenge.resend_after,
+              challenge.email_sent
+            );
+          } catch {
+            // Ignore race duplicate insert
+          }
+        }
+      }
       if (!challenge || Number(challenge.expires_at) < Date.now()) {
         return res.status(401).json({
           error: "Verification session expired. Please sign in again to request a fresh code.",
@@ -2903,7 +2833,23 @@ export function createLangarPortalRouter(db: DatabaseSync) {
       }
 
       stmtCleanupExpiredChallenges.run(Date.now());
-      const challenge = stmtGetOtpChallenge.get(challengeId) as any;
+      let challenge = stmtGetOtpChallenge.get(challengeId) as any;
+      if (!challenge) {
+        const stateless = verifyStatelessOtpChallenge(challengeId);
+        if (stateless) {
+          challenge = {
+            challenge_id: challengeId,
+            admin_email: stateless.email,
+            role: stateless.role || "SUPER_ADMIN",
+            otp_hash: stateless.otpHash,
+            otp_salt: stateless.otpSalt,
+            expires_at: stateless.expiresAt,
+            resend_after: stateless.resendAfter,
+            attempts: 0,
+            email_sent: stateless.emailSent ? 1 : 0,
+          };
+        }
+      }
       if (!challenge || Number(challenge.expires_at) < Date.now()) {
         return res.status(401).json({
           error: "Verification session expired. Please sign in again.",
@@ -2941,17 +2887,34 @@ export function createLangarPortalRouter(db: DatabaseSync) {
         });
       }
 
-      stmtRefreshOtpChallenge.run(
+      const nextExpiresAt = now + OTP_TTL_MS;
+      const nextResendAfter = now + OTP_RESEND_COOLDOWN_MS;
+      const nextChallengeId = signStatelessOtpChallenge({
+        id: crypto.randomBytes(16).toString("hex"),
+        email: challenge.admin_email,
+        role: challenge.role || "SUPER_ADMIN",
+        otpHash: hashed.hash,
+        otpSalt: hashed.salt,
+        expiresAt: nextExpiresAt,
+        resendAfter: nextResendAfter,
+        emailSent: true,
+      });
+      stmtDeleteOtpChallenge.run(challengeId);
+      stmtInsertOtpChallenge.run(
+        nextChallengeId,
+        challenge.admin_email,
+        challenge.role || "SUPER_ADMIN",
         hashed.hash,
         hashed.salt,
-        now + OTP_TTL_MS,
-        now + OTP_RESEND_COOLDOWN_MS,
-        challengeId
+        nextExpiresAt,
+        nextResendAfter,
+        1
       );
       recordAuditEvent(req, "OTP_RESENT", challenge.admin_email, "Fresh 6-digit Email OTP dispatched.");
 
       return res.json({
         success: true,
+        challengeId: nextChallengeId,
         maskedEmail: maskEmail(challenge.admin_email),
         expiresInSeconds: Math.floor(OTP_TTL_MS / 1000),
         resendCooldownSeconds: Math.floor(OTP_RESEND_COOLDOWN_MS / 1000),

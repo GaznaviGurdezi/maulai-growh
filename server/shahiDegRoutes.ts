@@ -2,8 +2,8 @@ import express, { Request, Response, NextFunction } from "express";
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
-import nodemailer from "nodemailer";
 import type { DatabaseSync } from "node:sqlite";
+import { sendFoundationEmail } from "./emailTransport";
 import {
   checkAuthLockout,
   cleanEnvVar,
@@ -670,98 +670,14 @@ async function sendAdminAlertEmail(params: {
     return { sent: false, error: "Invalid recipient email." };
   }
 
-  const smtpHost = cleanEnvVar("SMTP_HOST");
-  const smtpUser = cleanEnvVar("SMTP_USER");
-  const rawPass = cleanEnvVar("SMTP_PASS");
-  const smtpPass = smtpHost.toLowerCase().includes("gmail")
-    ? rawPass.replace(/\s+/g, "")
-    : rawPass;
-
-  if (smtpHost && smtpUser && smtpPass && !smtpUser.includes("fake_user")) {
-    const smtpFrom =
-      cleanEnvVar("SMTP_FROM") || `"Maulai Growh Foundation" <${smtpUser}>`;
-    const smtpPort = Number(cleanEnvVar("SMTP_PORT") || 587);
-    const smtpSecure =
-      smtpPort === 465
-        ? true
-        : smtpPort === 587
-        ? false
-        : cleanEnvVar("SMTP_SECURE") === "true";
-
-    try {
-      const transporter = nodemailer.createTransport({
-        host: smtpHost,
-        port: smtpPort,
-        secure: smtpSecure,
-        auth: { user: smtpUser, pass: smtpPass },
-        connectionTimeout: 10000,
-        greetingTimeout: 10000,
-        socketTimeout: 20000,
-      });
-      await transporter.sendMail({
-        from: smtpFrom,
-        to: recipient,
-        subject: params.subject,
-        text: params.text,
-        ...(params.html ? { html: params.html } : {}),
-        ...(params.attachments && params.attachments.length > 0
-          ? {
-              attachments: params.attachments.map((att) => ({
-                filename: att.filename,
-                content: att.content,
-                contentType: att.contentType || "application/pdf",
-              })),
-            }
-          : {}),
-      });
-      return { sent: true };
-    } catch (err: any) {
-      const resendFallback = cleanEnvVar("RESEND_API_KEY");
-      if (!resendFallback) {
-        return { sent: false, error: String(err?.message || "SMTP error") };
-      }
-    }
-  }
-
-  const resendKey = cleanEnvVar("RESEND_API_KEY");
-  const fromAddr =
-    cleanEnvVar("SMTP_FROM") || '"Maulai Growh Foundation" <no-reply@maulaigrowhfoundation.com>';
-
-  if (resendKey) {
-    try {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: fromAddr,
-          to: [recipient],
-          subject: params.subject,
-          text: params.text,
-          ...(params.html ? { html: params.html } : {}),
-          ...(params.attachments && params.attachments.length > 0
-            ? {
-                attachments: params.attachments.map((att) => ({
-                  filename: att.filename,
-                  content: att.content.toString("base64"),
-                })),
-              }
-            : {}),
-        }),
-      });
-      if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as any;
-        return { sent: false, error: data?.message || `Resend HTTP ${res.status}` };
-      }
-      return { sent: true };
-    } catch (err: any) {
-      return { sent: false, error: String(err?.message || "Resend error") };
-    }
-  }
-
-  return { sent: false, error: "Email delivery not configured." };
+  const result = await sendFoundationEmail({
+    to: recipient,
+    subject: params.subject,
+    text: params.text,
+    html: params.html,
+    attachments: params.attachments,
+  });
+  return { sent: result.sent, error: result.error };
 }
 
 async function sendReceiptPdfEmail(params: {
@@ -777,95 +693,20 @@ async function sendReceiptPdfEmail(params: {
     return { sent: false, error: "Customer email address is missing or invalid." };
   }
 
-  const smtpHost = cleanEnvVar("SMTP_HOST");
-  const smtpUser = cleanEnvVar("SMTP_USER");
-  const rawPass = cleanEnvVar("SMTP_PASS");
-  const smtpPass = smtpHost.toLowerCase().includes("gmail")
-    ? rawPass.replace(/\s+/g, "")
-    : rawPass;
-
-  if (smtpHost && smtpUser && smtpPass && !smtpUser.includes("fake_user")) {
-    const smtpFrom =
-      cleanEnvVar("SMTP_FROM") || `"Maulai Growh Foundation" <${smtpUser}>`;
-    const smtpPort = Number(cleanEnvVar("SMTP_PORT") || 587);
-    const smtpSecure =
-      smtpPort === 465
-        ? true
-        : smtpPort === 587
-        ? false
-        : cleanEnvVar("SMTP_SECURE") === "true";
-
-    try {
-      const transporter = nodemailer.createTransport({
-        host: smtpHost,
-        port: smtpPort,
-        secure: smtpSecure,
-        auth: { user: smtpUser, pass: smtpPass },
-        connectionTimeout: 10000,
-        greetingTimeout: 10000,
-        socketTimeout: 15000,
-      });
-      await transporter.sendMail({
-        from: smtpFrom,
-        to: recipient,
-        subject: params.subject,
-        text: params.text,
-        html: params.html,
-        attachments: [
-          {
-            filename: params.filename,
-            content: params.pdfBuffer,
-            contentType: "application/pdf",
-          },
-        ],
-      });
-      return { sent: true };
-    } catch (err: any) {
-      // Fall through to Resend if configured
-      const resendKeyFallback = cleanEnvVar("RESEND_API_KEY");
-      if (!resendKeyFallback) {
-        return { sent: false, error: String(err?.message || "SMTP receipt email failed.") };
-      }
-    }
-  }
-
-  const resendKey = cleanEnvVar("RESEND_API_KEY");
-  const fromAddr =
-    cleanEnvVar("SMTP_FROM") || '"Maulai Growh Foundation" <no-reply@maulaigrowhfoundation.com>';
-
-  if (resendKey) {
-    try {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: fromAddr,
-          to: [recipient],
-          subject: params.subject,
-          text: params.text,
-          html: params.html,
-          attachments: [
-            {
-              filename: params.filename,
-              content: params.pdfBuffer.toString("base64"),
-            },
-          ],
-        }),
-      });
-      if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as any;
-        return { sent: false, error: data?.message || `Resend HTTP ${res.status}` };
-      }
-      return { sent: true };
-    } catch (err: any) {
-      return { sent: false, error: String(err?.message || "Resend receipt email failed.") };
-    }
-  }
-
-  return { sent: false, error: "Email delivery not configured on server." };
+  const result = await sendFoundationEmail({
+    to: recipient,
+    subject: params.subject,
+    text: params.text,
+    html: params.html,
+    attachments: [
+      {
+        filename: params.filename,
+        content: params.pdfBuffer,
+        contentType: "application/pdf",
+      },
+    ],
+  });
+  return { sent: result.sent, error: result.error };
 }
 
 export function createShahiDegRouter(db: DatabaseSync) {
@@ -2938,7 +2779,7 @@ export function createShahiDegRouter(db: DatabaseSync) {
   // =========================================================================
   // PUBLIC: Register confirmed Shahi Deg booking (EXCLUSIVELY bari | chhoti)
   // =========================================================================
-  router.post("/bookings", (req, res) => {
+  router.post("/bookings", async (req, res) => {
     try {
       const body = req.body || {};
       const degType = String(body.degType || "").trim().toLowerCase();
@@ -3105,43 +2946,52 @@ export function createShahiDegRouter(db: DatabaseSync) {
         )}) from ${customerName} (${customerMobile}). Allot date within 24 hours.`
       );
 
+      const notifyTasks: Array<Promise<unknown>> = [];
       if (adminEmail && isAdminMailerConfigured()) {
-        void sendAdminAlertEmail({
-          toEmail: adminEmail,
-          subject: `[New Shahi Deg Booking] ${bookingId} — ${customerName} (Allot Date Within 24h)`,
-          text: newBookingAlertText,
-        }).then((mailRes) => {
-          stmtInsertAlert.run(
-            bookingId,
-            "NEW_SHAHI_DEG_BOOKING",
-            adminEmail,
-            "EMAIL",
-            mailRes.sent ? "SENT" : "FAILED",
-            mailRes.sent
-              ? `Instant new-booking email notification sent to ${adminEmail}.`
-              : `New-booking email failed: ${mailRes.error || "Unknown error"}`
-          );
-        });
+        notifyTasks.push(
+          sendAdminAlertEmail({
+            toEmail: adminEmail,
+            subject: `[New Shahi Deg Booking] ${bookingId} — ${customerName} (Allot Date Within 24h)`,
+            text: newBookingAlertText,
+          }).then((mailRes) => {
+            stmtInsertAlert.run(
+              bookingId,
+              "NEW_SHAHI_DEG_BOOKING",
+              adminEmail,
+              "EMAIL",
+              mailRes.sent ? "SENT" : "FAILED",
+              mailRes.sent
+                ? `Instant new-booking email notification sent to ${adminEmail}.`
+                : `New-booking email failed: ${mailRes.error || "Unknown error"}`
+            );
+          })
+        );
       }
 
       if (adminWa && isWhatsappCloudConfigured()) {
-        void sendWhatsappCloudMessage({
-          toMobile: adminWa,
-          bodyText: `New Shahi Deg Booking Confirmed!\nBooking ID: ${bookingId}\nDeg: ${degTitle}\nCustomer: ${customerName} (${customerMobile})\nAmount: INR ${amount.toLocaleString(
-            "en-IN"
-          )}\nUTR: ${paymentReference}\nPlease allot date within 24 hours on /shahi-deg-admin.`,
-        }).then((waRes) => {
-          stmtInsertAlert.run(
-            bookingId,
-            "NEW_SHAHI_DEG_BOOKING",
-            adminWa,
-            "WHATSAPP",
-            waRes.sent ? "SENT" : "FAILED",
-            waRes.sent
-              ? `Instant new-booking WhatsApp alert sent to ${adminWa}.`
-              : `New-booking WhatsApp alert failed: ${waRes.error || "Unknown error"}`
-          );
-        });
+        notifyTasks.push(
+          sendWhatsappCloudMessage({
+            toMobile: adminWa,
+            bodyText: `New Shahi Deg Booking Confirmed!\nBooking ID: ${bookingId}\nDeg: ${degTitle}\nCustomer: ${customerName} (${customerMobile})\nAmount: INR ${amount.toLocaleString(
+              "en-IN"
+            )}\nUTR: ${paymentReference}\nPlease allot date within 24 hours on /shahi-deg-admin.`,
+          }).then((waRes) => {
+            stmtInsertAlert.run(
+              bookingId,
+              "NEW_SHAHI_DEG_BOOKING",
+              adminWa,
+              "WHATSAPP",
+              waRes.sent ? "SENT" : "FAILED",
+              waRes.sent
+                ? `Instant new-booking WhatsApp alert sent to ${adminWa}.`
+                : `New-booking WhatsApp alert failed: ${waRes.error || "Unknown error"}`
+            );
+          })
+        );
+      }
+
+      if (notifyTasks.length > 0) {
+        await Promise.allSettled(notifyTasks);
       }
 
       persistShahiDegRegistrySnapshot();
@@ -4799,7 +4649,7 @@ export function createShahiDegRouter(db: DatabaseSync) {
         return res.status(503).json({
           error: `Email delivery is not configured on the server yet. Missing Secrets: ${missing.join(
             ", "
-          )}. Add them in AI Studio Settings → Secrets (and restart/refresh).`,
+          )} (or set RESEND_API_KEY) in Netlify Environment Variables and redeploy.`,
           missingSecrets: missing,
         });
       }

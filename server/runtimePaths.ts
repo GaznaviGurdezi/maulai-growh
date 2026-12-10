@@ -115,3 +115,61 @@ export function verifyStatelessAdminToken(
     return null;
   }
 }
+
+export interface SignedOtpChallengePayload {
+  id: string;
+  email: string;
+  role: string;
+  otpHash: string;
+  otpSalt: string;
+  expiresAt: number;
+  resendAfter: number;
+  emailSent: boolean;
+}
+
+export function signStatelessOtpChallenge(payload: SignedOtpChallengePayload): string {
+  const encoded = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  const sig = crypto
+    .createHmac("sha256", getSessionSigningKey("langar"))
+    .update(`otp:${encoded}`)
+    .digest("hex");
+  return `mgfo1.${encoded}.${sig}`;
+}
+
+export function verifyStatelessOtpChallenge(token: string): SignedOtpChallengePayload | null {
+  if (!token || !token.startsWith("mgfo1.")) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  const [, encoded, providedSig] = parts;
+  if (!encoded || !providedSig) return null;
+
+  const expectedSig = crypto
+    .createHmac("sha256", getSessionSigningKey("langar"))
+    .update(`otp:${encoded}`)
+    .digest("hex");
+
+  const a = Buffer.from(providedSig, "utf8");
+  const b = Buffer.from(expectedSig, "utf8");
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return null;
+  }
+
+  try {
+    const parsed = JSON.parse(
+      Buffer.from(encoded, "base64url").toString("utf8")
+    ) as SignedOtpChallengePayload;
+    if (
+      !parsed ||
+      typeof parsed.id !== "string" ||
+      typeof parsed.email !== "string" ||
+      typeof parsed.expiresAt !== "number" ||
+      parsed.expiresAt < Date.now()
+    ) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+

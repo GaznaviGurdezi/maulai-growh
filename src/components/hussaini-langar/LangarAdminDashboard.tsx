@@ -689,6 +689,7 @@ export const LangarAdminDashboard: React.FC<LangarAdminDashboardProps> = ({
         prev
           ? {
               ...prev,
+              challengeId: data.challengeId || prev.challengeId,
               expiresAt: now + (Number(data.expiresInSeconds) || 300) * 1000,
               resendAt: now + (Number(data.resendCooldownSeconds) || 60) * 1000,
             }

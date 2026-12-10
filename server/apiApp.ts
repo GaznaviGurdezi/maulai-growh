@@ -5,7 +5,6 @@ import crypto from "crypto";
 import { createRequire } from "module";
 import type { DatabaseSync } from "node:sqlite";
 import dns from "dns/promises";
-import nodemailer from "nodemailer";
 import {
   parseCombinedMobile,
   sanitizePrayerRequest,
@@ -24,7 +23,15 @@ import {
   extractPackageDetailsFromDonationRow,
   generateOfficialReceiptPdf,
 } from "./receiptPdf";
-import { getDefaultDbPath } from "./runtimePaths";
+import { getDefaultDbPath, isServerlessRuntime } from "./runtimePaths";
+import {
+  getActiveMailerProvider,
+  isMailerConfigured,
+  isResendConfigured,
+  isSmtpConfigured,
+  sendFoundationEmail,
+  verifySmtpConnection,
+} from "./emailTransport";
 
 type NodeSqliteModule = {
   DatabaseSync: new (location: string) => DatabaseSync;
@@ -558,63 +565,20 @@ function formatDonationResponse(row: any, options?: { includeReceiptToken?: bool
   };
 }
 
-// Optional SMTP transporter (and optional Resend API fallback) when configured in environment variables
+// Dynamic email configuration helpers (SMTP + automatic Resend fallback via emailTransport)
 const cleanSecret = (val: string | undefined) =>
   String(val || "").trim().replace(/^['"]|['"]$/g, "");
 
-const smtpHost = cleanSecret(process.env.SMTP_HOST);
-const smtpUser = cleanSecret(process.env.SMTP_USER);
-const rawSmtpPass = cleanSecret(process.env.SMTP_PASS);
-const smtpPass = smtpHost.toLowerCase().includes("gmail")
-  ? rawSmtpPass.replace(/\s+/g, "")
-  : rawSmtpPass;
-
-const smtpConfigured = Boolean(
-  smtpHost &&
-  smtpUser &&
-  smtpPass &&
-  !smtpUser.includes("fake_user")
-);
-
-const resendApiKey = cleanSecret(process.env.RESEND_API_KEY);
-const resendConfigured = Boolean(resendApiKey && resendApiKey.startsWith("re_"));
-
-const smtpPort = Number(cleanSecret(process.env.SMTP_PORT) || 587);
-const smtpSecure =
-  smtpPort === 465
-    ? true
-    : smtpPort === 587
-    ? false
-    : cleanSecret(process.env.SMTP_SECURE) === "true";
-
-const transporter = smtpConfigured
-  ? nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpSecure,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass
-      },
-      connectionTimeout: 10000,
-      greetingTimeout: 10000,
-      socketTimeout: 15000
-    })
-  : null;
-
-function getDefaultFromAddress() {
-  return (
-    cleanSecret(process.env.SMTP_FROM) ||
-    (smtpUser ? `"Maulai Growh Foundation" <${smtpUser}>` : '"Maulai Growh Foundation" <donations@maulaigrowh.org>')
-  );
-}
+const smtpConfigured = isSmtpConfigured();
+const resendConfigured = isResendConfigured();
 
 function getAdminNotificationEmail() {
+  const currentSmtpUser = cleanSecret(process.env.SMTP_USER);
   return (
     String(process.env.DONATION_ADMIN_EMAIL || "").trim() ||
     String(process.env.SHAHI_DEG_ADMIN_EMAIL || "").trim() ||
     String(process.env.LANGAR_ADMIN_EMAIL || "").trim() ||
-    (smtpUser && !smtpUser.includes("fake_user") ? smtpUser : "")
+    (currentSmtpUser && !currentSmtpUser.includes("fake_user") ? currentSmtpUser : "")
   );
 }
 
@@ -729,7 +693,7 @@ async function dispatchVerifiedDonationReceiptEmail(
       return { dispatched: false, receiptStatus: "EMAIL_FAILED", error: msg };
     }
 
-    if (!transporter && !resendConfigured) {
+    if (!isMailerConfigured()) {
       const msg = "Email delivery service (SMTP or Resend) is not configured on the server.";
       updateReceiptLifecycle.run("EMAIL_FAILED", 0, 0, 1, msg, recNo);
       try {
@@ -761,48 +725,21 @@ async function dispatchVerifiedDonationReceiptEmail(
     });
 
     try {
-      if (transporter) {
-        await transporter.sendMail({
-          from: getDefaultFromAddress(),
-          to: donorEmail,
-          subject: emailContent.subject,
-          text: emailContent.text,
-          html: emailContent.html,
-          attachments: [
-            {
-              filename: emailContent.filename,
-              content: pdfBuffer,
-              contentType: "application/pdf",
-            },
-          ],
-        });
-      } else {
-        const resendFrom =
-          cleanSecret(process.env.SMTP_FROM) || "Maulai Growh Foundation <onboarding@resend.dev>";
-        const resendRes = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${resendApiKey}`,
-            "Content-Type": "application/json",
+      const sendRes = await sendFoundationEmail({
+        to: donorEmail,
+        subject: emailContent.subject,
+        text: emailContent.text,
+        html: emailContent.html,
+        attachments: [
+          {
+            filename: emailContent.filename,
+            content: pdfBuffer,
+            contentType: "application/pdf",
           },
-          body: JSON.stringify({
-            from: resendFrom,
-            to: [donorEmail],
-            subject: emailContent.subject,
-            text: emailContent.text,
-            html: emailContent.html,
-            attachments: [
-              {
-                filename: emailContent.filename,
-                content: pdfBuffer.toString("base64"),
-              },
-            ],
-          }),
-        });
-        if (!resendRes.ok) {
-          const errText = await resendRes.text().catch(() => "");
-          throw new Error(`Resend API error (${resendRes.status}): ${errText.slice(0, 140)}`);
-        }
+        ],
+      });
+      if (!sendRes.sent) {
+        throw new Error(sendRes.error || "Email delivery failed");
       }
 
       updateReceiptLifecycle.run("EMAIL_SENT", 0, 1, 1, null, recNo);
@@ -811,14 +748,14 @@ async function dispatchVerifiedDonationReceiptEmail(
       } catch {}
       return { dispatched: true, receiptStatus: "EMAIL_SENT" };
     } catch (smtpErr: any) {
-      const errMsg = String(smtpErr?.message || "SMTP delivery failed").slice(0, 240);
+      const errMsg = String(smtpErr?.message || "Email delivery failed").slice(0, 240);
       updateReceiptLifecycle.run("EMAIL_FAILED", 0, 0, 1, errMsg, recNo);
       try {
         upsertEmailNotification.run(recNo, "donor", "EMAIL_FAILED", attempt, errMsg, "EMAIL_FAILED", "EMAIL_FAILED");
       } catch {}
 
-      // Safe bounded exponential backoff retry (up to 3 total attempts) without creating a duplicate receipt
-      if (!forceResend && attempt < 3) {
+      // Safe bounded exponential backoff retry only on persistent Node server (never dangle timers on serverless)
+      if (!isServerlessRuntime() && !forceResend && attempt < 3) {
         const delayMs = attempt === 1 ? 4000 : 12000;
         setTimeout(() => {
           const latestRow = getDonationByReceiptNumber.get(recNo) as any;
@@ -835,17 +772,17 @@ async function dispatchVerifiedDonationReceiptEmail(
   }
 }
 
-function sendReceiptEmailIfConfigured(row: any) {
-  void dispatchVerifiedDonationReceiptEmail(row, { attempt: 1, forceResend: false });
+function sendReceiptEmailIfConfigured(row: any): Promise<ReceiptDispatchResult> {
+  return dispatchVerifiedDonationReceiptEmail(row, { attempt: 1, forceResend: false });
 }
 
-function sendAdminDonationAlertIfConfigured(row: any, attempt = 1) {
+async function sendAdminDonationAlertIfConfigured(row: any, attempt = 1): Promise<void> {
   const adminEmail = getAdminNotificationEmail();
   if (!row) return;
   const recNo = String(row.receipt_number || row.order_id || "").trim();
   if (!recNo) return;
 
-  if (!transporter || !adminEmail) {
+  if (!isMailerConfigured() || !adminEmail) {
     try {
       upsertEmailNotification.run(
         recNo,
@@ -866,58 +803,62 @@ function sendAdminDonationAlertIfConfigured(row: any, attempt = 1) {
   } catch {}
 
   const causeStr = String(row.cause || "");
-  const isPaidShahiDeg =
+  const isVerifiedPaidShahiDeg =
     /bari\s+deg|chhoti\s+deg|shahi\s+deg/i.test(causeStr) &&
+    String(row.status || "").toUpperCase() === "SUCCESS" &&
     String(row.payment_method || "") !== "desk_reservation";
-  if (isPaidShahiDeg) return;
+  if (isVerifiedPaidShahiDeg) return;
 
   const txnRef = row.payment_id || row.utr_number || row.order_id;
-  const mailOptions = {
-    from: getDefaultFromAddress(),
+  const subject = `[New Booking / Donation] ${recNo} — ${row.donor_name} (${row.currency || "INR"} ${row.amount})`;
+  const text = [
+    "Assalamu Alaikum,",
+    "",
+    "A new Deg Booking / Donation has been submitted on Maulai Growh Foundation:",
+    "",
+    `Receipt / Booking Ref: ${recNo}`,
+    `Cause / Deg: ${causeStr || "General Donation"}`,
+    `Amount: ${row.currency || "INR"} ${Number(row.amount || 0).toLocaleString("en-IN")}`,
+    `Payment Method: ${row.payment_method || "upi"}`,
+    `Transaction / UTR ID: ${txnRef}`,
+    `Status: ${row.status || "RECORDED"}`,
+    `Donor / Sponsor Name: ${row.donor_name || ""}`,
+    `Mobile: ${row.donor_mobile || ""}`,
+    `Email: ${row.donor_email || ""}`,
+    `Location: ${[row.city, row.country].filter(Boolean).join(", ")}`,
+    row.prayer_request ? `Details / Prayer Note: ${sanitizePrayerRequest(row.prayer_request)}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const result = await sendFoundationEmail({
     to: adminEmail,
-    subject: `[New Booking / Donation] ${recNo} — ${row.donor_name} (${row.currency || "INR"} ${row.amount})`,
-    text: [
-      "Assalamu Alaikum,",
-      "",
-      "A new Deg Booking / Donation has been submitted on Maulai Growh Foundation:",
-      "",
-      `Receipt / Booking Ref: ${recNo}`,
-      `Cause / Deg: ${causeStr || "General Donation"}`,
-      `Amount: ${row.currency || "INR"} ${Number(row.amount || 0).toLocaleString("en-IN")}`,
-      `Payment Method: ${row.payment_method || "upi"}`,
-      `Transaction / UTR ID: ${txnRef}`,
-      `Status: ${row.status || "RECORDED"}`,
-      `Donor / Sponsor Name: ${row.donor_name || ""}`,
-      `Mobile: ${row.donor_mobile || ""}`,
-      `Email: ${row.donor_email || ""}`,
-      `Location: ${[row.city, row.country].filter(Boolean).join(", ")}`,
-      row.prayer_request ? `Details / Prayer Note: ${sanitizePrayerRequest(row.prayer_request)}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n"),
-  };
-  transporter.sendMail(mailOptions, (error) => {
-    if (error) {
-      try {
-        upsertEmailNotification.run(
-          recNo,
-          "admin",
-          "FAILED",
-          attempt,
-          String(error?.message || "SMTP error").slice(0, 240),
-          "FAILED",
-          "FAILED"
-        );
-      } catch {}
-      if (attempt < 2) {
-        setTimeout(() => sendAdminDonationAlertIfConfigured(row, attempt + 1), 3000);
-      }
-    } else {
-      try {
-        upsertEmailNotification.run(recNo, "admin", "SENT", attempt, null, "SENT", "SENT");
-      } catch {}
-    }
+    subject,
+    text,
   });
+
+  if (!result.sent) {
+    try {
+      upsertEmailNotification.run(
+        recNo,
+        "admin",
+        "FAILED",
+        attempt,
+        String(result.error || "Email error").slice(0, 240),
+        "FAILED",
+        "FAILED"
+      );
+    } catch {}
+    if (!isServerlessRuntime() && attempt < 2) {
+      setTimeout(() => {
+        void sendAdminDonationAlertIfConfigured(row, attempt + 1);
+      }, 3000);
+    }
+  } else {
+    try {
+      upsertEmailNotification.run(recNo, "admin", "SENT", attempt, null, "SENT", "SENT");
+    } catch {}
+  }
 }
 
 function createRateLimiter(maxRequests: number, windowMs: number, errorMessage: string) {
@@ -983,7 +924,7 @@ function createRateLimiter(maxRequests: number, windowMs: number, errorMessage: 
   const verifyReceiptLimiter = createRateLimiter(20, 60 * 1000, "Too many receipt lookup attempts. Please wait a minute.");
   const orderCreateLimiter = createRateLimiter(25, 60 * 1000, "Too many payment session requests. Please wait a minute.");
 
-  app.post("/api/razorpay/webhook", express.raw({ type: "application/json" }), (req, res) => {
+  app.post("/api/razorpay/webhook", express.raw({ type: "application/json" }), async (req, res) => {
     try {
       const webhookSecret = cleanSecret(process.env.RAZORPAY_WEBHOOK_SECRET);
       if (!webhookSecret) {
@@ -1047,8 +988,10 @@ function createRateLimiter(maxRequests: number, windowMs: number, errorMessage: 
                 if (updated?.custom_package_code) {
                   degCustomPackageService.redeemCodeAtomic(String(updated.custom_package_code));
                 }
-                sendReceiptEmailIfConfigured(updated);
-                sendAdminDonationAlertIfConfigured(updated);
+                await Promise.allSettled([
+                  sendReceiptEmailIfConfigured(updated),
+                  sendAdminDonationAlertIfConfigured(updated),
+                ]);
               }
             }
           }
@@ -1107,8 +1050,10 @@ function createRateLimiter(maxRequests: number, windowMs: number, errorMessage: 
                   const upd = markDonationPaidByOrderId.run(paymentId, utr, installmentOrderId);
                   if (Number(upd.changes) > 0) {
                     const updated = getDonationByOrderId.get(installmentOrderId) as any;
-                    sendReceiptEmailIfConfigured(updated);
-                    sendAdminDonationAlertIfConfigured(updated);
+                    await Promise.allSettled([
+                      sendReceiptEmailIfConfigured(updated),
+                      sendAdminDonationAlertIfConfigured(updated),
+                    ]);
                   }
                 } else if (subRow) {
                   const paidAmount =
@@ -1141,8 +1086,10 @@ function createRateLimiter(maxRequests: number, windowMs: number, errorMessage: 
                     "UPDATE donations SET subscription_id = ?, receipt_status = 'PAYMENT_VERIFIED' WHERE order_id = ?"
                   ).run(subId, installmentOrderId);
                   const savedInstallment = getDonationByOrderId.get(installmentOrderId) as any;
-                  sendReceiptEmailIfConfigured(savedInstallment);
-                  sendAdminDonationAlertIfConfigured(savedInstallment);
+                  await Promise.allSettled([
+                    sendReceiptEmailIfConfigured(savedInstallment),
+                    sendAdminDonationAlertIfConfigured(savedInstallment),
+                  ]);
                 }
               }
             }
@@ -1213,18 +1160,20 @@ function createRateLimiter(maxRequests: number, windowMs: number, errorMessage: 
       return res.status(403).json({ error: "Authorized admin access required." });
     }
 
-    const provider = smtpConfigured ? "SMTP" : resendConfigured ? "Resend" : "None";
-    if (!transporter) {
+    const smtpNowConfigured = isSmtpConfigured();
+    const resendNowConfigured = isResendConfigured();
+    const provider = getActiveMailerProvider();
+    if (!smtpNowConfigured) {
       return res.json({
-        configured: resendConfigured,
+        configured: resendNowConfigured,
         provider,
         smtpVerified: false,
         smtpFromSet: Boolean(cleanSecret(process.env.SMTP_FROM)),
         adminEmailSet: Boolean(getAdminNotificationEmail()),
       });
     }
-    try {
-      await transporter.verify();
+    const verifyResult = await verifySmtpConnection();
+    if (verifyResult.verified) {
       return res.json({
         configured: true,
         provider,
@@ -1232,16 +1181,16 @@ function createRateLimiter(maxRequests: number, windowMs: number, errorMessage: 
         smtpFromSet: Boolean(cleanSecret(process.env.SMTP_FROM)),
         adminEmailSet: Boolean(getAdminNotificationEmail()),
       });
-    } catch (err: any) {
-      return res.status(502).json({
-        configured: true,
-        provider,
-        smtpVerified: false,
-        smtpFromSet: Boolean(cleanSecret(process.env.SMTP_FROM)),
-        adminEmailSet: Boolean(getAdminNotificationEmail()),
-        error: String(err?.code || err?.responseCode || err?.message || "SMTP handshake failed").slice(0, 160),
-      });
     }
+    return res.status(502).json({
+      configured: true,
+      provider,
+      smtpVerified: false,
+      resendFallbackConfigured: resendNowConfigured,
+      smtpFromSet: Boolean(cleanSecret(process.env.SMTP_FROM)),
+      adminEmailSet: Boolean(getAdminNotificationEmail()),
+      error: verifyResult.error || "SMTP handshake failed",
+    });
   });
 
   app.post("/api/donations/validate-donor", validateLimiter, async (req, res) => {
@@ -1431,7 +1380,7 @@ function createRateLimiter(maxRequests: number, windowMs: number, errorMessage: 
       const saved = getDonationByOrderId.get(orderId) as any;
       // Never send a confirmed paid PDF receipt for an unverified manual UTR submission.
       // Official receipt email is sent only after authorized verification confirms payment.
-      sendAdminDonationAlertIfConfigured(saved);
+      await sendAdminDonationAlertIfConfigured(saved);
 
       return res.status(201).json({
         success: true,
@@ -1808,7 +1757,7 @@ function createRateLimiter(maxRequests: number, windowMs: number, errorMessage: 
     }
   });
 
-  app.post("/api/razorpay/verify", orderCreateLimiter, (req, res) => {
+  app.post("/api/razorpay/verify", orderCreateLimiter, async (req, res) => {
     try {
       const { razorpay_order_id, razorpay_payment_id, razorpay_signature, donationDetails } = req.body || {};
 
@@ -1903,8 +1852,10 @@ function createRateLimiter(maxRequests: number, windowMs: number, errorMessage: 
         if (row?.custom_package_code) {
           degCustomPackageService.redeemCodeAtomic(String(row.custom_package_code));
         }
-        sendReceiptEmailIfConfigured(row);
-        sendAdminDonationAlertIfConfigured(row);
+        await Promise.allSettled([
+          sendReceiptEmailIfConfigured(row),
+          sendAdminDonationAlertIfConfigured(row),
+        ]);
       }
 
       return res.json({
@@ -2184,8 +2135,10 @@ function createRateLimiter(maxRequests: number, windowMs: number, errorMessage: 
               if (updatedRow?.custom_package_code) {
                 degCustomPackageService.redeemCodeAtomic(String(updatedRow.custom_package_code));
               }
-              sendReceiptEmailIfConfigured(updatedRow);
-              sendAdminDonationAlertIfConfigured(updatedRow);
+              await Promise.allSettled([
+                sendReceiptEmailIfConfigured(updatedRow),
+                sendAdminDonationAlertIfConfigured(updatedRow),
+              ]);
             }
 
             return res.json({
@@ -2229,8 +2182,10 @@ function createRateLimiter(maxRequests: number, windowMs: number, errorMessage: 
           if (updatedRow?.custom_package_code) {
             degCustomPackageService.redeemCodeAtomic(String(updatedRow.custom_package_code));
           }
-          sendReceiptEmailIfConfigured(updatedRow);
-          sendAdminDonationAlertIfConfigured(updatedRow);
+          await Promise.allSettled([
+            sendReceiptEmailIfConfigured(updatedRow),
+            sendAdminDonationAlertIfConfigured(updatedRow),
+          ]);
         }
 
         return res.json({
