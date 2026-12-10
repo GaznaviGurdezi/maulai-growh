@@ -68,6 +68,7 @@ async function run() {
       '/fonts/*',
       '/gallery/*',
       '/favicon.ico',
+      '/site.webmanifest',
       '/robots.txt',
       '/sitemap.xml',
       '/*.png',
