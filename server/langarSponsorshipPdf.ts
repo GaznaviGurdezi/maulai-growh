@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
-import PDFDocument from "pdfkit";
+import type {} from "pdfkit";
+import { loadPdfDocument } from "./pdfkitLoader";
 import QRCode from "qrcode";
 import { escapeHtmlForEmail, formatReceiptDateTime, sanitizePdfText } from "./receiptPdf";
 
@@ -658,6 +659,8 @@ export async function generateLangarSponsorshipPdf(
   }
 
   const isReceiptMode = input.documentMode === "verified_receipt";
+
+  const PDFDocument = await loadPdfDocument();
 
   return new Promise<Buffer>((resolve, reject) => {
     try {
@@ -1702,6 +1705,8 @@ export async function generateLangarAdminDossierPdf(
   const occasion = cleanPdfField(input.occasion || "", 140);
   const duaNames = cleanPdfField(input.duaNames || "", 200);
   const specialMessage = cleanPdfField(input.specialMessage || "", 240);
+
+  const PDFDocument = await loadPdfDocument();
 
   return new Promise<Buffer>((resolve, reject) => {
     try {

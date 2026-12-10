@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
-import PDFDocument from "pdfkit";
+import type {} from "pdfkit";
+import { loadPdfDocument } from "./pdfkitLoader";
 import QRCode from "qrcode";
 
 export type OfflineCashPdfLang = "en" | "ur" | "hi";
@@ -592,6 +593,8 @@ export async function generateOfflineCashDonorSlipPdf(
   } catch {
     mapsQrBuffer = null;
   }
+
+  const PDFDocument = await loadPdfDocument();
 
   return new Promise<Buffer>((resolve, reject) => {
     try {
@@ -1212,6 +1215,8 @@ export async function generateOfflineCashAdminBriefPdf(
       : input.donorLanguage === "hi"
       ? "Hindi"
       : "English";
+
+  const PDFDocument = await loadPdfDocument();
 
   return new Promise<Buffer>((resolve, reject) => {
     try {

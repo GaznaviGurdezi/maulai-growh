@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
-import PDFDocument from "pdfkit";
+import type {} from "pdfkit";
+import { loadPdfDocument } from "./pdfkitLoader";
 
 export interface ReceiptPackageDetails {
   packageTitle?: string | null;
@@ -419,6 +420,8 @@ export async function generateOfficialReceiptPdf(input: VerifiedReceiptInput): P
       : sanitizePdfText(input.status || "Verified", 40);
   const packageItems = buildNormalizedPackageRows(input.packageDetails, input.currency);
   const hasPackageDetails = packageItems.length > 0;
+
+  const PDFDocument = await loadPdfDocument();
 
   return new Promise<Buffer>((resolve, reject) => {
     try {
