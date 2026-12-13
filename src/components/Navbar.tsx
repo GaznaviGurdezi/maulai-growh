@@ -79,12 +79,16 @@ export function Navbar() {
           ? "حسینی لنگر فارم"
           : language === "hi"
           ? "हुसैनी लंगर फॉर्म"
+          : language === "ro"
+          ? "Hussaini Langar Form"
           : "Hussaini Langar Form",
       subtitle:
         language === "ur"
           ? "10 محرم · اسپانسرشپ اور عطیہ"
           : language === "hi"
           ? "10 मुहर्रम · प्रायोजन एवं सहयोग"
+          : language === "ro"
+          ? "10 Muharram · Sponsorship aur Taawun"
           : "10th Muharram · Sponsorship & Contribution",
       href: "/hussaini-langar-portal",
     },
@@ -94,12 +98,16 @@ export function Navbar() {
           ? "دیگ عطیہ فارم"
           : language === "hi"
           ? "देग दान फॉर्म"
+          : language === "ro"
+          ? "Shahi Deg Niyaz Form"
           : "Deg Donation Form",
       subtitle:
         language === "ur"
           ? "مقدس دیگ نذر اور بکنگ"
           : language === "hi"
           ? "पवित्र देग नज़्र एवं बुकिंग"
+          : language === "ro"
+          ? "Muqaddas Deg Niyaz aur Booking"
           : "Sacred Deg Nazar & Booking",
       href: "/deg-booking",
     },
@@ -109,6 +117,8 @@ export function Navbar() {
           ? "عمومی عطیہ"
           : language === "hi"
           ? "सामान्य दान"
+          : language === "ro"
+          ? "Aam Taawun (Donation)"
           : "General Donation",
       subtitle: nt.navDonSub,
       href: "/donate",
@@ -211,20 +221,20 @@ export function Navbar() {
         <motion.div 
           layout
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className={`w-full max-w-[1600px] mx-auto flex px-4 lg:px-8 py-3 lg:py-4 ${isScrolled ? "flex-row items-center justify-between" : "flex-row flex-nowrap lg:flex-wrap items-center justify-between"}`}
+          className={`w-full max-w-[1600px] mx-auto flex px-3 sm:px-4 lg:px-8 py-2.5 sm:py-3 lg:py-4 gap-2 sm:gap-3 ${isScrolled ? "flex-row items-center justify-between" : "flex-row flex-nowrap lg:flex-wrap items-center justify-between"}`}
         >
           {/* Logo Section */}
           <motion.div 
             layout 
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className={`flex items-center ${isScrolled ? "order-1" : "order-1"}`}
+            className={`flex items-center min-w-0 flex-1 lg:flex-initial ${isScrolled ? "order-1" : "order-1"}`}
           >
-            <motion.div layout transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+            <motion.div layout transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="min-w-0 max-w-full">
               <Link
                 to="/"
-                className="flex items-center gap-2 sm:gap-3 lg:gap-4 group shrink-0 relative z-10"
+                className="flex items-center gap-2 sm:gap-2.5 lg:gap-4 group min-w-0 max-w-full lg:shrink-0 relative z-10"
               >
-                <div className={`relative flex-shrink-0 rounded-full border-2 border-brand-gold/60 shadow-[0_0_20px_rgba(212,175,55,0.3)] bg-black flex items-center justify-center overflow-hidden transition-all duration-500 ease-in-out ${isScrolled ? "w-10 h-10 md:w-12 md:h-12" : "w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16"}`}>
+                <div className={`relative flex-shrink-0 rounded-full border-2 border-brand-gold/60 shadow-[0_0_20px_rgba(212,175,55,0.3)] bg-black flex items-center justify-center overflow-hidden transition-all duration-500 ease-in-out ${isScrolled ? "w-9 h-9 sm:w-10 sm:h-10 lg:w-12 lg:h-12" : "w-9 h-9 min-[360px]:w-10 min-[360px]:h-10 sm:w-11 sm:h-11 min-[768px]:w-13 min-[768px]:h-13 lg:w-16 lg:h-16"}`}>
                   <img
                     src="/logo.png"
                     alt="Maulai Growh Foundation Ajmer Sharif Logo"
@@ -232,11 +242,13 @@ export function Navbar() {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 </div>
-                <div className="flex flex-col transition-all duration-500 ease-in-out">
-                  <span style={language === 'en' ? { fontFamily: 'Cinzel' } : {}} className={`font-bold bg-gradient-to-r from-[#d4af37] via-[#fff1a0] to-[#d4af37] text-transparent bg-clip-text tracking-widest leading-[1.2] block font-serif drop-shadow-md transition-all duration-500 ease-in-out ${isScrolled ? "text-[11px] sm:text-[13px] md:text-[15px] lg:text-lg xl:text-xl" : "text-[13px] sm:text-[15px] md:text-[17px] lg:text-xl xl:text-2xl"}`}>
-                    MAULAI GROWH<span className="md:hidden"><br /></span><span className="hidden md:inline"> </span>FOUNDATION
+                <div className="flex flex-col min-w-0 transition-all duration-500 ease-in-out">
+                  <span style={language === 'en' || language === 'ro' ? { fontFamily: 'Cinzel' } : {}} className={`font-bold bg-gradient-to-r from-[#d4af37] via-[#fff1a0] to-[#d4af37] text-transparent bg-clip-text tracking-[0.06em] sm:tracking-[0.08em] lg:tracking-widest leading-[1.18] block font-serif drop-shadow-md transition-all duration-500 ease-in-out ${isScrolled ? "text-[10px] min-[360px]:text-[11px] sm:text-[12.5px] min-[768px]:text-[15px] lg:text-lg xl:text-xl" : "text-[11px] min-[360px]:text-[12.5px] sm:text-[14px] min-[768px]:text-[16px] lg:text-xl xl:text-2xl"}`}>
+                    <span className="block min-[768px]:inline whitespace-nowrap">MAULAI GROWH</span>
+                    <span className="hidden min-[768px]:inline"> </span>
+                    <span className="block min-[768px]:inline whitespace-nowrap">FOUNDATION</span>
                   </span>
-                  <span className={`text-[#991b1b] font-bold tracking-[0.25em] font-sans uppercase transition-all duration-500 ease-in-out ${isScrolled ? "text-[10px] lg:text-[12px] xl:text-[14px]" : "text-[10px] lg:text-[15px] xl:text-[17px]"}`}>
+                  <span className={`text-[#991b1b] font-bold tracking-[0.18em] sm:tracking-[0.22em] lg:tracking-[0.25em] font-sans uppercase whitespace-nowrap transition-all duration-500 ease-in-out ${isScrolled ? "text-[8.5px] min-[360px]:text-[9.5px] lg:text-[12px] xl:text-[14px]" : "text-[8.5px] min-[360px]:text-[9.5px] sm:text-[10px] lg:text-[15px] xl:text-[17px]"}`}>
                     Ajmer Sharif
                   </span>
                 </div>
@@ -247,7 +259,7 @@ export function Navbar() {
             
           {/* Right Area: Donate & Language */}
           <div 
-             className={`flex items-center gap-1.5 sm:gap-3 order-2 relative z-30 ${isScrolled ? "lg:order-3" : "lg:order-2"}`}
+             className={`flex items-center gap-1.5 sm:gap-2 min-[768px]:gap-3 shrink-0 order-2 relative z-30 ${isScrolled ? "lg:order-3" : "lg:order-2"}`}
           >
               <AnimatePresence initial={false}>
                 {!isScrolled && (
@@ -262,7 +274,7 @@ export function Navbar() {
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     className="flex items-center shrink-0 relative z-30"
                   >
-                    <div className="flex items-center gap-2 sm:gap-4 lg:gap-6 shrink-0 pr-1">
+                    <div className="flex items-center gap-1.5 sm:gap-2.5 min-[768px]:gap-4 lg:gap-6 shrink-0 lg:pr-1">
                       {/* Discreet Search Bar */}
                       <div className="hidden lg:flex items-center relative group/search">
                         <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
@@ -271,7 +283,7 @@ export function Navbar() {
                         <input
                           type="text"
                           aria-label="Search Maulai Growh Foundation pages"
-                          placeholder={language === "ur" ? "تلاش کریں..." : language === "hi" ? "खोजें..." : "Search..."}
+                          placeholder={language === "ur" ? "تلاش کریں..." : language === "hi" ? "खोजें..." : language === "ro" ? "Talaash karein..." : "Search..."}
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
                           onFocus={() => setIsSearchFocused(true)}
@@ -345,19 +357,19 @@ export function Navbar() {
                             e.stopPropagation();
                             setIsDonateDropdownOpen((prev) => !prev);
                           }}
-                          className={`flex relative overflow-hidden group px-2 sm:px-4 py-1.5 sm:py-2 md:px-6 md:py-2.5 items-center justify-center gap-1.5 rounded-[2px] shrink-0 cursor-pointer ${
+                          className={`flex relative overflow-hidden group px-2 min-[360px]:px-2.5 sm:px-3.5 min-[768px]:px-5 lg:px-6 py-1.5 sm:py-2 lg:py-2.5 items-center justify-center gap-1 sm:gap-1.5 rounded-[2px] shrink-0 cursor-pointer ${
                             isDonateDropdownOpen ? "z-[61]" : ""
                           }`}
                         >
                           <div className="absolute inset-0 bg-gradient-to-r from-[#8a6d21] to-[#d4af37] opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
                           <div className="absolute inset-[1px] bg-[#111] group-hover:bg-transparent transition-colors duration-300"></div>
                           <div className="absolute inset-0 opacity-0 group-hover:opacity-30 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] transition-opacity duration-500"></div>
-                          <span className="relative z-10 text-[8px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.2em] font-bold text-brand-gold group-hover:text-black transition-colors duration-300 whitespace-nowrap">
+                          <span className="relative z-10 text-[8.5px] min-[360px]:text-[9.5px] sm:text-[10px] lg:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.14em] lg:tracking-[0.2em] font-bold text-brand-gold group-hover:text-black transition-colors duration-300 whitespace-nowrap">
                             Donate Now
                           </span>
                           <ChevronDown
-                            size={13}
-                            className={`relative z-10 text-brand-gold group-hover:text-black transition-transform duration-300 ${
+                            size={12}
+                            className={`relative z-10 text-brand-gold group-hover:text-black transition-transform duration-300 shrink-0 ${
                               isDonateDropdownOpen ? "rotate-180" : ""
                             }`}
                           />
@@ -413,6 +425,8 @@ export function Navbar() {
                                       ? "عطیہ اور نذر کے اختیارات"
                                       : language === "hi"
                                       ? "दान और सहयोग विकल्प"
+                                      : language === "ro"
+                                      ? "Taawun aur Niyaz ke Options"
                                       : "Select Donation Portal"}
                                   </span>
                                   <button
@@ -554,9 +568,9 @@ export function Navbar() {
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 aria-label="Toggle Navigation Menu"
-                className="flex lg:hidden items-center justify-center text-brand-gold w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 border border-[#d4af37]/30 rounded-[2px] transition-colors z-50 relative ml-1 sm:ml-2 bg-black/50 backdrop-blur-sm shrink-0"
+                className="flex lg:hidden items-center justify-center text-brand-gold w-8 h-8 sm:w-9 sm:h-9 min-[768px]:w-10 min-[768px]:h-10 border border-[#d4af37]/30 rounded-[2px] transition-colors z-50 relative ml-0.5 sm:ml-1 min-[768px]:ml-2 bg-black/50 backdrop-blur-sm shrink-0"
               >
-                {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+                {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
               </button>
           </div>
 
@@ -761,6 +775,8 @@ export function Navbar() {
                       ? "شعبہ جات"
                       : language === "hi"
                       ? "अनुभाग"
+                      : language === "ro"
+                      ? "Hisse (Sections)"
                       : "Sections"}
                   </span>
                   <div className="nav-sections-socials flex items-center gap-2">
@@ -937,6 +953,8 @@ export function Navbar() {
                           ? "زبان"
                           : language === "hi"
                           ? "भाषा"
+                          : language === "ro"
+                          ? "Zaban"
                           : "Language"}
                       </span>
                       <LanguageSwitcher inNavbar={true} />

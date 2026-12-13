@@ -52,5 +52,23 @@ export const modalTranslations = {
     accountTitle: "मौलाई ग्रोह फाउंडेशन",
     ibanTitle: "IBAN",
     contributionText: "आपका योगदान हमें मानवता की सेवा करने में मदद करता है।"
+  },
+  ro: {
+    donationTitle: "DONATION",
+    supportTitle: "Maulai Growh Foundation Ki Madad Karein",
+    onlinePayment: "Online Payment",
+    creditDebitCard: "Credit / Debit Card / PayPal",
+    upiQr: "UPI Payment / QR",
+    scanToPay: "Kisi bhi UPI app se payment ke liye scan karein",
+    upiId: "UPI ID",
+    nameTitle: "Naam",
+    bankTransfer: "Bank Transfer",
+    directDeposit: "Seedhe Bank Deposit Ki Tafseel",
+    bankNameTitle: "Bank",
+    bankName: "Islamic Bank Ltd",
+    accountTitleLabel: "Account Ka Naam",
+    accountTitle: "Maulai Growh Foundation",
+    ibanTitle: "IBAN",
+    contributionText: "Aapka ta'awun insaniyat ki khidmat mein hamari madad karta hai."
   }
 };

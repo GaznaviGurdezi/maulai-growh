@@ -6,8 +6,8 @@ import { HeadingBackground } from "./HeadingBackground";
 
 export function Donation() {
   const { t, language } = useLanguage();
-  const copyText = language === "ur" ? "کاپی کریں" : language === "hi" ? "कॉपी करें" : "Copy";
-  const copiedText = language === "ur" ? "کاپی ہو گیا!" : language === "hi" ? "कॉपी किया गया!" : "Copied!";
+  const copyText = language === "ur" ? "کاپی کریں" : language === "hi" ? "कॉपी करें" : language === "ro" ? "Copy Karein" : "Copy";
+  const copiedText = language === "ur" ? "کاپی ہو گیا!" : language === "hi" ? "कॉपी किया गया!" : language === "ro" ? "Copy Ho Gaya!" : "Copied!";
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const handleCopy = (text: string, field: string) => {

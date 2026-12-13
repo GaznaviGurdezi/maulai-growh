@@ -423,7 +423,8 @@ function SectionIcon({ type }: { type: PolicySection['icon'] }) {
 
 export function PrivacyPolicy() {
   const { t, language } = useLanguage();
-  const content = privacyTranslations[language] || privacyTranslations.en;
+  const policyLang: 'en' | 'ur' | 'hi' = language === 'ur' || language === 'hi' ? language : 'en';
+  const content = privacyTranslations[policyLang] || privacyTranslations.en;
   const isUrdu = language === 'ur';
   const isHindi = language === 'hi';
 

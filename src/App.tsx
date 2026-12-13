@@ -34,6 +34,8 @@ import { useEffect } from 'react';
 import { ContactUs } from './components/ContactUs';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { TermsRefundPolicy } from './components/TermsRefundPolicy';
+import { AjmerGuidesHub } from './components/AjmerGuidesHub';
+import { AjmerGuidePage } from './components/AjmerGuidePage';
 
 function NotFoundPage() {
   return (
@@ -112,6 +114,7 @@ function Layout() {
   const { language } = useLanguage();
   const isUrdu = language === 'ur';
   const isHindi = language === 'hi';
+  const isRoman = language === 'ro';
 
   const whatsappCopy = isUrdu
     ? {
@@ -124,6 +127,12 @@ function Layout() {
         title: 'व्हाट्सएप सहायता',
         subtitle: 'अजमेर शरीफ़ कार्यालय',
         aria: 'मौलाई ग्रोह फ़ाउंडेशन से व्हाट्सएप पर संपर्क करें',
+      }
+    : isRoman
+    ? {
+        title: 'WhatsApp Madad',
+        subtitle: 'Ajmer Sharif Office',
+        aria: 'Maulai Growh Foundation se WhatsApp par rabta karein',
       }
     : {
         title: 'WhatsApp Desk',
@@ -207,6 +216,12 @@ export function AppRoutes() {
           <Route path="hussaini-langar-admin" element={<HussainiLangarPortal initialView="admin" />} />
           <Route path="privacy-policy" element={<PrivacyPolicy />} />
           <Route path="terms-and-refund-policy" element={<TermsRefundPolicy />} />
+          <Route path="ajmer-sharif-guides" element={<AjmerGuidesHub />} />
+          <Route path="ajmer-sharif-dargah-guide" element={<AjmerGuidePage slug="/ajmer-sharif-dargah-guide" />} />
+          <Route path="khwaja-garib-nawaz-ajmer" element={<AjmerGuidePage slug="/khwaja-garib-nawaz-ajmer" />} />
+          <Route path="bari-deg-chhoti-deg-ajmer" element={<AjmerGuidePage slug="/bari-deg-chhoti-deg-ajmer" />} />
+          <Route path="ajmer-sharif-langar-niyaz" element={<AjmerGuidePage slug="/ajmer-sharif-langar-niyaz" />} />
+          <Route path="khuddam-e-khwaja-ajmer-contact" element={<AjmerGuidePage slug="/khuddam-e-khwaja-ajmer-contact" />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

@@ -10,7 +10,8 @@ export function Events() {
   const readMore = {
     en: "Read More",
     ur: "مزید پڑھیں",
-    hi: "और पढ़ें"
+    hi: "और पढ़ें",
+    ro: "Mazeed Padhein"
   }[language];
 
   const events = [

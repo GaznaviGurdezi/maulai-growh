@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
-export type Language = 'en' | 'ur' | 'hi';
+export type Language = 'en' | 'ur' | 'hi' | 'ro';
 
 export interface Translations {
   heroHeading: string;
@@ -501,8 +501,133 @@ const translations: Record<Language, Translations> = {
     fontClassSans: "font-hindi",
     fontClassSerif: "font-hindi",
     dir: "ltr",
+  },
+  ro: {
+    heroHeading: "Maulai Growh Foundation",
+    heroSubheading: "Ajmer Sharif",
+    heroWelcome: "\"Sadaqah aur khairat ke zariye apne imaan ki hifazat kijiye\"",
+    heroAuthor: "— Imam Ali (AS)",
+    btnAbout: "Hamare Baare Mein",
+    btnGallery: "Gallery",
+    btnContact: "Rabta Karein",
+    btnDonate: "Abhi Donation Karein",
+    navHome: "Home",
+    navAbout: "Hamare Baare Mein",
+    navChairman: "Sarparast-e-Aala",
+    navMission: "Hamara Maqsad",
+    navActivities: "Khidmat",
+    navEvents: "Taqreebat",
+    navGallery: "Gallery",
+    navMedia: "Media",
+    navNews: "Khabrein",
+    navContact: "Rabta Karein",
+    navPrograms: "Programs",
+    navDonate: "Donation",
+    aboutTitle: "Maulai Growh Foundation Ke Baare Mein",
+    aboutContent: "Maulai Growh Foundation ek falahi aur samaji idara hai jo Islam ki taaleemat, Ahlul Bayt (عليهم السلام) ki mohabbat aur Khwaja Moinuddin Chishti (A.S) ke aman, khidmat aur insaniyat ke paigham se mutassir hai. Hum zarooratmand logon ki madad, taaleem, insani imdad aur roohani tarbiyat ke liye hamesha koshish karte hain.\n\n\"Sab Se Mohabbat, Insaniyat Ki Khidmat.\" ❤️🤲🏻",
+    galleryTitle1: "Ahlul Bayt (AS) Gallery",
+    galleryDesc1: "Muqaddas nisbat, virasat aur roohani taaleemat ki khoobsurat jhalkiyan.",
+    galleryTitle2: "Media Gallery",
+
+    missionTitle: "Hamara Maqsad",
+    mission1Title: "Khidmat-e-Khalq",
+    mission1Desc: "Bina kisi bhed-bhav ke har zarooratmand tak madad aur insani imdad pahunchana.",
+    mission2Title: "Samaji Falah",
+    mission2Desc: "Kamzor aur pasmanda tabqon ki behtari aur samaji bhaichare ko mazboot banana.",
+    mission3Title: "Roohani o Mazhabi Programs",
+    mission3Desc: "Roohani mehfilein, majalis aur islaahi nashistein munaqid karna.",
+    mission4Title: "Islami Qadron Ka Farogh",
+    mission4Desc: "Huzoor Nabi Karim (SAWW) aur Ahlul Bayt (AS) ki paak taaleemat ko aam karna.",
+    mission5Title: "Aman o Bhaichara",
+    mission5Desc: "Muashre ke sabhi tabqon ke darmiyan mohabbat, aman aur ittehad paida karna.",
+    mission6Title: "Zarooratmand Gharanon Ki Madad",
+    mission6Desc: "Mustahiq gharanon ko ration, langar aur maali imdad faraham karna.",
+
+    activitiesTitle: "Khidmat aur Projects",
+    act1: "Hussaini Langar",
+    act2: "Chadar aur Phool Khidmat",
+    act3: "Nazr-o-Niyaz Ka Intezam",
+    act4: "Mazhabi Mehfilein",
+    act5: "Samaji Khidmat",
+    act6: "Ilaaj aur Medical Madad",
+    act7: "Taaleemi Madad",
+    act8: "Falahi Khidmat",
+
+    chairmanHeading: "Sarparast-e-Aala Ka Paigham",
+    chairmanSubtitle: "Chief Patron & Gaddi Nasheen",
+    chairmanMsg1: "Assalamu Alaikum,\nMaulai Growh Foundation khuloos, mohabbat aur imaan ke saath insaniyat ki khidmat ke liye waqf hai. Islam ki taaleemat, Ahlul Bayt (عليهم السلام) ki aqeedat aur Khwaja Garib Nawaz (A.S.) ke paigham ki roshni mein hum samaj mein umeed, ittehad aur bhalai phailane ki koshish kar rahe hain.",
+    chairmanMsg2: "Aap sab se guzarish hai ki is nek maqsad mein hamara saath dein aur zarooratmand logon ki zindagi mein behtari laane ka zariya banein.",
+    chairmanContactbtn: "Sarparast-e-Aala Se Rabta Karein",
+
+    eventsTitle: "Aane Wale Programs",
+    newsTitle: "Taaza Khabrein",
+
+    ev1Type: "Aane Wala Program",
+    ev1Title: "Salana Urs Mubarak",
+    ev1Date: "15 Rajab",
+    ev1Loc: "Ajmer Sharif Dargah",
+    ev1Desc: "Salana Urs Mubarak ke roohani ijtema, khaas duaon aur langar mein shirkat farmaiye.",
+
+    ev2Type: "Haaliya Program",
+    ev2Title: "Majlis-e-Aza",
+    ev2Date: "Muharram 1445",
+    ev2Loc: "Markazi Imambargah",
+    ev2Desc: "Karbala ki azeem qurbaniyon ki yaad mein majalis aur niyaz-o-langar ka intezam.",
+
+    ev3Type: "Khaas Program",
+    ev3Title: "Jashn-e-Milad un Nabi",
+    ev3Date: "12 Rabi ul Awal",
+    ev3Loc: "Khwaja Mahal",
+    ev3Desc: "Huzoor Nabi Karim (SAWW) ki wiladat-e-ba-sa'adat par naat-khwani aur charaghan.",
+
+    news1Cat: "Elaan",
+    news1Title: "Sardiyon Ke Liye Nayi Falahi Muhim Shuru",
+    news1Desc: "Maulai Growh Foundation ne Ajmer bhar mein kambal aur khane ki taqseem ki muhim shuru ki hai... Mazeed padhein",
+
+    news2Cat: "Khidmat Report",
+    news2Title: "Mahana Taaleemi Madad Ki Taqseem",
+    news2Desc: "Is mahine 50 mustahiq talaba ko scholarships aur school ka saman diya gaya... Mazeed padhein",
+
+    news3Cat: "Samaji Update",
+    news3Title: "Kamyaab Blood Donation Camp",
+    news3Desc: "Dargah Sharif ke qareeb salana camp mein 200 se zyada units khoon jama kiya gaya... Mazeed padhein",
+
+    donateTitle: "Maulai Growh Foundation Ki Madad Karein",
+    donateSubtitle: "Aapka ta'awun insaniyat ki khidmat, mazhabi programs, taaleem, langar aur samaji bhalai ke kaamon mein istemal hota hai.",
+    donateAccHolderTitle: "Account Holder Ka Naam",
+    donateAccHolderName: "SYED GHOUS GHAZNAVI GURDEZI",
+    donateBankTitle: "Bank Ka Naam",
+    donateBankName: "ICICI BANK",
+    donateAccTypeTitle: "Account Ki Qism",
+    donateAccType: "Savings Account",
+    donateAccNumberTitle: "Account Number",
+    donateIfscTitle: "IFSC Code",
+    donateMessage: "Allah har madad karne wale ko behtareen ajar ata farmaye",
+    c1: "Islami Khattati",
+    c2: "Roohani Mehfilein",
+    c3: "Muqaddas Tameerat",
+    c4: "Tarikhi Virasat",
+    m1: "Programs Ki Jhalkiyan",
+    m2: "Samaji Khidmat",
+    m3: "Rahnumai Nashistein",
+    photo: "Tasveer",
+    video: "Video",
+    footerDesc: "Huzoor Nabi Karim (SAWW) aur Ahlul Bayt (AS) ki taaleemat se mutassir ek roohani, taaleemi, saqafati aur falahi Islami idara.",
+    contactTitle: "Rabta Karein",
+    hqTitle: "Markazi Daftar",
+    hqAddress: "Khwaja Mahal,\nKhadim Mohalla,\nLangar Khana Gali,\nDargah Sharif Ke Qareeb,\nAjmer, Rajasthan, India",
+    phoneTitle: "Phone",
+    visitorsTitle: "Zaireen:",
+    emailTitle: "Email",
+    chairmanTitle: "Chief Patron & Gaddi Nasheen",
+    chairmanName: "Shah Sufi Syed Gous Gaznavi Gurdezi",
+    fontClassSans: "font-sans",
+    fontClassSerif: "font-serif",
+    dir: "ltr",
   }
 };
+
+export const ENABLE_ROMAN_LANGUAGE = false;
 
 interface LanguageContextType {
   language: Language;
@@ -518,8 +643,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const savedLang = window.localStorage.getItem('app_language');
-      if (savedLang === 'en' || savedLang === 'ur' || savedLang === 'hi') {
+      if (
+        savedLang === 'en' ||
+        savedLang === 'ur' ||
+        savedLang === 'hi' ||
+        (ENABLE_ROMAN_LANGUAGE && savedLang === 'ro')
+      ) {
         setLanguageState(savedLang);
+      } else if (!ENABLE_ROMAN_LANGUAGE && savedLang === 'ro') {
+        setLanguageState('en');
+        window.localStorage.setItem('app_language', 'en');
       }
     } catch {
       // localStorage may not be accessible in some environments
@@ -527,9 +660,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
+    const effectiveLang: Language = !ENABLE_ROMAN_LANGUAGE && lang === 'ro' ? 'en' : lang;
+    setLanguageState(effectiveLang);
     try {
-      window.localStorage.setItem('app_language', lang);
+      window.localStorage.setItem('app_language', effectiveLang);
     } catch {
       // ignore storage errors
     }

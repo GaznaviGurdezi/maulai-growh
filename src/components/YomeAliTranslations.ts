@@ -43,5 +43,20 @@ export const yomeAliTranslations = {
     img6Title: "पुरस्कार वितरण",
     img7Title: "या अली (अ.स.) सुलेख",
     img8Title: "आध्यात्मिक माहौल"
+  },
+  ro: {
+    title: "Yom-e-Ali (A.S.)",
+    subtitle: "Ameer-ul-Momineen Imam Ali (A.S.) Ki Yaad Mein Ek Muqaddas Ijtema",
+    p1: "Yom-e-Ali (A.S.) ka program ek qadeem roohani mehfil hai jo har saal 21 Ramadan ko Hazrat Khwaja Moinuddin Chishti (A.S.) ki mubarak Dargah, Ajmer Sharif mein munaqid hoti hai. Is nek riwayat ki bunyad 1980 mein Syed Abdul Gani Gurdezi ne rakhi thi, jiska maqsad Islami shayari aur aqeedat ke zariye Ameer-ul-Momineen Imam Ali ibn Abi Talib (A.S.) ki yaad, taaleemat aur fazail ko zinda rakhna hai.",
+    p2: "Har saal mukhtalif shehron se Momineen Ajmer Sharif mein jama hote hain aur Maula Ali (A.S.) ki shaan mein apna kalaam, manqabat, qaseeda aur shayari pesh karte hain. Yeh mehfil Ahlul Bayt (A.S.) ki mohabbat aur adabi virasat ko zinda rakhti hai aur naye aur purane dono shayaron ko hausla deti hai.",
+    p3: "Program ke ikhtitam par behtareen peshkash karne walon ko khaas inamat, trophies aur certificates se nawaza jata hai, taaki aane wali naslein imaan, ilm aur yaad ki is khoobsurat riwayat ko hamesha qaim rakhein.",
+    img1Title: "Dargah Sharif",
+    img2Title: "Yom-e-Ali Ijtema",
+    img3Title: "Saja Hua Stage",
+    img4Title: "Kalaam Ki Tilawat",
+    img5Title: "Ba-Adab Samayeen",
+    img6Title: "Inamat Ki Taqseem",
+    img7Title: "Ya Ali (A.S.) Khattati",
+    img8Title: "Roohani Mahaul"
   }
 };

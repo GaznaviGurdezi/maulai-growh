@@ -104,7 +104,7 @@ export function Mission() {
                 title: mt2.v5Title,
                 text: mt2.v5Text,
                 icon: <Sparkles className="text-[#991b1b]" size={28} />,
-                image: "/langar-fatimiyyah.png"
+                image: "/langar-fatimiyyah.jpg"
               },
               {
                 title: mt2.v6Title,

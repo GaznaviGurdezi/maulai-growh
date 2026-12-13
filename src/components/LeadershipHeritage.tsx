@@ -12,19 +12,19 @@ export function LeadershipHeritage() {
       title: lt.l1Title,
       name: lt.l1Name,
       description: lt.l1Desc,
-      image: "/founder.png",
+      image: "/founder.jpg",
     },
     {
       title: lt.l2Title,
       name: lt.l2Name,
       description: lt.l2Desc,
-      image: "/vice-chairman.png",
+      image: "/vice-chairman.jpg",
     },
     {
       title: lt.l3Title,
       name: lt.l3Name,
       description: lt.l3Desc,
-      image: "/chairman.png",
+      image: "/chairman.jpg",
     },
     {
       title: lt.l4Title,

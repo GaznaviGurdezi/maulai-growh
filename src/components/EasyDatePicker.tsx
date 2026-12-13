@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Calendar, ChevronLeft, ChevronRight, Clock, X } from 'lucide-react';
 
-export type EasyDateLang = 'en' | 'hi' | 'ur';
+export type EasyDateLang = 'en' | 'hi' | 'ur' | 'ro';
 export type EasyDateTheme = 'gold' | 'crimson';
 export type EasyDatePresetMode = 'future' | 'expiry' | 'past';
 
@@ -39,12 +39,14 @@ const MONTHS_BY_LANG: Record<EasyDateLang, string[]> = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   hi: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
   ur: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
+  ro: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 };
 
 const WEEKDAYS_SHORT: Record<EasyDateLang, string[]> = {
   en: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
   hi: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
   ur: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
+  ro: ['Itw', 'Pir', 'Man', 'Bud', 'Jum', 'Jma', 'Haf'],
 };
 
 const LABELS: Record<
@@ -117,6 +119,23 @@ const LABELS: Record<
     done: 'مکمل',
     now: 'ابھی',
     timeLabel: 'وقت',
+  },
+  ro: {
+    placeholder: 'Tareekh chunne ke liye tap karein',
+    today: 'Aaj',
+    tomorrow: 'Kal',
+    yesterday: 'Beeta Kal',
+    in3Days: '+3 Din',
+    in7Days: '+7 Din',
+    in15Days: '+15 Din',
+    in30Days: '+30 Din',
+    in90Days: '+90 Din',
+    daysAgo2: '2 Din Pehle',
+    daysAgo7: '7 Din Pehle',
+    clear: 'Hatayein',
+    done: 'Theek Hai',
+    now: 'Abhi',
+    timeLabel: 'Waqt',
   },
 };
 
@@ -452,7 +471,8 @@ export const EasyDatePicker: React.FC<EasyDatePickerProps> = ({
   placeholder,
   className = '',
 }) => {
-  const language: EasyDateLang = rawLanguage === 'hi' ? 'hi' : rawLanguage === 'ur' ? 'ur' : 'en';
+  const language: EasyDateLang =
+    rawLanguage === 'hi' ? 'hi' : rawLanguage === 'ur' ? 'ur' : rawLanguage === 'ro' ? 'ro' : 'en';
   const theme: EasyDateTheme = rawTheme === 'crimson' ? 'crimson' : 'gold';
   const presetMode: EasyDatePresetMode =
     rawPresetMode === 'expiry' ? 'expiry' : rawPresetMode === 'past' ? 'past' : 'future';
@@ -738,7 +758,8 @@ export const EasyDateTimePicker: React.FC<EasyDateTimePickerProps> = ({
   size = 'sm',
   className = '',
 }) => {
-  const language: EasyDateLang = rawLanguage === 'hi' ? 'hi' : rawLanguage === 'ur' ? 'ur' : 'en';
+  const language: EasyDateLang =
+    rawLanguage === 'hi' ? 'hi' : rawLanguage === 'ur' ? 'ur' : rawLanguage === 'ro' ? 'ro' : 'en';
   const theme: EasyDateTheme = rawTheme === 'crimson' ? 'crimson' : 'gold';
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);

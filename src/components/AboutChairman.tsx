@@ -38,12 +38,24 @@ const translations = {
     p3: "अहलुल बैत (अ.स.) की महान शिक्षाओं—करुणा, न्याय, उदारता और मानवता की सेवा—से प्रेरित होकर, मौलाई ग्रोह फाउंडेशन इस आध्यात्मिक विरासत को मानवीय पहलों, शिक्षा, स्वास्थ्य देखभाल और सामुदायिक कल्याण के माध्यम से आगे बढ़ा रहा है, और प्रेम, गरिमा और ईमानदारी के साथ लोगों की सेवा कर रहा है।",
     learnMore: "और जानें",
     name: "सैयद गौस गज़नवी गुर्देज़ी"
+  },
+  ro: {
+    chairman: "Sarparast-e-Aala",
+    subTitle: "Maulai Growh Foundation",
+    titleStart: "Khidmat Ki ",
+    titleHighlight: "850 Saala Virasat",
+    titleEnd: "Ka Tasalsul",
+    p1: <><strong className="text-white font-normal">Syed Gous Gaznavi Gurdezi</strong>, Maulai Growh Foundation ke Sarparast-e-Aala (Chief Patron) hain. Aap ka talluq Hazrat Khwaja Syed Fakhruddin Gurdezi (R.A.) ke moazziz khandan se hai, jo Ajmer Sharif mein Hazrat Khwaja Moinuddin Hasan Chishti (A.S.) ke Khadim-e-Khas the.</>,
+    p2: "850 se zyada saalon se yeh babarkat khandan aajizi, aqeedat aur mazboot irade ke saath Dargah Sharif ki khidmat ki muqaddas zimmedari nibha raha hai. Hazrat Khwaja Syed Fakhruddin Gurdezi (R.A.) ki aulad hone ke naate, unhone Khwaja Garib Nawaz (A.S.) ke daur se chali aa rahi Khidmat ki riwayat ko puri imaandari se zinda rakha hai.",
+    p3: "Ahlul Bayt (A.S.) ki aala taleemat — hamdardi, insaaf, sakhawat aur insaniyat ki khidmat — se mutasir ho kar Maulai Growh Foundation is ruhani virasat ko falahi kaamon, taleem, sehat aur samaji bhalayi ke zariye aage badha raha hai, aur mohabbat, izzat aur khuloos ke saath logon ki khidmat kar raha hai.",
+    learnMore: "Mazeed Jaanein",
+    name: "Syed Gous Gaznavi Gurdezi"
   }
 };
 
 export function AboutChairman() {
   const { t, language } = useLanguage();
-  const content = translations[language as keyof typeof translations];
+  const content = translations[language as keyof typeof translations] || translations.en;
 
 
   return (
@@ -73,13 +85,13 @@ export function AboutChairman() {
               
               {/* Image Mask (Arch) */}
               <div className="relative z-10 w-full aspect-[3/4.2] rounded-t-full rounded-b-xl overflow-hidden border-2 border-[#d4af37]/60 shadow-[0_0_50px_rgba(212,175,55,0.15)] group bg-[#0a0a0a]">
-                <img src="/chairman.png" alt="Syed Gous Gaznavi Gurdezi — Chairman of Maulai Growh Foundation, Ajmer Sharif" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-1000 group-hover:scale-105" />
+                <img src="/chairman.jpg" alt="Syed Gous Gaznavi Gurdezi — Chairman of Maulai Growh Foundation, Ajmer Sharif" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-1000 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-black/95 via-brand-black/20 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100"></div>
                 
                 {/* Floating Name in Image */}
                 <div className="absolute bottom-0 left-0 w-full p-8 text-center translate-y-2 group-hover:translate-y-0 transition-transform duration-700">
-                    <h4 style={language === 'ur' ? { fontSize: "29px" } : {}} className={` ${t.fontClassSerif} text-[#d4af37] ${language === 'en' ? 'text-base sm:text-lg md:text-2xl' : 'text-xl md:text-2xl'} mb-1.5 drop-shadow-md`}>{content.name}</h4>
-                    <p style={language === 'ur' ? { fontSize: "20px" } : {}} className={`text-white/80 ${language === 'en' ? 'text-[8px] sm:text-[9px] md:text-xs' : 'text-[10px] md:text-xs'} tracking-[0.25em] uppercase font-light ${t.fontClassSans}`}>{content.chairman}</p>
+                    <h4 style={language === 'ur' ? { fontSize: "29px" } : {}} className={` ${t.fontClassSerif} text-[#d4af37] ${language === 'en' || language === 'ro' ? 'text-base sm:text-lg md:text-2xl' : 'text-xl md:text-2xl'} mb-1.5 drop-shadow-md`}>{content.name}</h4>
+                    <p style={language === 'ur' ? { fontSize: "20px" } : {}} className={`text-white/80 ${language === 'en' || language === 'ro' ? 'text-[8px] sm:text-[9px] md:text-xs' : 'text-[10px] md:text-xs'} tracking-[0.25em] uppercase font-light ${t.fontClassSans}`}>{content.chairman}</p>
                 </div>
               </div>
             </div>
@@ -101,7 +113,7 @@ export function AboutChairman() {
               <div className="h-[1px] w-8 md:w-12 bg-[#d4af37] hidden lg:block"></div>
             </div>
 
-            <h2 style={language === 'ur' ? { fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : {}} className={` ${t.fontClassSerif} ${language === 'en' ? 'text-[22px] sm:text-[28px] md:text-[36px]' : 'text-[32px] sm:text-[40px] md:text-[42px]'} lg:text-[44px] text-white mb-6 leading-[1.2]`}>
+            <h2 style={language === 'ur' ? { fontFamily: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif" } : {}} className={` ${t.fontClassSerif} ${language === 'en' || language === 'ro' ? 'text-[22px] sm:text-[28px] md:text-[36px]' : 'text-[32px] sm:text-[40px] md:text-[42px]'} lg:text-[44px] text-white mb-6 leading-[1.2]`}>
               {content.titleStart} <span className="text-[#d4af37] italic pr-1">{content.titleHighlight}</span><br />
               {content.titleEnd}
             </h2>
@@ -111,7 +123,7 @@ export function AboutChairman() {
               <div className="h-1 w-3 bg-[#d4af37] ml-1.5"></div>
             </div>
 
-            <div className={language === 'ur' ? `space-y-6 text-gray-300 font-light text-[15px] md:text-[19px] md:leading-[37.4px] text-justify ${t.fontClassSans}` : `space-y-6 text-gray-300 font-light ${language === 'en' ? 'text-[12px] sm:text-[13px] md:text-[16px]' : 'text-[15px] md:text-[16px] lg:text-[16px]'} leading-[1.8] sm:leading-[1.9] text-justify ${t.fontClassSans}`}>
+            <div className={language === 'ur' ? `space-y-6 text-gray-300 font-light text-[15px] md:text-[19px] md:leading-[37.4px] text-justify ${t.fontClassSans}` : `space-y-6 text-gray-300 font-light ${language === 'en' || language === 'ro' ? 'text-[12px] sm:text-[13px] md:text-[16px]' : 'text-[15px] md:text-[16px] lg:text-[16px]'} leading-[1.8] sm:leading-[1.9] text-justify ${t.fontClassSans}`}>
               <p>{content.p1}</p>
               <p>{content.p2}</p>
               <p>{content.p3}</p>

@@ -1916,4 +1916,523 @@ export const langarTranslations: Record<Language, LangarPortalTranslation> = {
       REJECTED: 'مسترد',
     },
   },
+
+  ro: {
+    foundationName: 'Maulai Growh Foundation',
+    hussainiLangar: 'Hussaini Langar',
+    occasionShort: '10 Muharram – Youm-e-Ashura',
+    venueShort: 'Jhalra Sharif, Ajmer Sharif Dargah',
+    locationFull: 'Ajmer, Rajasthan, India',
+    targetLabelShort: 'Target ₹15,00,000',
+    targetAmountText: '₹15,00,000',
+    targetWords: 'Pandrah Lakh Rupaye · Hussaini Langar Muhim',
+    mottoYaHussain: 'Ya Hussain (AS) · Maulai Growh Foundation',
+    mottoLabbaik: 'LABBAIK YA HUSSAIN (AS)',
+    heroTagline: 'Imam Hussain (AS) ki paak yaad mein insaniyat ki Khidmat.',
+    optionalTag: '(Optional)',
+
+    backToLangar: 'Hussaini Langar Par Wapas Jayein',
+    adminDashboard: 'Admin Dashboard',
+    navAriaLabel: 'Hussaini Langar Sponsorship Sections',
+    nav: {
+      home: 'Khulasa',
+      about: 'Langar Ke Baare Mein',
+      opportunities: 'Sponsorship Categories',
+      sponsor: 'Sponsor Banein',
+      recognition: 'Sponsors Wall',
+      transparency: 'Fund Hisaab',
+      contact: 'Rabta Karein',
+    },
+
+    heroEyebrow: 'Ya Hussain (AS) · Maulai Growh Foundation',
+    specialOccasionLabel: 'Khaas Mauqa',
+    sacredVenueLabel: 'Mubarak Maqam',
+    heroIntroBeforeVenue: 'Hussaini Langar pehle baqaidgi se hota tha',
+    heroIntroBetweenVenueOccasion: 'par',
+    heroIntroAfterOccasion:
+      'ke din — jiski shuruat 2002 mein Maulai Growh Foundation ke President Syed Yasir Hussain Gurdezi ne ki thi. Kuch na-guzeer wajuhaat ki wajah se 2016 mein yeh silsila ruk gaya tha, lekin ab Maulai Growh Foundation ki dili khwahish hai ke is mubarak Langar ko phir se zinda kiya jaye aur bagair kisi farq ke zaireen, khandanon aur zarooratmandon ko izzat ke saath khana khilaya jaye.',
+    ctaBecomeSponsor: 'Sponsor Banein',
+    ctaContributeNow: 'Abhi Taawun Karein',
+    trustAudited: 'Sirf Tasdeeq Shuda Live Hisaab',
+    trustReceipt: 'Official Receipt aur Certificate',
+    trustLedger: 'Aam Fund Kharch Ka Hisaab',
+
+    officialTargetEyebrow: 'Official Fundraising Target',
+    campaignSubtitle: 'Pandrah Lakh Rupaye · Hussaini Langar Muhim',
+    verifiedFundsRaised: 'Tasdeeq Shuda Jama Raqam',
+    loadingLiveRecords: 'Live record load ho raha hai...',
+    liveProgressNote:
+      'Live progress mein sirf wahi raqam dikhai jati hai jo Maulai Growh Foundation ki taraf se verify ho chuki ho.',
+    totalAmountRaised: 'Kul Jama Raqam',
+    remainingAmount: 'Baqi Target',
+    totalSponsors: 'Kul Sponsors',
+    committedPledges: 'Wada Ki Gayi Raqam',
+    ctaRegisterSponsorship: 'Apni Sponsorship Darj Karein',
+
+    eventDetailsEyebrow: 'Official Event Tafseel',
+    eventDetailsHeading: 'Hussaini Langar — Jhalra Sharif, Ajmer Sharif Dargah',
+    eventDetailsSubBeforeOccasion: 'Is mubarak mauqe par munazzam:',
+    eventDetailsSubAfterOccasion: 'Maulai Growh Foundation ke zere-ehtemam.',
+    ctaSponsorEvent: 'Is Langar Ko Sponsor Karein',
+    fieldEventName: 'Event Ka Naam',
+    fieldOccasion: 'Mauqa',
+    fieldVenue: 'Maqam (Venue)',
+    fieldLocation: 'Pata',
+    fieldOrganiser: 'Muntazim',
+    fieldFundraisingTarget: 'Fundraising Target',
+
+    sevaImpactEyebrow: 'Hussaini Langar Ka Intezam',
+    sevaImpactHeading: '10,000 Mehman · 30 Degein Nahari aur Taaza Tandoori Roti',
+    sevaImpactSubtitle:
+      'Aap ka har taawun Jhalra Sharif par ₹15,00,000 ke poore Ashura Langar intezam mein madad karta hai — taaza pakki Nahari, maqam par laga Tandoor, Bisleri aur Cold Drinks, aur ba-izzat dastarkhwan ki khidmat.',
+    sevaImpactTargetLabel: 'Official Langar Budget',
+    sevaImpactFooterNote:
+      'Pura fund 10,000 mehmanon ke liye tay shuda 10 official budget heads (kul ₹15,00,000) mein hi kharch hota hai.',
+    sevaImpactCtaSponsor: 'Langar Sponsor Karein',
+    sevaImpactCtaBudget: '10-Category Budget Dekhein',
+    sevaImpact1Tag: '30 Degein · Nahari',
+    sevaImpact1Title: 'Nahari aur 30-Deg Kitchen Intezam',
+    sevaImpact1Desc:
+      '10,000 mehmanon ke liye umda saaman aur mahir bawarchiyon ke zariye 30 badi Degon mein lazeez Nahari ki tayyari.',
+    sevaImpact2Tag: 'Maqam Par Tandoor',
+    sevaImpact2Title: 'Garam Taaza Tandoori Roti',
+    sevaImpact2Desc:
+      'Langar ki jagah par hi khaas Tandoor ka intezam jahan lagataar garam aur taaza Tandoori Roti tayyar hoti hai.',
+    sevaImpact3Tag: '50 Khidmatgaar Staff',
+    sevaImpact3Title: 'Dastarkhwan, Plates aur Katoriyan',
+    sevaImpact3Desc:
+      'Sayedaar tent ke neeche baith kar khane ka dastarkhwan, saaf plates-katoriyan aur 50 khidmatgaar staff ka intezam.',
+    sevaImpact4Tag: 'Paani aur Dekhbhal',
+    sevaImpact4Title: 'Bisleri, Cold Drinks aur Venue Intezam',
+    sevaImpact4Desc:
+      'Thanda Bisleri paani, cold drinks, tissues, lighting, bijli, transport, security aur lagataar safayi ka pura bandobast.',
+
+    heritageCaption1: 'Jhalra Sharif, Ajmer Sharif Dargah',
+    heritageCaption2: 'Samaji Langar aur Ba-Izzat Mehman-Nawazi',
+    heritageCardEyebrow: 'Muqaddas Ashura Riwayat',
+    heritageCardTitle: 'Aqeedat aur Khuloos Se Tayyar',
+    heritageCardBody:
+      '2002 mein Maulai Growh Foundation ke President Syed Yasir Hussain Gurdezi ki shuru ki hui Youm-e-Ashura Langar ki riwayat ne 2016 tak Jhalra Sharif, Ajmer Sharif Dargah par hazaron logon ko khana khilaya — aur ab Foundation ise phir se shuru karne ke liye koshish kar raha hai.',
+    messageEyebrow: 'Imam Hussain (AS) Ka Paigham',
+    messageHeading: 'Insaniyat, Hamdardi, Khidmat aur Zarooratmandon Ko Khana Khilana',
+    messageQuote:
+      '10 Muharram ko Imam Hussain (AS) ki azeem qurbani har nasl ko insani izzat ki hifazat, kamzoron par reham aur beswarth Khidmat-e-Khalq ka sabaq deti hai.',
+    messageBodyBeforeVenue: 'Hussaini Langar,',
+    messageBodyBetweenVenueOccasion:
+      'par is abadi paigham ko amli shakl deta hai. Karbala ki qurbani aur Khwaja Garib Nawaz (AS) ki ruhani virasat se mutasir ho kar,',
+    messageBodyAfterOccasion:
+      'par pesh kiya gaya har khana har mehman ko barabar ki izzat aur mohabbat deta hai.',
+    pillar1Title: 'Hamdardi',
+    pillar1Desc: 'Bagair kisi farq ke har zaireen aur zarooratmand ko khana khilana.',
+    pillar2Title: 'Tasdeeq Shuda Raseedein',
+    pillar2Desc: 'Wada ki gayi raqam aur verify ho chuki jama raqam ka alag-alag hisaab.',
+    pillar3Title: 'Live Fund Ledger',
+    pillar3Desc: '10 categories wala ₹15 Lakh ka budget aur donor ke liye mukammal shaffafiyat.',
+    linkReadMission: 'Pura Mission Padhein',
+    linkInspectBudget: '₹15 Lakh Budget Ki Tafseel Dekhein',
+
+    tiersEyebrow: 'Sponsorship Categories',
+    tiersHeading: 'Official Sponsorship Ke Mauqe',
+    tiersSubtitle:
+      'Neeche koi bhi sponsorship category chunein ya apni marzi ki koi bhi raqam pesh karein. Categories sirf sahulat ke liye hain, zaroori nahi.',
+    viewAll8Categories: 'Sabhi 8 Categories Dekhein',
+    selectCategoryBtn: 'Category Chunein',
+
+    closingHeading:
+      'Hussaini Langar ki muqaddas riwayat ko dobara zinda karne mein Maulai Growh Foundation ka saath dein.',
+    openSponsorshipFormBtn: 'Sponsorship Form Kholein',
+    recognitionWallBtn: 'Sponsor Recognition Wall',
+
+    aboutEyebrow: 'Is Muhim Ke Baare Mein',
+    aboutHeading: 'Hussaini Langar — Paak Yaad Mein Insaniyat Ki Khidmat',
+    aboutPara1:
+      'Hussaini Langar pehle 10 Muharram (Youm-e-Ashura) ke mubarak mauqe par Jhalra Sharif, Ajmer Sharif Dargah par baqaidgi se hota tha. Iski shuruat 2002 mein Maulai Growh Foundation ke President Syed Yasir Hussain Gurdezi ne ki thi, jahan zaireen, khandanon, mazdooron aur aam logon ko izzat, adab aur pakizgi ke saath khana khilaya jata tha. 2016 mein kuch na-guzeer wajuhaat ki wajah se yeh silsila ruk gaya. Aaj Maulai Growh Foundation ki dili khwahish hai ke Hazrat Khwaja Moinuddin Hasan Chishti (AS) — Khwaja Garib Nawaz (AS) — ki mohabbat, hamdardi aur Khidmat-e-Khalq ki taleemat ke saye mein Hussaini Langar ko phir se shuru kiya jaye.',
+    aboutPara2:
+      'Karbala mein Imam Hussain (AS) ki insaniyat bhari taleemat aur azeem qurbani se mutasir ho kar, is dobara shuru hone wale Langar ka maqsad har mehman ka bagair mazhab ya haisiyat ke farq ke izzat se isteqbal karna hai. Is nek kaam ke liye badhe paimane par saaman, saaf-suthra kitchen aur munazzam taqseem ke liye Maulai Growh Foundation ne ₹15,00,000 (Pandrah Lakh Rupaye) ki ek munazzam muhim shuru ki hai.',
+    aboutVenueCaptionPrefix: 'Maqam:',
+    aboutPillar1Title: 'Ba-Izzat Khane Ki Khidmat',
+    aboutPillar1Desc:
+      'Badi degon mein puri safayi aur behtareen nigrani ke saath tayyar kiya gaya taaza aur umda khana.',
+    aboutPillar2Title: 'Sab Ke Liye Barabar Izzat',
+    aboutPillar2Desc:
+      '₹5,00,000 ke Main Langar Patron se lekar apni haisiyat ke mutabiq kisi bhi chhote taawun tak, har peshkash barabar ki qadr rakhti hai.',
+    aboutPillar3Title: 'Mukammal Shaffafiyat',
+    aboutPillar3Desc:
+      'Har sponsorship par alag reference number, bank se tasdeeq, digital receipt aur kharch ki shaffaf report milti hai.',
+    aboutReadyHeading: 'Kya aap ₹15 Lakh Hussaini Langar muhim mein hissa lena chahte hain?',
+    aboutExploreTiersBtn: 'Sponsorship Categories Dekhein',
+
+    oppEyebrow: 'Sarparasti aur Taawun',
+    oppHeading: 'Official Sponsorship Categories',
+    oppSubtitleBeforeSpecial:
+      'Form ko seedha bharne ke liye neeche koi category chunein, ya phir',
+    oppSpecialName: 'Special Contribution',
+    oppSubtitleAfterSpecial:
+      'chun kar apni marzi ki koi bhi raqam likhein. Koi bhi category zaroori nahi hai.',
+    remainingCampaignTarget: 'Baqi Muhim Ka Target',
+    organiserAndTarget: 'Muntazim aur Target',
+    acknowledgementLabel: 'Tashakkur:',
+    enterCustomAmountBtn: 'Apni Marzi Ki Raqam Likhein',
+    sponsorThisTierBtn: 'Is Category Ko Sponsor Karein',
+
+    sponsorEyebrow: 'Official Sponsorship aur Taawun Form',
+    sponsorHeading: 'Hussaini Langar Ke Sponsor Banein',
+    sponsorSubtitleBeforeName: 'Maulai Growh Foundation ki dili khwahish ka saath dein aur dobara zinda karein',
+    sponsorSubtitleBetweenNameOccasion:
+      '— jise 2002 mein President Syed Yasir Hussain Gurdezi ne shuru kiya tha aur 2016 mein na-guzeer wajuhaat se ruk gaya tha —',
+    sponsorSubtitleBetweenOccasionVenue: 'ke mauqe par,',
+    sponsorSubtitleAfterVenue:
+      'par. Neeche form bharein aur foran apna official Reference Number, Digital Receipt aur Appreciation Certificate haasil karein.',
+    sponsorMobileRevivalNote:
+      '2002 mein Syed Yasir Hussain Gurdezi (President) ne shuru kiya aur 2016 mein na-guzeer wajuhaat se ruk gaya — ab Hussaini Langar ko dobara shuru karne mein Maulai Growh Foundation ka saath dein.',
+    targetAssuranceEyebrow: 'Donor Amanat aur Shaffafiyat Ki Guarantee',
+    targetAssuranceTitle: '₹15,00,000 Target Ki Guarantee — Aap Ka Hadiya Hamesha Mehfooz Hai',
+    targetAssuranceNotMet:
+      'Agar 10 Muharram (Youm-e-Ashura) tak ₹15,00,000 (15 Lakh Rupaye) jama nahi ho paate, to aap ka Hadiya kabhi zaya nahi hoga — aap ki marzi ke mutabiq ya to ise Maulai Growh Foundation ke kisi aur falahi kaam (Khidmat) mein lagaya jayega ya aap ko wapas (refund) kar diya jayega. Bas humse rabta kar ke apni pasand bata dein.',
+    targetAssuranceMet:
+      'Jaise hi ₹15,00,000 ka target pura hoga, aap ko Email ya WhatsApp par ittilaa de di jayegi, InshaAllah.',
+    sponsorStripOrganiser: 'Muntazim: Maulai Growh Foundation · Target ₹15,00,000',
+    lookupEyebrow: 'Official Sponsorship Reference Check Karein',
+    lookupHeading: 'Payment Verification Status Dekhein aur Receipt Dobara Download Karein',
+    lookupPlaceholder: 'Reference No. likhein (jaise MGF-HL-20260715-AB12CD)',
+    lookupChecking: 'Check ho raha hai...',
+    lookupButton: 'Reference Check Karein',
+    lookupErrorShort: 'Meherbani kar ke apna official reference number likhein (jaise MGF-HL-...).',
+    lookupErrorNotFound: 'Is reference number ka koi sponsorship record nahi mila.',
+    lookupErrorNetwork: 'Abhi reference status check nahi ho paa raha. Thodi der baad koshish karein.',
+    lookupCommitted: 'Wada Ki Gayi Raqam:',
+    lookupVerifiedReceived: 'Tasdeeq Shuda Jama:',
+    lookupMethod: 'Tareeqa:',
+    lookupDownloadReceipt: 'Receipt Download Karein',
+    lookupCertificate: 'Certificate',
+
+    wallEyebrow: 'Ijazat Ke Saath Sakhawat Ka Ehtiram',
+    wallHeading: 'Sponsor Recognition Wall',
+    wallSubtitle:
+      'Yahan sirf unhi sponsors ke naam dikhaye jaate hain jinhone khud iski ijazat di ho. Raqam sirf ijazat hone par dikhai jati hai, aur naam chhupane wale sponsors ki privacy ka pura khayal rakha jata hai.',
+    wallAllCategories: 'Sabhi Sponsorship Categories',
+    wallJoinBtn: 'Wall Mein Shamil Hon',
+    wallEmptyTitle: 'Bunyadi Sponsors Ka Intezar Hai',
+    wallEmptyBody:
+      'Maulai Growh Foundation kabhi bhi nakli sponsors ke naam nahi dikhata. Jaise hi sponsors apni registration kar ke public zikr ki ijazat denge, unke naam yahan adab ke saath dikhaye jayenge.',
+    wallEmptyBtn: 'Bunyadi Sponsor Banein',
+    wallSponsorSingular: 'Sponsor',
+    wallSponsorPlural: 'Sponsors',
+    wallVerifiedBadge: 'Verified',
+    wallContributionPrivate: 'Raqam Posheeda',
+
+    transEyebrow: 'Muqaddas Amanat aur Maali Shaffafiyat',
+    transHeading: 'Hussaini Langar — ₹15 Lakh Budget aur Fund Hisaab',
+    transSubtitle:
+      'Maulai Growh Foundation ke tehat Hussaini Langar mein 10,000 mehmanon ko khana khilane ka har kharch safayi, wazahat aur zimmedari ke saath tay kiya gaya hai.',
+    transEstBudget: 'Official Tay Shuda Budget',
+    transEstBudgetSub: '10 categories mein pura ₹15 Lakh',
+    transCollected: 'Kul Jama (Verified)',
+    transCollectedSubPrefix: 'Wada ki gayi raqam:',
+    transUtilised: 'Kul Kharch',
+    transUtilisedSub: 'Sabhi categories mein darj kharch',
+    transRemaining: 'Baqi Raqam',
+    transRemainingSub: 'Jama minus kharch',
+    transBreakdownTitle: '10 Official Budget Categories',
+    transLiveAudited: 'Official ₹15,00,000 Plan',
+    transColEstimated: 'Andazan Budget',
+    transColUtilised: 'Asal Kharch',
+    transAdminNote:
+      'Foundation ke majaz admins Admin Dashboard se budget aur asli kharch darj karte hain. ₹5,000 ya usse zyada ke verified paid donors ke liye live collection, kharch aur progress bars khud-ba-khud khul jaate hain.',
+    transContributeBtn: 'Bharose Ke Saath Taawun Karein',
+
+    contactEyebrow: 'Sponsor Coordination Desk',
+    contactHeading: 'Maulai Growh Foundation Se Rabta Karein',
+    contactSubtitle:
+      '₹15,00,000 Hussaini Langar muhim ke liye badi sponsorship, idara-jaati taawun, bank transfer ki tasdeeq ya kisi bhi official jaankari ke liye humare desk se seedhe rabta karein.',
+    contactPhoneTitle: 'Phone aur WhatsApp',
+    contactWhatsappLink: 'WhatsApp Par Message Karein',
+    contactEmailTitle: 'Official Email',
+    contactEmailNote: 'Corporate CSR, badi sponsorships aur receipt tasdeeq ke liye',
+    contactVenueTitle: 'Langar Ka Maqam',
+    contactOccasionPrefix: 'Mauqa:',
+    contactGeneralPageLink: 'Aam Contact Page Kholein',
+    contactPatronTitle: 'Bade Sponsors aur Idaron Ke Liye Khaas Rabta',
+    contactPatronBody:
+      'Main Langar Patrons (₹5,00,000) aur Grand Sponsors (₹2,00,000) Foundation Committee ke saath seedhi mulaqat ya baat-cheet ka waqt bhi tay kar sakte hain.',
+    contactRegisterBtn: 'Sponsorship Darj Karein',
+
+    form: {
+      sectionALabel: 'Section A',
+      sectionATitle: 'Sponsor Ki Jankari',
+      sectionBLabel: 'Section B',
+      sectionBTitle: 'Sponsorship Ki Tafseel',
+      sectionCLabel: 'Section C',
+      sectionCTitle: 'Payment Ki Jankari',
+      sectionDLabel: 'Section C',
+      sectionDTitle: 'Tasdeeq aur Ijazat',
+
+      fullNameLabel: 'Pura Naam / Idare Ka Naam',
+      fullNamePlaceholder: 'Apna, gharane ka ya idare ka naam likhein',
+      mobileLabel: 'Mobile Number',
+      mobilePlaceholder: '+91 98XXXXXXXX',
+      emailLabel: 'Email Address',
+      emailPlaceholder: 'name@organisation.org',
+      cityLabel: 'Shehar (City)',
+      cityPlaceholder: 'Jaise: Ajmer, Mumbai, Hyderabad',
+      countryLabel: 'Mulk (Country)',
+      countryPlaceholder: 'India',
+      addressLabel: 'Pura Pata',
+      addressPlaceholder: 'Gali/mohalla, state, pin code (bilkul posheeda rakha jayega)',
+
+      categoryLabel: 'Sponsorship Category',
+      categoryOptionalHint: '(Optional — apni marzi ki koi bhi raqam pesh kar sakte hain)',
+      amountLabel: 'Taawun Ki Raqam (INR)',
+      amountPlaceholder: '₹ mein raqam likhein',
+      contributionTypeLabel: 'Taawun Ki Qism',
+      specialMessageLabel: 'Khaas Paigham / Niyyat / Esal-e-Sawab Ke Naam',
+      specialMessagePlaceholder: 'Koi paigham, ghar walon ke liye dua ya marhoomeen ke naam likhein...',
+
+      paymentStatusLabel: 'Payment Status',
+      paymentMethodLabel: 'Payment Ka Tareeqa',
+      utrLabel: 'Transaction Reference Number / UTR',
+      utrOptionalLater: '(Agar baad mein dena ho to optional)',
+      utrPlaceholder: '12-digit UTR / Bank IMPS / RTGS / UPI reference likhein',
+      proofUploadLabel: 'Payment Proof Upload Karein',
+      proofUploadHint: '(Optional — PNG, JPG, WebP ya PDF, zyada se zyada 3 MB)',
+      proofDropzoneText: 'Payment screenshot ya transfer receipt chunein',
+      removeProofAria: 'Proof file hatayein',
+
+      declarationStrong: 'Sponsor Ka Iqrar:',
+      declarationText:
+        'Main tasdeeq karta/karti hoon ke upar di gayi tafseel bilkul sahi hai aur yeh taawun Maulai Growh Foundation ke Hussaini Langar ke liye apni khushi se pesh kiya ja raha hai.',
+      privacyStrong: 'Privacy aur Data Ijazat:',
+      privacyText:
+        'Main Maulai Growh Foundation ko tasdeeq, receipt banane aur hisaab ke liye apni tafseel mehfooz rakhne ki ijazat deta/deti hoon. Niji contact details kabhi public nahi ki jaati.',
+      recognitionWallHeading: 'Sponsor Recognition Wall Ki Ijazat',
+      consentRecognitionLabel: 'Meri sponsorship ko public Sponsor Recognition Wall par shamil karein',
+      consentAnonymousLabel: 'Mujhe Anonymous Sponsor ke taur par dikhayein (mera naam aur shehar chhupayein)',
+      consentShowAmountLabel:
+        'Meri category ke saath mere taawun ki raqam bhi public dikhayein',
+      submittingBtn: 'Sponsorship Darj Ho Rahi Hai...',
+      submitBtn: 'Official Sponsorship Submit Karein',
+
+      summaryEyebrow: 'Sponsorship Ka Khulasa',
+      summaryCommitted: 'Taawun Ki Raqam',
+      summaryOccasion: 'Mauqa',
+      summaryVenue: 'Maqam',
+      summaryLocation: 'Pata',
+      summaryAuditNote:
+        'Live fundraising total mein shamil hone se pehle har taawun ki tasdeeq Foundation ke official bank records se ki jati hai.',
+      upiCardTitle: 'Official UPI aur QR',
+      upiQrAlt: 'Official Hussaini Langar UPI QR',
+      upiIdLabel: 'UPI ID',
+      copiedText: 'Copy Ho Gaya',
+      copyText: 'Copy',
+      upiUnconfiguredTitle: 'Official UPI ID — Foundation Configuration Baqi',
+      upiUnconfiguredBodyBeforeCode:
+        'Jaise hi Maulai Growh Foundation server settings mein official Hussaini Langar UPI ID add karega (',
+      upiUnconfiguredBodyAfterCode:
+        '), verified UPI ID aur QR code yahan khud-ba-khud chalu ho jayega.',
+      bankCardTitle: 'Bank Transfer (NEFT / RTGS)',
+      bankHolder: 'Account Holder',
+      bankName: 'Bank Ka Naam',
+      bankAccountNumber: 'Account Number',
+      bankIfsc: 'IFSC Code',
+      bankBranch: 'Branch',
+      bankUnconfiguredTitle: 'Official Bank Details — Abhi Update Ho Rahi Hain',
+      bankUnconfiguredBodyBeforeStatus:
+        'Maulai Growh Foundation ki taraf se bank details update hote hi yahan dikh jayengi. Aap abhi bhi apna wada is status ke saath darj kar sakte hain:',
+      bankUnconfiguredBodyAfterStatus: '.',
+      gatewayLabel: 'Online Payment Gateway:',
+      gatewayActive: 'Chalu hai aur foran tasdeeq ke liye tayyar hai.',
+      gatewayPending:
+        'Direct UPI QR, Bank Transfer aur Ajmer Sharif Office mein Offline Cash abhi chalu hain.',
+      securityFooterNote:
+        'Sabhi sponsor records server-side jaanch ke saath mehfooz hain aur Foundation ke majaz admins unki nigrani karte hain.',
+
+      ackEyebrow: 'Official Registration Darj Ho Gayi · Tasdeeq Baqi',
+      ackGreetingPrefix: 'JazakAllah Khair,',
+      ackBody:
+        'Hussaini Langar ke liye aap ki sponsorship registration Maulai Growh Foundation mein mehfooz ho gayi hai. Bank/UPI record se tasdeeq hote hi aap ki raqam ₹15,00,000 ke live tracker mein shamil ho jayegi.',
+      ackRefNumber: 'Official Reference Number',
+      ackCommitted: 'Wada Ki Gayi Raqam',
+      ackCategory: 'Sponsorship Category',
+      ackDeclaredStatus: 'Bataya Gaya Payment Status',
+      ackPaymentMethod: 'Payment Ka Tareeqa',
+      ackUtr: 'Transaction / UTR Ref',
+      ackVerificationStatus: 'Verification Status',
+      ackVerificationPendingValue: 'Foundation Ki Tasdeeq Baqi Hai',
+      ackDownloadReceipt: 'Official Receipt Download Karein',
+      ackDownloadCertificate: 'Appreciation Certificate Download Karein',
+      ackRegisterAnother: 'Ek Aur Sponsorship Darj Karein',
+
+      errName: 'Meherbani kar ke apna Pura Naam ya Idare ka naam likhein.',
+      errMobile: 'Meherbani kar ke sahi mobile number likhein (7–15 digits).',
+      errEmail: 'Meherbani kar ke sahi email address likhein ya khali chhor dein.',
+      errCity: 'Meherbani kar ke apne shehar ka naam likhein.',
+      errCountry: 'Meherbani kar ke apne mulk ka naam likhein.',
+      errAmount: 'Meherbani kar ke sahi raqam likhein (kam se kam ₹1).',
+      errUtr: 'Ada ki gayi raqam ke liye Transaction Reference / UTR number likhna zaroori hai.',
+      errDeclaration: 'Meherbani kar ke sponsorship iqrar par tik lagayein.',
+      errPrivacy: 'Meherbani kar ke privacy aur data ijazat qabool karein.',
+      errFormReview: 'Submit karne se pehle nishan lage hue khanon ko check karein.',
+      errProofType: 'Meherbani kar ke PNG, JPG, WebP photo ya PDF file upload karein.',
+      errProofSize: 'File ka size 3 MB se zyada nahi hona chahiye.',
+      errServerUnavailable:
+        'Abhi server se rabta nahi ho paa raha. Thodi der baad dobara koshish karein.',
+      errSubmitFailed: 'Registration submit nahi ho saki. Meherbani kar ke dobara koshish karein.',
+      errNetwork: 'Network ki dikkat aa gayi. Meherbani kar ke dobara koshish karein.',
+    },
+
+    categories: {
+      main_patron: {
+        title: 'Main Langar Patron',
+        displayAmount: '₹5,00,000',
+        tierLabel: 'Sabse Badi Sarparasti',
+        description:
+          'Bade paimane par Hussaini Langar ke kitchen aur bunyadi khana khilane ke intezam ki sarparasti.',
+        acknowledgement:
+          'Official Foundation Seal Certificate, Verified Receipt aur Audited Kharch Report',
+      },
+      grand_sponsor: {
+        title: 'Grand Sponsor',
+        displayAmount: '₹2,00,000',
+        tierLabel: 'Bunyadi Satoon Sponsorship',
+        description:
+          'Kai dauron ke Langar ki tayyari, umda anaj ki kharidari aur ba-izzat khidmat ke intezam ka taawun.',
+        acknowledgement:
+          'Official Digital Appreciation Certificate, Verified Receipt aur Kharch Khulasa',
+      },
+      associate_sponsor: {
+        title: 'Associate Sponsor',
+        displayAmount: '₹1,00,000',
+        tierLabel: 'Aham Samaji Saathi',
+        description:
+          'Hazaron mehmanon aur zaireen ke liye seedhe ration aur deg pakayi ke intezam mein taawun.',
+        acknowledgement:
+          'Official Appreciation Certificate aur Verified Donation Receipt',
+      },
+      supporting_sponsor: {
+        title: 'Supporting Sponsor',
+        displayAmount: '₹50,000',
+        tierLabel: 'Khaas Madadgaar',
+        description:
+          'Zaroori saaman, khaalis pakayi ki cheezein aur Langar counters par saaf-suthri taqseem ka taawun.',
+        acknowledgement:
+          'Official Digital Appreciation Certificate aur Verified Donation Receipt',
+      },
+      food_seva_sponsor: {
+        title: 'Food Seva Sponsor',
+        displayAmount: '₹25,000',
+        tierLabel: 'Niyaz aur Khane Ki Sponsorship',
+        description:
+          'Imam Hussain (AS) ki paak yaad mein ration aur taaza tayyar khane ki sponsorship.',
+        acknowledgement:
+          'Official Digital Receipt aur Appreciation Certificate',
+      },
+      langar_contributor: {
+        title: 'Langar Contributor',
+        displayAmount: '₹11,000',
+        tierLabel: 'Samaji Taawun',
+        description:
+          'Hussaini Langar ke ration aur peene ke paani ki khidmat mein khandani ya zati taawun.',
+        acknowledgement: 'Official Digital Receipt aur Appreciation Certificate',
+      },
+      individual_contributor: {
+        title: 'Individual Contributor',
+        displayAmount: '₹5,000',
+        tierLabel: 'Mubarak Peshkash',
+        description:
+          'Har khuloos bhari peshkash mehman-nawazi aur insani khidmat ke is dastarkhwan ka hissa banti hai.',
+        acknowledgement: 'Official Digital Receipt aur Appreciation Certificate',
+      },
+      special: {
+        title: 'Special Contribution',
+        displayAmount: 'Koi Bhi Raqam (₹1+)',
+        tierLabel: 'Apni Marzi Ka Taawun',
+        description:
+          'Apni haisiyat aur niyyat ke mutabiq ₹1 se lekar koi bhi raqam pesh karein — koi category zaroori nahi.',
+        acknowledgement:
+          'Official Contribution Receipt aur Appreciation Certificate',
+      },
+    },
+
+    budgetCategories: {
+      nahari_food_procurement: {
+        label: 'Nahari aur Khane Ka Saaman',
+        description:
+          '10,000 mehmanon ke liye 30 deg Nahari ka umda saaman, masale, ghee aur zaroori ration.',
+      },
+      deg_kitchen_arrangements: {
+        label: 'Deg aur Kitchen Ka Intezam',
+        description:
+          '30 badi degein, mahir bawarchi, indhan, pakayi ka setup aur Langar par pura kitchen intezam.',
+      },
+      tandoor_tandoori_roti: {
+        label: 'Tandoor aur Tandoori Roti',
+        description:
+          'Langar ki jagah par hi tandoor ka intezam, aata, indhan aur lagataar taaza Tandoori Roti ki tayyari.',
+      },
+      plates_katoriyan_dastarkhawan: {
+        label: 'Plates, Katoriyan aur Dastarkhwan',
+        description:
+          '10,000 mehmanon ke baith kar ba-izzat khane ke liye dastarkhwan, plates aur katoriyan.',
+      },
+      bisleri_cold_drinks_tissues: {
+        label: 'Bisleri, Cold Drinks aur Tissues',
+        description:
+          'Hussaini Langar ke saath thande Bisleri paani ki bottles, cold drinks aur tissue packs.',
+      },
+      tent_lighting_electricity: {
+        label: 'Tent, Lighting aur Bijli',
+        description:
+          'Sayedaar tent, baithne ka intezam, roshni aur bina ruke bijli / generator ki sahulat.',
+      },
+      serving_staff_20: {
+        label: 'Khidmatgaar Staff – 50 Afraad',
+        description:
+          'Dastarkhwan lagane aur adab ke saath plates-katoriyon mein Langar pesh karne ke liye 50 afraad ka staff.',
+      },
+      transport_security_safai: {
+        label: 'Transport, Security aur Safayi',
+        description:
+          'Saaman laane-le jaane, maqam ki security aur taqreeb ke dauran lagataar safayi ka intezam.',
+      },
+      printing_signage: {
+        label: 'Banners, Printing aur Boards',
+        description:
+          'Langar ke banners, rasta batane wale boards aur mehmanon ki sahulat ke liye maloomati signage.',
+      },
+      emergency_contingency_reserve: {
+        label: 'Emergency Reserve Fund',
+        description:
+          'Sirf Langar ke dauran achanak pesh aane wale asli emergency kharchon ke liye mehfooz raqam.',
+      },
+    },
+
+    contributionTypes: {
+      'Full Sponsorship': 'Puri Sponsorship',
+      'Partial Contribution': 'Hissa / Juzwi Taawun',
+      'Pledge & Transfer Later': 'Wada (Baad Mein Payment)',
+      'Esal-e-Sawab / Memorial Offering': 'Esal-e-Sawab / Marhoomeen Ki Yaad Mein',
+      'Institutional / Corporate Support': 'Idara-Jaati / Corporate Taawun',
+    },
+
+    paymentStatuses: {
+      Paid: 'Ada Ho Chuka (Paid)',
+      'Partially Paid': 'Kuch Hissa Ada (Partially Paid)',
+      Pending: 'Baqi / Wada (Pending)',
+    },
+
+    paymentMethods: {
+      UPI: 'UPI',
+      'Bank Transfer': 'Bank Transfer (NEFT / RTGS / IMPS)',
+      'Online Gateway': 'Online Payment Gateway',
+      'Offline Cash': 'Ajmer Office Mein Cash',
+      Other: 'Koi Aur / Office Se Rabta',
+    },
+
+    verificationStatuses: {
+      VERIFIED: 'Verified (Tasdeeq Shuda)',
+      PARTIAL: 'Juzwi Tasdeeq Shuda',
+      PENDING: 'Tasdeeq Baqi Hai',
+      REJECTED: 'Radd (Rejected)',
+    },
+  },
 };

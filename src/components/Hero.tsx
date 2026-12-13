@@ -9,12 +9,13 @@ export function Hero() {
   const btnAbout = {
     en: "About Us",
     ur: "ہمارے بارے میں",
-    hi: "हमारे बारे में"
+    hi: "हमारे बारे में",
+    ro: "Humare Baare Mein"
   }[language];
   const navigate = useNavigate();
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-brand-dark">
+    <section className="relative min-h-[min(100svh,940px)] lg:min-h-screen flex items-center justify-center overflow-hidden bg-brand-dark">
       {/* Background with texture & red hue */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-b from-brand-crimson-dark/20 via-brand-dark to-brand-black opacity-80" />
@@ -22,7 +23,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand-crimson/10 via-transparent to-transparent opacity-60" />
       </div>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 flex flex-col items-center text-center pt-[90px] md:pt-[95px] pb-4">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center pt-[76px] sm:pt-[84px] md:pt-[92px] pb-10 sm:pb-12">
         
         {/* Artistic Calligraphy Placeholder (using text with Arabic font) */}
         <motion.div
@@ -31,7 +32,7 @@ export function Hero() {
           transition={{ duration: 1.5, ease: "easeOut" }}
           className="mb-0 flex flex-col items-center relative w-full pt-0 z-20"
         >
-          <div className="w-full max-w-[1000px] lg:max-w-[1600px] h-[220px] sm:h-[300px] md:h-[450px] lg:h-[600px] relative flex justify-center items-center">
+          <div className="w-full max-w-[1000px] lg:max-w-[1600px] h-[clamp(160px,24svh,240px)] sm:h-[clamp(190px,30svh,320px)] md:h-[clamp(200px,34svh,420px)] lg:h-[600px] relative flex justify-center items-center">
             {/* Godly Glow Behind */}
             <div className="absolute w-[60%] h-[60%] bg-brand-gold/30 blur-[120px] rounded-full mix-blend-screen pointer-events-none"></div>
             <div className="absolute w-[40%] h-[40%] bg-[#ffd700]/20 blur-[80px] rounded-full mix-blend-screen pointer-events-none"></div>
@@ -57,13 +58,13 @@ export function Hero() {
           initial={{ opacity: 0, y: 30, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.5, delay: 0.3, ease: "easeOut" }}
-          className="relative w-full max-w-6xl mx-auto flex flex-col items-center mb-8 md:mb-14 mt-4"
+          className="relative w-full max-w-6xl mx-auto flex flex-col items-center mb-6 sm:mb-8 md:mb-12 mt-2 sm:mt-4"
         >
           {/* Majestic Glow Background */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand-gold/15 via-brand-gold/5 to-transparent blur-3xl pointer-events-none rounded-full transform scale-150"></div>
           
           {/* Intricate Top Divider */}
-          <div className="w-full flex items-center justify-center gap-2 sm:gap-4 mb-4 sm:mb-8 opacity-90 relative z-10">
+          <div className="w-full flex items-center justify-center gap-2 sm:gap-4 mb-3 sm:mb-6 lg:mb-8 opacity-90 relative z-10">
             <div className="h-[1px] w-1/4 sm:w-1/3 bg-gradient-to-r from-transparent via-brand-gold/40 to-brand-gold" />
             <div className="w-2 h-2 rotate-45 bg-brand-gold border border-[#ffdf80] shadow-[0_0_15px_rgba(212,175,55,1)]" />
             <div className="w-1.5 h-1.5 rounded-full bg-brand-gold/60" />
@@ -72,18 +73,18 @@ export function Hero() {
           </div>
 
           {/* Grand Text Container */}
-          <div className="relative px-2 sm:px-10 py-6">
-            <h1 style={{ textShadow: "0 4px 20px rgba(0,0,0,0.8), 0 0 30px rgba(212,175,55,0.6), 0 0 10px rgba(255,255,255,0.3)", ...(language === 'ur' ? { fontFamily: 'Courier New' } : (language === 'en' ? { fontFamily: 'Cinzel', fontWeight: 'bold' } : (language === 'hi' ? {} : {}))) }} className={`relative z-10 ${language === 'hi' ? 'font-ams-kashi' : t.fontClassSerif} text-center uppercase text-[#ffdf80] text-[24px] min-[320px]:text-[28px] min-[380px]:text-[32px] sm:text-[45px] md:text-[55px] lg:text-[75px] xl:text-[90px] tracking-[0.1em] sm:tracking-[0.15em] leading-[1.1] flex flex-col justify-center items-center gap-y-1 sm:gap-y-2 md:gap-y-4 w-full font-black`}
+          <div className="relative w-full max-w-full px-1 sm:px-4 md:px-6 lg:px-10 py-3 sm:py-5 lg:py-6">
+            <h1 style={{ textShadow: "0 4px 20px rgba(0,0,0,0.8), 0 0 30px rgba(212,175,55,0.6), 0 0 10px rgba(255,255,255,0.3)", ...(language === 'ur' ? { fontFamily: 'Courier New' } : (language === 'en' || language === 'ro' ? { fontFamily: 'Cinzel', fontWeight: 'bold' } : (language === 'hi' ? {} : {}))) }} className={`relative z-10 ${language === 'hi' ? 'font-ams-kashi' : t.fontClassSerif} text-center uppercase text-[#ffdf80] text-[clamp(22px,6.3vw,62px)] lg:text-[75px] xl:text-[90px] tracking-[0.06em] min-[420px]:tracking-[0.09em] min-[768px]:tracking-[0.13em] lg:tracking-[0.15em] leading-[1.12] flex flex-col justify-center items-center gap-y-1 sm:gap-y-2 md:gap-y-3 lg:gap-y-4 w-full max-w-full font-black`}
                 
             >
-              <div className="flex flex-nowrap whitespace-nowrap justify-center items-center gap-x-2 sm:gap-x-3 md:gap-x-5">
+              <div className="flex flex-nowrap whitespace-nowrap justify-center items-center gap-x-2 sm:gap-x-3 md:gap-x-4 lg:gap-x-5 max-w-full">
                 {t.heroHeading.split(' ').slice(0, -1).map((word, idx) => (
                   <span key={idx} className="inline-block relative">
                     {word}
                   </span>
                 ))}
               </div>
-              <div className="flex justify-center items-center flex-nowrap whitespace-nowrap">
+              <div className="flex justify-center items-center flex-nowrap whitespace-nowrap max-w-full">
                 <span className="inline-block relative">
                   {t.heroHeading.split(' ').slice(-1)[0]}
                 </span>
@@ -161,9 +162,9 @@ export function Hero() {
               />
             </div>
 
-            <p style={language === 'ur' ? { fontStyle: "normal", fontWeight: "bold", fontFamily: "Noto Nastaliq Urdu" } : {}} className={`${language === 'en' ? 'text-[11px] sm:text-[13px] md:text-[21px] lg:text-[27px]' : 'text-[11px] min-[360px]:text-[13px] min-[400px]:text-[15px] sm:text-[21px] md:text-[25px]'} text-[#fdf8e7] ${t.fontClassSans} italic tracking-normal sm:tracking-[0.06em] leading-[1.8] sm:leading-[1.9] md:leading-[2.2] font-light drop-shadow-xl whitespace-normal`}>
+            <p style={language === 'ur' ? { fontStyle: "normal", fontWeight: "bold", fontFamily: "Noto Nastaliq Urdu" } : {}} className={`${language === 'en' || language === 'ro' ? 'text-[11px] sm:text-[13px] md:text-[21px] lg:text-[27px]' : 'text-[11px] min-[360px]:text-[13px] min-[400px]:text-[15px] sm:text-[21px] md:text-[25px]'} text-[#fdf8e7] ${t.fontClassSans} italic tracking-normal sm:tracking-[0.06em] leading-[1.8] sm:leading-[1.9] md:leading-[2.2] font-light drop-shadow-xl whitespace-normal`}>
               <span className="text-brand-gold/60 font-serif text-xl sm:text-3xl md:text-4xl leading-none pr-0.5 sm:pr-1">"</span>
-              {t.heroWelcome}
+              {t.heroWelcome.replace(/^["“”]+|["“”]+$/g, "")}
               <span className="text-brand-gold/60 font-serif text-xl sm:text-3xl md:text-4xl leading-none pl-0.5 sm:pl-1">"</span>
             </p>
             
@@ -173,7 +174,7 @@ export function Hero() {
                 <div className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-brand-gold/80" />
                 <div className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-brand-gold/40" />
               </div>
-              <p style={language === 'ur' ? { fontSize: "20px" } : {}} className={`${language === 'en' ? 'text-[9px] sm:text-[10px] md:text-[14px] lg:text-[16px]' : 'text-[10px] sm:text-[14px] md:text-[15px]'} text-brand-gold ${t.fontClassSans} tracking-[0.25em] sm:tracking-[0.5em] uppercase font-bold drop-shadow-[0_2px_10px_rgba(212,175,55,0.5)]`}>
+              <p style={language === 'ur' ? { fontSize: "20px" } : {}} className={`${language === 'en' || language === 'ro' ? 'text-[9px] sm:text-[10px] md:text-[14px] lg:text-[16px]' : 'text-[10px] sm:text-[14px] md:text-[15px]'} text-brand-gold ${t.fontClassSans} tracking-[0.25em] sm:tracking-[0.5em] uppercase font-bold drop-shadow-[0_2px_10px_rgba(212,175,55,0.5)]`}>
                 {t.heroAuthor}
               </p>
             </div>

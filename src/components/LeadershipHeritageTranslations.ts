@@ -46,5 +46,21 @@ export const leadershipTranslations = {
     l4Title: "महासचिव",
     l4Name: "सैयद अली दुजाना गुरदेज़ी",
     l4Desc: "सैयद अली दुजाना गुरदेज़ी मौलाई ग्रोह फाउंडेशन के महासचिव के रूप में कार्य करते हैं और एक खादिम-ए-ख्वाजा तथा गद्दी नशीन के रूप में समर्पण, ईमानदारी और जिम्मेदारी के साथ परिवार की महान आध्यात्मिक परंपरा को आगे बढ़ा रहे हैं। धार्मिक, सामाजिक और कल्याणकारी पहलों के माध्यम से, वह मानवता की सेवा करने, अजमेर शरीफ की पवित्र विरासत को संरक्षित रखने और एकता, करुणा तथा अहल-ए-बैत (अ.स.) के प्रति प्रेम का संदेश फैलाने के लिए प्रतिबद्ध हैं। उनके प्रयास फाउंडेशन के मिशन को मजबूत बनाने और पवित्र परंपराओं को कायम रखने में महत्वपूर्ण भूमिका निभाते हैं।"
+  },
+  ro: {
+    title: "Qiyadat",
+    subtitle: "Khidmat, Roohani Rahnumai aur Ahlul Bayt (AS) Se Aqeedat Ki Azeem Virasat",
+    l1Title: "BANI (FOUNDER)",
+    l1Name: "Syed Abdul Gani Gurdezi",
+    l1Desc: "Syed Abdul Gani Gurdezi ek muazziz roohani shakhsiyat, Khadim-e-Khawaja aur Gaddi Nasheen hain jinki baseerat, hikmat aur khuloos ne is nek virasat ki bunyad rakhi. Aapki zindagi insaniyat ki khidmat, Ajmer Sharif ki muqaddas virasat ke adab aur Ahlul Bayt (AS) ki taaleemat ke farogh ke liye waqf hai. Aapki rahnumai mein imaan, hamdardi aur samaji khidmat is mission ki bunyad bani.",
+    l2Title: "SADR (PRESIDENT)",
+    l2Name: "Syed Yasir Hussain Gurdezi",
+    l2Desc: "Syed Yasir Hussain Gurdezi Maulai Growh Foundation ke President ki haisiyat se khidmat anjam de rahe hain aur Khadim-e-Khawaja aur Gaddi Nasheen ke taur par khandani riwayat ko poore khuloos aur zimmedari se aage badha rahe hain. Mazhabi, samaji aur falahi kaamon ke zariye aap Ajmer Sharif ki roohani virasat, ittehad aur Ahlul Bayt (AS) ki mohabbat ka paigham aam kar rahe hain.",
+    l3Title: "SARPARAST-E-AALA (CHIEF PATRON)",
+    l3Name: "Syed Gous Gaznavi Gurdezi",
+    l3Desc: "Syed Gous Gaznavi Gurdezi Maulai Growh Foundation ke Chief Patron hain. Ek Khadim-e-Khawaja aur Gaddi Nasheen hone ke naate aap roohani khidmat, falahi kaamon aur Ahlul Bayt (AS) ki aqeedat ki virasat ko aage badhane ke liye koshaan hain. Aapka maqsad zarooratmand logon ki madad, Islami qadron ki hifazat aur aane wali naslon tak Ajmer Sharif ki paak nisbat ko pahunchana hai.",
+    l4Title: "GENERAL SECRETARY",
+    l4Name: "Syed Ali Dujana Gurdezi",
+    l4Desc: "Syed Ali Dujana Gurdezi Maulai Growh Foundation ke General Secretary ke taur par apni zimmedariyan nibhane ke saath-saath Khadim-e-Khawaja aur Gaddi Nasheen ki khandani riwayat ko poore khuloos aur lagan se aage badha rahe hain. Aapki koshishein foundation ke falahi maqsad ko mazboot banane aur muqaddas riwayaat ko zinda rakhne mein aham kirdar ada karti hain."
   }
 };

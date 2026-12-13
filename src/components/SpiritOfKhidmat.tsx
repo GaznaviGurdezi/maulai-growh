@@ -86,18 +86,45 @@ const translations = {
     langarPortalBtn: "हुसैनी लंगर सेवा पंजीकरण",
     degPortalBtn: "पवित्र देग नियाज़ पंजीकरण",
     cta: "हमारा मिशन खोजें"
+  },
+  ro: {
+    foundation: "Maulai Growh Foundation",
+    subTitle: "Insaniyat Ki Khidmat",
+    titleStart: "Jazba-e-",
+    titleHighlight: "Khidmat",
+    intro: "Naslon se, Khidmat (beswarth seva) ka jazba Dargah Hazrat Khwaja Moinuddin Hasan Chishti (A.S.), Ajmer Sharif mein humare khandan ki muqaddas zimmedari ka markaz raha hai. Ahlul Bayt (A.S.) ki abadi taleemat aur Khwaja Garib Nawaz (A.S.) ki azeem virasat se mutasir ho kar, hum is riwayat ko falahi kaamon ke zariye aage badha rahe hain jo izzat, hamdardi aur aqeedat ke saath hazaron logon ki khidmat karte hain.",
+    
+    f1TitleStart: "Barkatein",
+    f1TitleHighlight: "Hussaini Langar Ki",
+    f1p1: "Har saal 8, 9 aur 10 Muharram ke muqaddas dinon mein, Hussaini Langar ne Dargah Hazrat Khwaja Moinuddin Hasan Chishti (A.S.), Ajmer Sharif mein 10,000 se zyada mardon aur auraton ka isteqbal aur khidmat ki.",
+    f1p2: "Ek hi waqt mein taqreeban 3,000 zaireen ke baithne ke intezam ke saath, yeh Langar apni qism ke sabse bade samaji dastarkhwanon mein se ek ban gaya. 50 se zyada khidmatgaar volunteers ki aqeedat se tayyar is Langar mein riwayati Nahari hoti thi, jise 30 badi Degon mein dheemi aanch par pakaya jata tha aur maqam par hi banne wali garam taaza Tandoori Rotiyon ke saath pesh kiya jata tha.",
+    f1p3: "Har khana sakhawat, mehman-nawazi aur bagair kisi farq ke insaniyat ki khidmat ki muqaddas qadron ki misaal tha.",
+    
+    f2TitleStart: "Tareekhi",
+    f2TitleHighlight: "Shahi Degein",
+    f2p1: "Tareekhi Bari Deg (Shahi Deg) aur Chhoti Deg Dargah Sharif mein sakhawat aur aqeedat ki sabse moazziz nishaniyon mein se hain.",
+    f2p2: "Bari Deg (Shahi Deg), jiska ghera taqreeban 37 feet hai, duniya ki sabse badi degon mein shumar hoti hai aur ismein ek baar mein taqreeban 4,800 kilo Zafrani Meethe Chawal (Niyaz) tayyar kiye ja sakte hain. Chhoti Deg, jiska ghera taqreeban 22 feet hai, usmein taqreeban 2,400 kilo wahi muqaddas Meethe Chawal tayyar hote hain.",
+    f2p3: "Jin aqeedatmandon ki duaein aur mannatein puri hoti hain, woh aksar Khwaja Garib Nawaz (A.S.) ka shukrana ada karne ke liye Deg pesh karte hain. Yeh mubarak Niyaz umda chawal, cheeni, khaalis desi ghee, zafran aur dry fruits se tayyar ki jati hai aur phir hazaron zaireen mein Tabarruk ke taur par taqseem ki jati hai.",
+    
+    langarImg1Title: "Hussaini Langar",
+    langarImg2Title: "Khidmat-e-Khalq",
+    degImg1Title: "Bari Deg (Shahi Deg)",
+    degImg2Title: "Chhoti Deg",
+    langarPortalBtn: "Hussaini Langar Portal",
+    degPortalBtn: "Shahi Deg Booking Portal",
+    cta: "Humara Mission Jaanein"
   }
 };
 
 export function SpiritOfKhidmat() {
   const { t, language } = useLanguage();
-  const content = translations[language as keyof typeof translations];
+  const content = translations[language as keyof typeof translations] || translations.en;
 
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
   const langarImages = [
     { src: "https://www.chishtiyasufifoundation.com/assets/img/team/langar1.jpg", alt: content.langarImg1Title, title: content.langarImg1Title },
-    { src: "/langar-fatimiyyah.png", alt: content.langarImg2Title, title: content.langarImg2Title },
+    { src: "/langar-fatimiyyah.jpg", alt: content.langarImg2Title, title: content.langarImg2Title },
   ];
 
   const degImages = [
@@ -172,7 +199,7 @@ export function SpiritOfKhidmat() {
               <span className="w-1.5 h-1.5 rotate-45 bg-[#d4af37]"></span>
           </div>
           
-          <h2 className={` ${t.fontClassSerif} ${language === 'en' ? 'text-[24px] sm:text-[30px] md:text-5xl' : 'text-[40px] md:text-5xl'} lg:text-[64px] text-white leading-tight mb-8 ${language === 'ur' ? 'md:text-6xl lg:text-[75px]' : ''} ${language === 'hi' ? 'md:text-6xl lg:text-[70px]' : ''}`}>
+          <h2 className={` ${t.fontClassSerif} ${language === 'en' || language === 'ro' ? 'text-[24px] sm:text-[30px] md:text-5xl' : 'text-[40px] md:text-5xl'} lg:text-[64px] text-white leading-tight mb-8 ${language === 'ur' ? 'md:text-6xl lg:text-[75px]' : ''} ${language === 'hi' ? 'md:text-6xl lg:text-[70px]' : ''}`}>
             {content.titleStart} <span className="text-[#d4af37] italic">{content.titleHighlight}</span>
           </h2>
           
@@ -183,7 +210,7 @@ export function SpiritOfKhidmat() {
               <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-[#d4af37]/40 rounded-bl-xl"></div>
               <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-[#d4af37]/40 rounded-br-xl"></div>
               
-              <p className={`text-gray-300 font-light ${language === 'en' ? 'text-[12px] sm:text-[13px] md:text-[16px]' : 'text-[16px] lg:text-[18px]'} leading-[1.8] sm:leading-[2] text-justify md:text-center ${t.fontClassSans} ${language === 'ur' ? 'md:text-[24px] md:leading-[1.9]' : ''} ${language === 'hi' ? 'md:text-[22px] md:leading-[1.9]' : ''}`}>
+              <p className={`text-gray-300 font-light ${language === 'en' || language === 'ro' ? 'text-[12px] sm:text-[13px] md:text-[16px]' : 'text-[16px] lg:text-[18px]'} leading-[1.8] sm:leading-[2] text-justify md:text-center ${t.fontClassSans} ${language === 'ur' ? 'md:text-[24px] md:leading-[1.9]' : ''} ${language === 'hi' ? 'md:text-[22px] md:leading-[1.9]' : ''}`}>
                 {content.intro}
               </p>
           </div>
@@ -201,13 +228,13 @@ export function SpiritOfKhidmat() {
             <div className="w-12 h-12 border border-[#d4af37]/30 rounded-full flex items-center justify-center mb-6 bg-[#d4af37]/5 text-[#d4af37]">
                 <span className="text-xl font-serif italic">01</span>
             </div>
-            <h3 className={` ${t.fontClassSerif} ${language === 'en' ? 'text-[18px] sm:text-[22px] md:text-[28px]' : 'text-[28px] md:text-[34px]'} lg:text-[36px] text-white mb-6 leading-snug ${language === 'ur' ? 'lg:text-[45px] leading-relaxed' : ''} ${language === 'hi' ? 'lg:text-[40px] leading-relaxed' : ''}`}>
+            <h3 className={` ${t.fontClassSerif} ${language === 'en' || language === 'ro' ? 'text-[18px] sm:text-[22px] md:text-[28px]' : 'text-[28px] md:text-[34px]'} lg:text-[36px] text-white mb-6 leading-snug ${language === 'ur' ? 'lg:text-[45px] leading-relaxed' : ''} ${language === 'hi' ? 'lg:text-[40px] leading-relaxed' : ''}`}>
               {content.f1TitleStart} <br className="hidden lg:block"/>
               <span className="text-[#d4af37]">{content.f1TitleHighlight}</span>
             </h3>
             <div className="w-12 h-[1px] bg-[#991b1b] mb-6"></div>
             
-            <div className={`space-y-6 text-gray-300 font-light ${language === 'en' ? 'text-[12px] sm:text-[13px] md:text-[16px]' : 'text-[16px] md:text-[17px] lg:text-[18px]'} leading-[1.8] sm:leading-[1.9] text-justify ${t.fontClassSans} ${language === 'ur' ? 'md:text-[24px] md:leading-[1.9]' : ''} ${language === 'hi' ? 'md:text-[22px] md:leading-[1.9]' : ''}`}>
+            <div className={`space-y-6 text-gray-300 font-light ${language === 'en' || language === 'ro' ? 'text-[12px] sm:text-[13px] md:text-[16px]' : 'text-[16px] md:text-[17px] lg:text-[18px]'} leading-[1.8] sm:leading-[1.9] text-justify ${t.fontClassSans} ${language === 'ur' ? 'md:text-[24px] md:leading-[1.9]' : ''} ${language === 'hi' ? 'md:text-[22px] md:leading-[1.9]' : ''}`}>
                 <p>
                 {content.f1p1}
                 </p>
@@ -268,13 +295,13 @@ export function SpiritOfKhidmat() {
             <div className="w-12 h-12 border border-[#d4af37]/30 rounded-full flex items-center justify-center mb-6 bg-[#d4af37]/5 text-[#d4af37]">
                 <span className="text-xl font-serif italic">02</span>
             </div>
-            <h3 className={` ${t.fontClassSerif} ${language === 'en' ? 'text-[18px] sm:text-[22px] md:text-[28px]' : 'text-[28px] md:text-[34px]'} lg:text-[36px] text-white mb-6 leading-snug ${language === 'ur' ? 'lg:text-[45px] leading-relaxed' : ''} ${language === 'hi' ? 'lg:text-[40px] leading-relaxed' : ''}`}>
+            <h3 className={` ${t.fontClassSerif} ${language === 'en' || language === 'ro' ? 'text-[18px] sm:text-[22px] md:text-[28px]' : 'text-[28px] md:text-[34px]'} lg:text-[36px] text-white mb-6 leading-snug ${language === 'ur' ? 'lg:text-[45px] leading-relaxed' : ''} ${language === 'hi' ? 'lg:text-[40px] leading-relaxed' : ''}`}>
               {content.f2TitleStart} <br className="hidden lg:block"/>
               <span className="text-[#d4af37]">{content.f2TitleHighlight}</span>
             </h3>
             <div className="w-12 h-[1px] bg-[#991b1b] mb-6"></div>
             
-            <div className={`space-y-6 text-gray-300 font-light ${language === 'en' ? 'text-[12px] sm:text-[13px] md:text-[16px]' : 'text-[16px] md:text-[17px]'} lg:text-[18px] leading-[1.8] sm:leading-[1.9] text-justify ${t.fontClassSans} ${language === 'ur' ? 'md:text-[24px] md:leading-[1.9]' : ''} ${language === 'hi' ? 'md:text-[22px] md:leading-[1.9]' : ''}`}>
+            <div className={`space-y-6 text-gray-300 font-light ${language === 'en' || language === 'ro' ? 'text-[12px] sm:text-[13px] md:text-[16px]' : 'text-[16px] md:text-[17px]'} lg:text-[18px] leading-[1.8] sm:leading-[1.9] text-justify ${t.fontClassSans} ${language === 'ur' ? 'md:text-[24px] md:leading-[1.9]' : ''} ${language === 'hi' ? 'md:text-[22px] md:leading-[1.9]' : ''}`}>
                 <p>
                 {content.f2p1}
                 </p>

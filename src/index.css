@@ -41,14 +41,7 @@
   font-style: normal;
 }
 
-@font-face {
-  font-family: 'Jameel Noori Nastaleeq';
-  src: url('/fonts/JameelNooriNastaleeq.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D;
-}
+/* Urdu uses Google Fonts Noto Nastaliq Urdu & Noto Naskh Arabic loaded in index.html */
 
 
 @theme {
@@ -75,10 +68,14 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
   @apply bg-brand-black text-gray-200 font-sans;
+  overflow-x: clip;
 }
 
 /* Custom scrollbar */
@@ -5344,7 +5341,7 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   html[lang="en"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1),
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) {
-    height: 450px !important;
+    height: clamp(190px, 34svh, 420px) !important;
     width: 100% !important;
     max-width: 1000px !important;
     display: flex !important;
@@ -5379,9 +5376,9 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   /* Hero Heading (H1) on Tablet in Hindi & Urdu matching English Tablet (55px instead of 150px) */
   html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > h1:nth-of-type(1),
   html[lang="ur"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > h1:nth-of-type(1) {
-    font-size: 55px !important;
+    font-size: clamp(34px, 7.2vw, 55px) !important;
     line-height: 1.15 !important;
-    letter-spacing: 0.1em !important;
+    letter-spacing: 0.08em !important;
   }
   /* Selector 1 (25px) */
   div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > section:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(4) > p:nth-of-type(1),
@@ -26061,8 +26058,8 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   transform: scaleX(-1) translateX(2px);
 }
 
-/* Tablet Executive Compact Dock (580px - 1024px) */
-@media (min-width: 580px) and (max-width: 1024px) {
+/* Tablet Executive Compact Dock (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
   .mgf-whatsapp-fab {
     bottom: 16px;
     right: 18px;
@@ -26102,8 +26099,8 @@ html[lang="hi"] div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2
   }
 }
 
-/* Mobile Ergonomic Obsidian-Gold Medallion (<= 579px) */
-@media (max-width: 579px) {
+/* Mobile & Compact Foldable Ergonomic Obsidian-Gold Medallion (<= 767px) */
+@media (max-width: 767px) {
   .mgf-whatsapp-fab {
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     right: 14px;

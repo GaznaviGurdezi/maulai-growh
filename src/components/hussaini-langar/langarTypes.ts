@@ -237,7 +237,7 @@ export interface AdminSponsorRecord {
   occasion?: string;
   duaNames?: string;
   cashPaymentVisitDate?: string;
-  bookingLanguage?: 'en' | 'ur' | 'hi';
+  bookingLanguage?: 'en' | 'ur' | 'hi' | 'ro';
   declaredPaymentStatus: string;
   verificationStatus: 'PENDING' | 'PARTIAL' | 'VERIFIED' | 'REJECTED';
   paymentMethod: string;

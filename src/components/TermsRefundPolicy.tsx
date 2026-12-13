@@ -325,7 +325,8 @@ function SectionIcon({ type }: { type: PolicySection['icon'] }) {
 
 export function TermsRefundPolicy() {
   const { t, language } = useLanguage();
-  const content = termsTranslations[language] || termsTranslations.en;
+  const policyLang: 'en' | 'ur' | 'hi' = language === 'ur' || language === 'hi' ? language : 'en';
+  const content = termsTranslations[policyLang] || termsTranslations.en;
   const isUrdu = language === 'ur';
   const isHindi = language === 'hi';
 

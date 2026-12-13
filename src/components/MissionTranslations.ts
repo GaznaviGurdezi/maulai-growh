@@ -70,5 +70,29 @@ export const missionTranslations = {
     callP3: "एक साथ मिलकर, हम एक ऐसा भविष्य बना सकते हैं जहां कोई भी भूखा न रहे, हर बच्चे को शिक्षा मिले, और मानवता हर कार्य के मूल में बनी रहे।",
     quote: "\"खिदमत-ए-खल्क ही खिदमत-ए-खुदा है।\"",
     quoteSub: "मानवता की सेवा ही भक्ति का सर्वोच्च रूप है।"
+  },
+  ro: {
+    intro: "Maulai Growh Foundation mein hamara maqsad Muqaddas Ahl al-Bayt (A.S.) ki taaleemat, Imam Hussain (A.S.) ke insaniyat ke paigham aur Khwaja Gharib Nawaz (A.S.) ki khidmat ki rooh se mutassir hai.",
+    dream: "Hum ek aise muashre ka khwab dekhte hain jahan:",
+    v1Title: "Koi Bhooka Na Soye",
+    v1Text: "Hamari koshish hai ki hamare samaj mein koi bhi insan bhooka na soye. Khane ki taqseem, community kitchens aur insani langar ki riwayat ke zariye hum zarooratmand logon ko poore adab aur izzat ke saath poshtik khana faraham karna chahte hain.",
+    v2Title: "Har Bacche Ke Liye Muft aur Behtareen Taaleem",
+    v2Text: "Hamara yaqeen hai ki taaleem har bacche ka bunyadi haq hai. Hamara maqsad aisi muft aur behtareen taaleem dena hai jo sirf kitabi ilm hi nahi balki accha akhlaq, hamdardi, zimmedari aur insaniyat ki khidmat ka jazba bhi paida kare.",
+    v3Title: "Sab Ke Liye Aasan Ilaaj Ki Sahulat",
+    v3Text: "Hum un logon ki madad ke liye koshaan hain jo ilaaj ka kharch utha nahi sakte—muft medical camps, zaroori dawaiyan aur behtar ilaaj tak pahunch faraham karke taaki paise ki kami kisi ke ilaaj mein rukawat na bane.",
+    v4Title: "Hussaini Langar Ka Dobara Aaghaz",
+    v4Text: "Tarikhi Hussaini Langar—jise 2002 mein Maulai Growh Foundation ke President Syed Yasir Hussain Gurdezi ne shuru kiya tha aur jo 2016 mein na-guzeer wajuhat se band ho gaya tha—aapki madad aur ta'awun se InshaAllah ek baar phir apni purani shaan, izzat aur waqar ke saath shuru hoga, taaki bina kisi bhed-bhav ke insaniyat ki khidmat jari rahe.",
+    v5Title: "Langar-e-Fatimiyyah",
+    v5Text: "Hussaini Langar ki azeem riwayat se mutassir hokar hum Ayyam-e-Fatimiyyah ke dauran Langar-e-Fatimiyyah qaim karne ka irada rakhte hain, taaki Sayyida Fatima al-Zahra (S.A.) ki sakhawat, rahmat aur khidmat ki taaleemat se har tabqe ke log faiz hasil kar sakein.",
+    v6Title: "Humanitarian School",
+    v6Text: "Hamara maqsad Ajmer Sharif mein ek Humanitarian School qaim karna hai, jahan bacchon ko sabse pehle insaniyat, accha kirdar, adab aur Imam Hussain (A.S.) ki taaleemat ke mutabiq akhlaqi qadrein sikhayi jayengi, aur saath hi behtareen muft taaleem di jayegi.",
+    v7Title: "Khidmat Ka Saccha Jazba",
+    v7Text: "Hamara yaqeen hai ki Ahl al-Bayt (A.S.) se sacchi mohabbat insaniyat ki khidmat se zahir hoti hai. Isliye hamari tamam koshishein bhookon ko khana khilane, bacchon ko padhane, beemaron ki madad karne aur mohabbat, insaf aur ittehad phailane ke liye waqf hain.",
+    callTitle: "Ta'awun Ki Guzarish",
+    callP1: "Yeh nek maqasid akele poore nahi ho sakte. Hum Ahl al-Bayt (A.S.) aur Khwaja Gharib Nawaz (A.S.) ke sabhi chahne walon se adab ke saath saath dene ki guzarish karte hain.",
+    callP2: "Agar aap is nek maqsad ka hissa banna chahte hain aur muft taaleem, ilaaj, insani khidmat aur falahi kaamon mein hissa dalna chahte hain, to hamare saath zaroor judein.",
+    callP3: "Mil kar hum ek aisa mustaqbil bana sakte hain jahan koi bhooka na soye, har bacche ko taaleem mile aur har kaam ke dil mein insaniyat rahe.",
+    quote: "\"Khidmat-e-Khalq hi Khidmat-e-Khuda hai.\"",
+    quoteSub: "Insaniyat ki khidmat sabse badi ibadat hai."
   }
 };

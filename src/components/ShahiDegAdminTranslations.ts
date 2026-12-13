@@ -1,5 +1,3 @@
-import type { Language } from '../context/LanguageContext';
-
 export interface ShahiDegAdminTranslation {
   backToForm: string;
   signedInAs: string;
@@ -270,7 +268,7 @@ export interface ShahiDegAdminTranslation {
   msgActionFailed: string;
 }
 
-export const shahiDegAdminTranslations: Record<Language, ShahiDegAdminTranslation> = {
+export const shahiDegAdminTranslations: Record<'en' | 'ur' | 'hi', ShahiDegAdminTranslation> = {
   en: {
     backToForm: 'Back to Shahi Deg Form',
     signedInAs: 'Signed in as',

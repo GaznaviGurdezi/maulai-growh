@@ -153,7 +153,7 @@ export const HussainiLangarEventBanner: React.FC = () => {
               </div>
               <div className="bg-[#090806] border border-brand-gold/25 p-2 mt-6">
                 <img
-                  src="/langar-fatimiyyah.png"
+                  src="/langar-fatimiyyah.jpg"
                   alt="Hussaini Langar community meal distribution on 10th Muharram Ashura at Jhalra Sharif, Ajmer"
                   loading="lazy"
                   decoding="async"

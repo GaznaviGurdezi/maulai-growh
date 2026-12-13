@@ -562,6 +562,58 @@ const OFFLINE_CASH_COPY = {
     rowAddressLabel: 'فاؤنڈیشن کا پتہ',
     openWhatsappSummaryBtn: 'واٹس ایپ پر بکنگ کی تفصیل کھولیں',
   },
+  ro: {
+    tabLabel: 'Offline Cash',
+    bannerHeading: 'Maulai Growh Foundation Office mein Offline Cash Payment',
+    bannerBodyBeforeStatus: 'Apni Deg booking abhi darj karwayein (status: ',
+    statusBadgeCode: 'OFFLINE_PAYMENT_PENDING',
+    bannerBodyAfterStatus:
+      ') aur cash payment mukammal karne ke liye Maulai Growh Foundation office tashreef layein. Foundation ke staff ki jaanib se cash tasdeeq hone ke baad hi aapki booking PAID mark hogi aur official receipt jari ki jayegi.',
+    visitDateLabel: 'Aap Foundation mein cash payment kis date ko karenge?',
+    visitDateHelperBeforeNot:
+      'Aaj ya aane wali woh tareekh chunein jab aap Foundation office aakar cash jama karwana chahte hain. Yeh sirf cash payment ke liye aane ki tareekh hai — Deg pakne ya Shahi Deg allotment ki tareekh ',
+    visitDateHelperNotWord: 'nahi',
+    visitDateHelperAfterNot: ' hai.',
+    errVisitDateRequired:
+      'Barae karam "Aap Foundation mein cash payment kis date ko karenge?" ke liye tareekh chunein.',
+    errVisitDatePast:
+      'Guzri hui tareekh qabil-e-qubool nahi hai. Barae karam cash payment ke liye aaj ya aane wali tareekh chunein.',
+    errSubmitFailed: 'Is waqt offline cash booking darj nahi ho saki. Barae karam dobara koshish karein.',
+    errNetwork: 'Offline cash booking darj karte waqt network kharabi aayi. Barae karam dobara koshish karein.',
+    officialAddressHeading: 'Foundation ka Official Pata',
+    officialAddressText: OFFICIAL_FOUNDATION_ADDRESS,
+    expectedCashAmountLabel: 'Mutawaqqa Cash Raqam:',
+    openMapsBtn: 'Google Maps mein Kholein',
+    viewMapsBtn: 'Google Maps par Dekhein',
+    submittingBtn: 'Offline Cash booking darj ho rahi hai...',
+    confirmBtn: 'Offline Cash Booking Darkhwast Confirm Karein',
+    pendingKicker: 'OFFLINE PAYMENT PENDING · CASH TASDEEQ BAAQI',
+    pendingTitle: 'Deg Booking Darkhwast Darj Ho Gayi (Cash Baaqi)',
+    pendingSubtitle:
+      'Assalamu Alaikum {name}, aapki Deg booking darkhwast darj kar li gayi hai. Barae karam cash payment mukammal karne ke liye chuni hui tareekh par Maulai Growh Foundation tashreef layein.',
+    expectedCashPendingLabel: 'Mutawaqqa Cash Raqam (Pending)',
+    cashStatusBoxHeading: 'Cash Payment Status: Tasdeeq Baaqi (OFFLINE_PAYMENT_PENDING)',
+    cashStatusBoxBodyBeforePaid: 'Aapki booking ko ',
+    cashStatusBoxPaidWord: 'PAID',
+    cashStatusBoxBodyMiddle: ' mark kiya jayega aur official PDF receipt ',
+    cashStatusBoxStaffBold: 'Foundation ke staff dwara rubaru cash tasdeeq hone ke baad hi',
+    cashStatusBoxBodyAfter: ' jari ki jayegi.',
+    cashStatusShahiNote:
+      ' Shahi Deg booking ke liye 24 ghante mein tareekh allotment ka amal cash payment tasdeeq hone ke baad shuru hoga.',
+    plannedVisitDateHeading: 'Cash Payment ke Liye Muqarrar Tareekh',
+    plannedVisitDateNote:
+      'Yeh sirf cash payment ke liye aane ki tareekh hai (Deg pakne ya Shahi Deg allotment ki tareekh nahi).',
+    foundationAddressHeading: 'Maulai Growh Foundation ka Pata',
+    whatsappSentBefore:
+      'Foundation ke pate aur aapki aane ki tareekh ke saath official WhatsApp booking tasdeeq paigham aapke number ',
+    whatsappSentAfter: ' par bhej diya gaya hai.',
+    modeCashLabel: 'Foundation Office mein Offline Cash Payment',
+    rowCashStatusLabel: 'Cash Payment Status',
+    rowCashStatusVal: 'Pending (OFFLINE_PAYMENT_PENDING)',
+    rowVisitDateLabel: 'Cash Payment Aane ki Tareekh',
+    rowAddressLabel: 'Foundation ka Pata',
+    openWhatsappSummaryBtn: 'WhatsApp par Booking Khulasa Kholein',
+  },
 } as const;
 
 export function DegBookingPage() {
@@ -573,7 +625,7 @@ export function DegBookingPage() {
   const isHindi = language === 'hi';
   const bt = degBookingTranslations[language] || degBookingTranslations.en;
   const dt = donationTranslations[language] || donationTranslations.en;
-  const oct = OFFLINE_CASH_COPY[isUrdu ? 'ur' : isHindi ? 'hi' : 'en'];
+  const oct = OFFLINE_CASH_COPY[language as keyof typeof OFFLINE_CASH_COPY] || OFFLINE_CASH_COPY.en;
 
   const rawDegParam = searchParams.get('deg');
   const rawDietParam = searchParams.get('diet');
@@ -820,6 +872,26 @@ export function DegBookingPage() {
           chhoti: 'छोटी शाही देग',
           normal_veg: 'जनरल देग — वेज',
           normal_nonveg: 'जनरल देग — नॉन-वेज',
+        },
+      };
+    }
+    if (language === 'ro') {
+      return {
+        label: 'Kya aapke paas Foundation ka Special Package Code hai?',
+        placeholder: 'Package code darj karein jaise MGF-8472',
+        unlockBtn: 'Package Unlock Karein',
+        unlockingBtn: 'Jaanch ho rahi hai...',
+        removeBtn: 'Aam Packages par Wapas Jayein',
+        unlockedKicker: 'Special Package Unlock aur Muntakhab Ho Gaya',
+        ratePerHeadSuffix: '/fard',
+        summaryPackageCodeLabel: 'Special Package',
+        emptyErr: 'Barae karam package code darj karein.',
+        networkErr: 'Package code tasdeeq nahi ho saka. Dobara koshish karein.',
+        degLabels: {
+          bari: 'Bari Shahi Deg',
+          chhoti: 'Chhoti Shahi Deg',
+          normal_veg: 'Aam Deg — Veg',
+          normal_nonveg: 'Aam Deg — Non-Veg',
         },
       };
     }
@@ -2190,29 +2262,37 @@ export function DegBookingPage() {
       ? 'پیکج کی تفصیلات'
       : isHindi
       ? 'पैकेज विवरण'
+      : language === 'ro'
+      ? 'DEG PACKAGE TAFSEELAT'
       : 'DEG PACKAGE DETAILS';
-    const slipPkgNameLabel = isUrdu ? 'پیکج کا نام' : isHindi ? 'पैकेज का नाम' : 'Package Name';
-    const slipPkgCodeLabel = isUrdu ? 'پیکج کوڈ' : isHindi ? 'पैकेज कोड' : 'Special Package Code';
-    const slipPkgModeLabel = isUrdu ? 'پیکج کی نوعیت' : isHindi ? 'योगदान प्रकार' : 'Sponsorship Type';
-    const slipPkgRateLabel = isUrdu ? 'فی کس شرح' : isHindi ? 'प्रति व्यक्ति दर' : 'Per-Head Rate';
-    const slipPkgNoteLabel = isUrdu ? 'پیکج نوٹ' : isHindi ? 'पैकेज विवरण' : 'Package Details';
+    const slipPkgNameLabel = isUrdu ? 'پیکج کا نام' : isHindi ? 'पैकेज का नाम' : language === 'ro' ? 'Package ka Naam' : 'Package Name';
+    const slipPkgCodeLabel = isUrdu ? 'پیکج کوڈ' : isHindi ? 'पैकेज कोड' : language === 'ro' ? 'Special Package Code' : 'Special Package Code';
+    const slipPkgModeLabel = isUrdu ? 'پیکج کی نوعیت' : isHindi ? 'योगदान प्रकार' : language === 'ro' ? 'Taawun ki Qism' : 'Sponsorship Type';
+    const slipPkgRateLabel = isUrdu ? 'فی کس شرح' : isHindi ? 'प्रति व्यक्ति दर' : language === 'ro' ? 'Fi Fard Rate' : 'Per-Head Rate';
+    const slipPkgNoteLabel = isUrdu ? 'پیکج نوٹ' : isHindi ? 'पैकेज विवरण' : language === 'ro' ? 'Package Tafseel' : 'Package Details';
 
     const defaultPackageTypeText = rec.customPackageCode
       ? isUrdu
         ? 'خصوصی کسٹم پیکج'
         : isHindi
         ? 'विशेष कस्टम पैकेज'
+        : language === 'ro'
+        ? 'Special Custom Package'
         : 'Special Custom Package'
       : rec.contributionMode === 'partial'
       ? isUrdu
         ? 'مشترکہ / حسبِ توفیق حصہ'
         : isHindi
         ? 'साझा / स्वेच्छा योगदान'
+        : language === 'ro'
+        ? 'Mushtarika / Apni Marzi ka Hissa'
         : 'Shared / Custom Contribution'
       : isUrdu
       ? 'مکمل دیگ کفالت'
       : isHindi
       ? 'पूर्ण देग प्रायोजन'
+      : language === 'ro'
+      ? 'Mukammal Deg Niyaz'
       : 'Full Deg Sponsorship';
 
     const effectiveSlipRate =
@@ -2268,16 +2348,16 @@ export function DegBookingPage() {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${escapeHtml(bt.receiptTitle)} - ${escapeHtml(rec.bookingRef)}</title>
+${
+  isUrdu
+    ? `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" />`
+    : ''
+}
 <style>
-  ${
-    isUrdu
-      ? `@font-face { font-family: 'Jameel Noori Nastaleeq'; src: url('${window.location.origin}/fonts/JameelNooriNastaleeq.woff2') format('woff2'); font-weight: 400 700; font-style: normal; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D; }`
-      : ''
-  }
   * { box-sizing: border-box; }
   body { margin: 0; padding: 32px 16px; background: #0a0a0a; color: #1c1917; font-family: ${
     isUrdu
-      ? "'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', Georgia, serif"
+      ? "'Noto Nastaliq Urdu', 'Noto Naskh Arabic', Georgia, serif"
       : isHindi
       ? "'Noto Sans Devanagari', Arial, sans-serif"
       : "Georgia, 'Times New Roman', serif"
@@ -2640,11 +2720,15 @@ export function DegBookingPage() {
                         ? 'بند کریں'
                         : isHindi
                         ? 'बंद करें'
+                        : language === 'ro'
+                        ? 'Chhupayein'
                         : 'Hide'
                       : isUrdu
                       ? 'تفصیل'
                       : isHindi
                       ? 'विवरण'
+                      : language === 'ro'
+                      ? 'Tafseel'
                       : 'Details'}
                   </div>
                 </div>
@@ -2848,6 +2932,14 @@ export function DegBookingPage() {
                           </span>{' '}
                           पर भेज दी गई है।
                         </>
+                      ) : language === 'ro' ? (
+                        <>
+                          Aapki official <strong>PDF Booking Tasdeeq Slip</strong> (jismein cash payment ki tareekh, Maulai Growh Foundation ka pata aur Google Maps QR code shamil hai) aapke email{' '}
+                          <span dir="ltr" className="font-mono text-white">
+                            {receipt.sponsorEmail}
+                          </span>{' '}
+                          par bhej di gayi hai.
+                        </>
                       ) : (
                         <>
                           Your official <strong>PDF Booking Confirmation Slip</strong> (containing
@@ -2887,6 +2979,8 @@ export function DegBookingPage() {
                           ? 'شاہی دیگ کی تاریخ کی الاٹمنٹ — 24 گھنٹوں کے اندر'
                           : language === 'hi'
                           ? 'शाही देग तिथि आवंटन — 24 घंटे के भीतर'
+                          : language === 'ro'
+                          ? 'Shahi Deg Tareekh Allotment — 24 Ghante ke Andar'
                           : 'Shahi Deg Date Allotment — Within 24 Hours'}
                       </p>
                       <p className="text-xs sm:text-sm text-stone-200 leading-relaxed">
@@ -2894,6 +2988,8 @@ export function DegBookingPage() {
                           ? `آپ کی شاہی دیگ بکنگ (${receipt.bookingRef}) محفوظ کر لی گئی ہے۔ فاؤنڈیشن ایڈمن 24 گھنٹوں کے اندر دستیاب شاہی دیگ تاریخ مقرر کر کے آپ کے رجسٹرڈ واٹس ایپ نمبر (${receipt.sponsorMobile}) پر باقاعدہ تصدیقی پیغام بھیجیں گے۔`
                           : language === 'hi'
                           ? `आपकी शाही देग बुकिंग (${receipt.bookingRef}) दर्ज हो गई है। फाउंडेशन एडमिन 24 घंटे के भीतर उपलब्ध शाही देग तिथि आवंटित कर आपके पंजीकृत व्हाट्सएप नंबर (${receipt.sponsorMobile}) पर आधिकारिक पुष्टि संदेश भेजेंगे।`
+                          : language === 'ro'
+                          ? `Aapki Shahi Deg booking (${receipt.bookingRef}) confirm aur darj ho chuki hai. Humare Foundation Admin 24 ghante ke andar dastiyab Shahi Deg tareekh muqarrar karke aapke registered WhatsApp number (${receipt.sponsorMobile}) par official tasdeeq paigham bhejenge.`
                           : `Your Shahi Deg booking (${receipt.bookingRef}) is confirmed and queued for date allotment. Our Foundation Admin will allot an available Shahi Deg date within 24 hours and send official confirmation automatically to your registered WhatsApp number (${receipt.sponsorMobile}).`}
                       </p>
                       {receipt.shahiAllotmentDeadline && (
@@ -2902,6 +2998,8 @@ export function DegBookingPage() {
                             ? 'تاریخ کی تصدیق کی آخری مدت: '
                             : language === 'hi'
                             ? 'तिथि पुष्टि समय-सीमा: '
+                            : language === 'ro'
+                            ? 'Tareekh Tasdeeq ki Aakhri Muddat (24-Hour SLA): '
                             : 'Date Confirmation Deadline (24-Hour SLA): '}
                           <span dir="ltr" className="text-brand-gold font-medium">
                             {new Date(receipt.shahiAllotmentDeadline).toLocaleString('en-IN', {

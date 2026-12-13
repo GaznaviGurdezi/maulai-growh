@@ -409,9 +409,10 @@ const writeDegRegistryLocalBackup = (data: DashboardPayload) => {
 
 export function ShahiDegAdminDashboard() {
   const { language, t } = useLanguage();
+  const adminLang: 'en' | 'ur' | 'hi' = language === 'ur' || language === 'hi' ? language : 'en';
   const isUrdu = language === 'ur';
   const isHindi = language === 'hi';
-  const at = shahiDegAdminTranslations[language] || shahiDegAdminTranslations.en;
+  const at = shahiDegAdminTranslations[adminLang] || shahiDegAdminTranslations.en;
 
   const fontHeading = isUrdu
     ? "font-['Noto_Naskh_Arabic','Noto_Nastaliq_Urdu',serif] tracking-normal"
@@ -3635,7 +3636,7 @@ export function ShahiDegAdminDashboard() {
                 {activeTab === 'customPackages' && (
                   <ShahiDegCustomPackagesPanel
                     adminToken={adminToken}
-                    language={language}
+                    language={adminLang}
                     customPackages={dashboard?.customPackages || []}
                     onRefresh={async () => {
                       await loadDashboard(undefined, { skipAutoRestore: true });

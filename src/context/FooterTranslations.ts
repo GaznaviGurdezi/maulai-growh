@@ -61,5 +61,26 @@ export const footerTranslations = {
     linkLeadership: "नेतृत्व",
     linkGallery: "गैलरी",
     linkPrivacyPolicy: "गोपनीयता नीति"
+  },
+  ro: {
+    noOneHungry: "Koi Bhooka Nahi Soyega.",
+    everyChildLearns: "Har Bacche Ko Behtareen Taaleem Milegi.",
+    healthcareAll: "Har Zarooratmand Ko Ilaaj Ki Sahulat Milegi.",
+    foundationName: "Maulai Growh Foundation",
+    foundationDesc: "Hamara yaqeen hai ki koi shakhs bhooka na soye, har bacche ko acchi taaleem mile aur har zarooratmand ko bina kisi maali rukawat ke ilaaj ki sahulat mile. Khidmat, hamdardi aur insaniyat ke zariye hum logon ki zindagiyan sanwarne ki koshish karte hain.",
+    quickLinks: "Aham Links",
+    supportHumanity: "Insaniyat Ki Madad Karein",
+    scanToDonate: "Donate Karne Ke Liye Scan Karein",
+    contactInfo: "Rabta Ki Tafseel",
+    address: "Ajmer Sharif Markaz, India",
+    copyRight: "© 2026 Maulai Growh Foundation. Tamam Huqooq Mehfooz Hain.",
+    slogan: "Koi Bhooka Nahi Soyega • Har Baccha Padhega • Sab Ke Liye Ilaaj",
+    designedFor: "Designed by Syed Gous Gaznavi Gurdezi",
+    linkHome: "Home",
+    linkAbout: "Hamare Baare Mein",
+    linkMission: "Hamara Maqsad",
+    linkLeadership: "Qiyadat",
+    linkGallery: "Gallery",
+    linkPrivacyPolicy: "Privacy Policy"
   }
 };

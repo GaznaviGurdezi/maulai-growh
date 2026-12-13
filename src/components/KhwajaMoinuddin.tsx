@@ -63,7 +63,7 @@ export function KhwajaMoinuddin() {
                   className={`${t.fontClassSerif} absolute bottom-0 left-0 right-0 p-4 sm:p-6 md:p-8 flex flex-col items-center justify-end text-center z-20`}
                 >
                   <span className={`font-bold drop-shadow-[0_4px_10px_rgba(0,0,0,1)] text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-[#fff1a0] to-[#d4af37] text-[19px] sm:text-[23px] md:text-[31px] leading-snug md:leading-tight tracking-wider text-center`}>
-                    {language === 'en' ? (
+                    {language === 'en' || language === 'ro' ? (
                       <>
                         <span className="block md:inline">Khawaja Moinuddin</span>
                         <span className="hidden md:inline"> </span>
@@ -95,7 +95,7 @@ export function KhwajaMoinuddin() {
             <div className="h-0.5 w-3 bg-brand-gold ml-2"></div>
           </div>
           <p
-            className={`mt-6 text-brand-gold/80 uppercase tracking-widest ${language === 'en' ? 'text-[14px]' : 'text-[12px]'} md:text-[13px] ${t.fontClassSans}`}
+            className={`mt-6 text-brand-gold/80 uppercase tracking-widest ${language === 'en' || language === 'ro' ? 'text-[14px]' : 'text-[12px]'} md:text-[13px] ${t.fontClassSans}`}
           >
             {kt.subtitle}
           </p>
@@ -119,12 +119,12 @@ export function KhwajaMoinuddin() {
             {/* Section 1: A Life of Devotion */}
             <div>
               <h3
-                className={`${t.fontClassSerif} ${language === 'en' ? 'text-[23px] text-center' : 'text-[20px] text-left'} md:text-[26px] lg:text-3xl md:text-left text-brand-gold mb-6`}
+                className={`${t.fontClassSerif} ${language === 'en' || language === 'ro' ? 'text-[23px] text-center' : 'text-[20px] text-left'} md:text-[26px] lg:text-3xl md:text-left text-brand-gold mb-6`}
               >
                 {formatDarood(bioTexts[0])}
               </h3>
               <div
-                className={`text-gray-300 leading-loose ${language === 'en' ? 'text-[16px]' : 'text-[14px]'} md:text-lg text-justify space-y-6 ${t.fontClassSans}`}
+                className={`text-gray-300 leading-loose ${language === 'en' || language === 'ro' ? 'text-[16px]' : 'text-[14px]'} md:text-lg text-justify space-y-6 ${t.fontClassSans}`}
               >
                 <p>
                   {formatDarood(bioTexts[1])}
@@ -141,17 +141,17 @@ export function KhwajaMoinuddin() {
             {/* Section 2: {bioTexts[4]} */}
             <div>
               <h3
-                className={`${t.fontClassSerif} ${language === 'en' ? 'text-[23px] text-center' : 'text-[23px] text-left'} md:text-[26px] lg:text-3xl md:text-left text-brand-gold mb-6`}
+                className={`${t.fontClassSerif} ${language === 'en' || language === 'ro' ? 'text-[23px] text-center' : 'text-[23px] text-left'} md:text-[26px] lg:text-3xl md:text-left text-brand-gold mb-6`}
               >
                 {formatDarood(bioTexts[4])}
               </h3>
               <p
-                className={`text-gray-300 leading-loose ${language === 'en' ? 'text-[16px]' : 'text-[14px]'} md:text-lg text-justify mb-6 ${t.fontClassSans}`}
+                className={`text-gray-300 leading-loose ${language === 'en' || language === 'ro' ? 'text-[16px]' : 'text-[14px]'} md:text-lg text-justify mb-6 ${t.fontClassSans}`}
               >
                 {formatDarood(bioTexts[5])}
               </p>
               <ul
-                className={`text-gray-300 space-y-4 ${language === 'en' ? 'text-[16px]' : 'text-[14px]'} md:text-lg ${t.fontClassSans}`}
+                className={`text-gray-300 space-y-4 ${language === 'en' || language === 'ro' ? 'text-[16px]' : 'text-[14px]'} md:text-lg ${t.fontClassSans}`}
               >
                 <li
                   className="flex items-start p-2 rounded-xl -ml-2"
@@ -183,12 +183,12 @@ export function KhwajaMoinuddin() {
             {/* Section 3: Love for Ahlul Bayt */}
             <div>
               <h3
-                className={`${t.fontClassSerif} ${language === 'en' ? 'text-[23px] text-center' : 'text-[22px] text-left'} md:text-[26px] lg:text-3xl md:text-left text-brand-gold mb-6`}
+                className={`${t.fontClassSerif} ${language === 'en' || language === 'ro' ? 'text-[23px] text-center' : 'text-[22px] text-left'} md:text-[26px] lg:text-3xl md:text-left text-brand-gold mb-6`}
               >
                 {formatDarood(bioTexts[9])}
               </h3>
               <div
-                className={`text-gray-300 leading-loose ${language === 'en' ? 'text-[16px]' : 'text-[14px]'} md:text-lg text-justify space-y-6 ${t.fontClassSans}`}
+                className={`text-gray-300 leading-loose ${language === 'en' || language === 'ro' ? 'text-[16px]' : 'text-[14px]'} md:text-lg text-justify space-y-6 ${t.fontClassSans}`}
               >
                 <p>
                   {formatDarood(bioTexts[10])}
@@ -225,7 +225,7 @@ export function KhwajaMoinuddin() {
             <div className="relative z-10">
               <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-8 sm:mb-12 relative">
                 <h3
-                  className={`${t.fontClassSerif} ${language === 'en' ? 'text-[25px]' : 'text-[24px]'} sm:text-[30px] md:text-[32px] lg:text-4xl text-center text-brand-gold m-0`}
+                  className={`${t.fontClassSerif} ${language === 'en' || language === 'ro' ? 'text-[25px]' : 'text-[24px]'} sm:text-[30px] md:text-[32px] lg:text-4xl text-center text-brand-gold m-0`}
                 >
                   {kt.shajraTitle}
                 </h3>
@@ -240,7 +240,7 @@ export function KhwajaMoinuddin() {
                   >
                     <div
                       dir={language === "ur" ? "rtl" : "ltr"}
-                      className={`text-brand-gold font-bold ${language === 'en' || language === 'ur' ? 'text-[16.5px]' : 'text-[13px]'} sm:text-[17px] md:text-[19px] lg:text-[23px] leading-tight ${t.fontClassSans}`}
+                      className={`text-brand-gold font-bold ${language === 'en' || language === 'ro' || language === 'ur' ? 'text-[16.5px]' : 'text-[13px]'} sm:text-[17px] md:text-[19px] lg:text-[23px] leading-tight ${t.fontClassSans}`}
                     >
                       {language === "ur"
                         ? "سیدنا رسول اللہ"
@@ -250,7 +250,7 @@ export function KhwajaMoinuddin() {
                     </div>
                     <div
                       dir={language === "ur" ? "rtl" : "ltr"}
-                      className={`text-brand-gold font-bold ${language === 'en' || language === 'ur' ? 'text-[16.5px]' : 'text-[13px]'} sm:text-[17px] md:text-[19px] lg:text-[23px] leading-tight mt-1 sm:mt-2 ${t.fontClassSans}`}
+                      className={`text-brand-gold font-bold ${language === 'en' || language === 'ro' || language === 'ur' ? 'text-[16.5px]' : 'text-[13px]'} sm:text-[17px] md:text-[19px] lg:text-[23px] leading-tight mt-1 sm:mt-2 ${t.fontClassSans}`}
                     >
                       {language === "ur"
                         ? formatDarood("حضرت محمد مصطفیٰ ﷺ")
@@ -269,7 +269,7 @@ export function KhwajaMoinuddin() {
                   >
                     <div
                       dir={language === "ur" ? "rtl" : "ltr"}
-                      className={`text-brand-gold font-bold ${language === 'en' || language === 'ur' ? 'text-[15px]' : 'text-[11px]'} sm:text-[15px] md:text-[17px] lg:text-[21px] leading-tight ${t.fontClassSans}`}
+                      className={`text-brand-gold font-bold ${language === 'en' || language === 'ro' || language === 'ur' ? 'text-[15px]' : 'text-[11px]'} sm:text-[15px] md:text-[17px] lg:text-[21px] leading-tight ${t.fontClassSans}`}
                     >
                       {language === "ur"
                         ? "سیدہ فاطمۃ الزہرا (س)"
@@ -311,10 +311,10 @@ export function KhwajaMoinuddin() {
                           (name?.includes("امام") ?? false) ||
                           (name?.includes("इमाम") ?? false);
                         const fontSizeClass = isImam
-                          ? language === "en" || language === "ur"
+                          ? language === "en" || language === "ro" || language === "ur"
                             ? "text-[14.5px] sm:text-[13px] md:text-[17px] lg:text-[19px]"
                             : "text-[9px] sm:text-[13px] md:text-[17px] lg:text-[19px]"
-                          : language === "en" || language === "ur"
+                          : language === "en" || language === "ro" || language === "ur"
                             ? "text-[13.5px] sm:text-[12px] md:text-[16px] lg:text-[19px]"
                             : "text-[8.5px] sm:text-[12px] md:text-[16px] lg:text-[19px]";
                         return (
@@ -346,14 +346,14 @@ export function KhwajaMoinuddin() {
                           (name?.includes("इमाम") ?? false);
                         const isHusayn = idx === 0;
                         const fontSizeClass = isHusayn
-                          ? language === "en" || language === "ur"
+                          ? language === "en" || language === "ro" || language === "ur"
                             ? "text-[15.5px] sm:text-[14px] md:text-[18px] lg:text-[21px]"
                             : "text-[10px] sm:text-[14px] md:text-[18px] lg:text-[21px]"
                           : isImam
-                            ? language === "en" || language === "ur"
+                            ? language === "en" || language === "ro" || language === "ur"
                               ? "text-[14.5px] sm:text-[13px] md:text-[17px] lg:text-[19px]"
                               : "text-[9px] sm:text-[13px] md:text-[17px] lg:text-[19px]"
-                            : language === "en" || language === "ur"
+                            : language === "en" || language === "ro" || language === "ur"
                               ? "text-[13.5px] sm:text-[12px] md:text-[16px] lg:text-[19px]"
                               : "text-[8.5px] sm:text-[12px] md:text-[16px] lg:text-[19px]";
                         return (
@@ -388,7 +388,7 @@ export function KhwajaMoinuddin() {
                   <div className="flex flex-col items-center w-full text-center mb-4 sm:mb-8">
                     <div
                       dir={language === "ur" ? "rtl" : "ltr"}
-                      className={`px-3 sm:px-6 py-2.5 sm:py-4 text-brand-gold font-bold ${language === 'en' || language === 'ur' || language === 'hi' ? 'text-[16px]' : 'text-[11px]'} sm:text-[15px] md:text-[21px] leading-snug border border-brand-gold/50 rounded-xl bg-gradient-to-b from-[#1a1a1a] to-black shadow-[0_0_20px_rgba(212,175,55,0.15)] mt-1 z-10 relative overflow-hidden ${t.fontClassSans}`}
+                      className={`px-3 sm:px-6 py-2.5 sm:py-4 text-brand-gold font-bold ${language === 'en' || language === 'ro' || language === 'ur' || language === 'hi' ? 'text-[16px]' : 'text-[11px]'} sm:text-[15px] md:text-[21px] leading-snug border border-brand-gold/50 rounded-xl bg-gradient-to-b from-[#1a1a1a] to-black shadow-[0_0_20px_rgba(212,175,55,0.15)] mt-1 z-10 relative overflow-hidden ${t.fontClassSans}`}
                     >
                       <div className="absolute inset-0 bg-brand-gold/5 mix-blend-overlay"></div>
                       {language === "ur"
@@ -397,7 +397,7 @@ export function KhwajaMoinuddin() {
                           ? "हजरत ख्वाजा मुईनुद्दीन हसन चिश्ती अल-हुसैनी संजरी (अ.स.)"
                           : "Hazrat Khawaja Mu'inuddeen Hasan Chishty Al-Husaini Sanjari (AS)"}
                       <br />
-                      <span className={`${language === 'en' || language === 'hi' ? 'text-[16px]' : 'text-[13px]'} sm:text-[16px] md:text-[20px] opacity-90 mt-1 sm:mt-2 block font-normal tracking-widest text-[#d4af37]/80`}>
+                      <span className={`${language === 'en' || language === 'ro' || language === 'hi' ? 'text-[16px]' : 'text-[13px]'} sm:text-[16px] md:text-[20px] opacity-90 mt-1 sm:mt-2 block font-normal tracking-widest text-[#d4af37]/80`}>
                         {language === "ur"
                           ? "(غریب نواز)"
                           : language === "hi"

@@ -576,6 +576,107 @@ const LANGAR_DONATION_UI_COPY = {
     mobileConsentSection: 'تصدیق',
     mobileCallNow: 'کال کریں',
   },
+  ro: {
+    step1Label: '01. Langar aur Niyaz',
+    step2Label: '02. Sponsor Tafseelat',
+    step3Label: '03. Payment aur Tasdeeq',
+    chooseTierHeading: 'Raqam ya Sponsorship Darja Chunein',
+    chooseTierSub: 'Neeche kisi bhi option par tap karein — raqam khud bhar jayegi, ya ₹1 se shuru karke koi bhi raqam darj karein.',
+    step1ReceiptNote:
+      'Har taawun ke saath Official Tasdeeq-shuda Receipt aur Appreciation Certificate milta hai.',
+    ashuraOccasionOption: '10 Muharram – Youm-e-Ashura / Hussaini Niyaz',
+    tierShortHints: {
+      main_patron: 'Azeem Hussaini Langar kitchen aur khane ki khidmat ki markazi sarparasti.',
+      grand_sponsor: 'Mukammal Langar pakwai, behtareen anaj aur ba-waqar taqseem ka intezaam.',
+      associate_sponsor: 'Hazaaron zaireen ke liye buniyadi rashan aur degon ki pakwai ka kharch.',
+      supporting_sponsor: 'Khalis pakwan ka samaan aur saaf-suthre Langar counters ka taawun.',
+      food_seva_sponsor: 'Imam Hussain (AS) ki yaad mein thok rashan aur taaza khane ki khidmat.',
+      langar_contributor: 'Rozana Langar rashan aur peene ke paani ke liye khandani ya fardi taawun.',
+      individual_contributor: 'Insaniyat aur mehmaan-nawazi ke is dastarkhwan mein mukhlis nazrana.',
+      special: 'Apni hasiyat ke mutabiq ₹1 se shuru karke koi bhi raqam taawun karein — koi shart nahi.',
+    } as Record<string, string>,
+    require80gLabel: '',
+    panLabel: 'PAN Number (Optional)',
+    panPlaceholder: 'ABCDE1234F (Optional)',
+    errPan: 'Barae karam sahih 10-character PAN number darj karein (jaise ABCDE1234F).',
+    continueToPaymentBtn: 'Payment ke Liye Aage Badhein',
+    backToDetailsBtn: 'Sponsor Tafseelat par Wapas Jayein',
+    paymentHeading: 'Apna Hussaini Langar Taawun Mukammal Karein',
+    paymentIntro:
+      'UPI QR, Direct Bank Transfer, Online Gateway (Card / NetBanking), ya Maulai Growh Foundation mein Offline Cash chunein. Tasdeeq-shuda taawun ₹15,00,000 tracker mein khud jud jaate hain.',
+    upiLimitNote:
+      'Note: Zyadatar UPI apps mein ek baar ki limit ₹1,00,000 hoti hai. ₹1,00,000 se zyada ke taawun ke liye Direct Bank Transfer (NEFT / RTGS) ya NetBanking behtar rahega.',
+    bankRecommendedNote:
+      'Main Langar Patrons, Grand Sponsors aur idara-jati taawun ke liye behtareen. IMPS / NEFT / RTGS se bhejne ke liye neeche di gayi tasdeeq-shuda bank tafseelat copy karein.',
+    payeeNameLabel: 'Wasool Karne Wale ka Naam',
+    amountLabelShort: 'Taawun ki Raqam',
+    manualBankToggle: 'Kya aapne NEFT / RTGS / IMPS se bhej diya hai? UTR Reference darj karein',
+    manualBankSubmitBtn: 'Bank Transfer Darj Karein aur Reference Paayein',
+    manualBankSubmittingBtn: 'Bank Transfer darj kiya ja raha hai...',
+    offlineTabLabel: 'Offline Cash',
+    offlineBannerHeading: 'Maulai Growh Foundation Office mein Offline Cash Taawun',
+    offlineBannerBodyBeforeStatus: 'Apni Hussaini Langar sponsorship abhi darj karwayein (status: ',
+    offlineStatusBadge: 'CASH PAYMENT PENDING',
+    offlineBannerBodyAfterStatus:
+      ') aur cash taawun mukammal karne ke liye Maulai Growh Foundation office tashreef layein. Foundation ke staff ki jaanib se cash tasdeeq hone ke baad hi aapki raqam live tracker mein shamil hogi.',
+    visitDateLabel: 'Aap Foundation mein cash payment kis date ko karenge?',
+    visitDateHelper:
+      'Aaj ya aane wali woh tareekh chunein jab aap Maulai Growh Foundation aakar cash jama karwana chahte hain.',
+    errVisitDateRequired: 'Barae karam cash payment ke liye apni aane ki tareekh chunein.',
+    errVisitDatePast: 'Guzri hui tareekh qabil-e-qubool nahi hai. Barae karam aaj ya aane wali tareekh chunein.',
+    officialAddressHeading: 'Foundation ka Official Pata',
+    officialAddressText: OFFICIAL_FOUNDATION_ADDRESS,
+    expectedCashAmountLabel: 'Mutawaqqa Cash Raqam:',
+    openMapsBtn: 'Google Maps mein Kholein',
+    viewMapsBtn: 'Google Maps par Dekhein',
+    offlineSubmittingBtn: 'Offline Cash darkhwast darj ho rahi hai...',
+    offlineConfirmBtn: 'Offline Cash Sponsorship Darkhwast Confirm Karein',
+    pendingCashKicker: 'OFFLINE PAYMENT PENDING · CASH TASDEEQ BAAQI',
+    pendingCashTitle: 'Hussaini Langar Sponsorship Darj Ho Gayi (Cash Baaqi)',
+    pendingCashSubtitle:
+      'JazakAllah Khair, {name}. Aapki Hussaini Langar sponsorship darkhwast darj kar li gayi hai. Barae karam cash taawun mukammal karne ke liye chuni hui tareekh par Maulai Growh Foundation tashreef layein.',
+    expectedCashPendingLabel: 'Mutawaqqa Cash Raqam (Pending)',
+    cashStatusBoxHeading: 'Cash Payment Status: Tasdeeq Baaqi (OFFLINE_PAYMENT_PENDING)',
+    cashStatusBoxBody:
+      'Foundation ke staff dwara rubaru cash tasdeeq kiye jaane ke baad hi aapka taawun PAID mark hoga aur live ₹15,00,000 Hussaini Langar tracker mein shamil hoga.',
+    plannedVisitDateHeading: 'Cash Payment ke Liye Muqarrar Tareekh',
+    foundationAddressHeading: 'Maulai Growh Foundation ka Pata',
+    verifiedKicker: 'PAYMENT TASDEEQ-SHUDA · OFFICIAL HUSSAINI LANGAR RECEIPT',
+    verifiedTitle: 'Shukriya — Sponsorship Confirm Ho Gayi',
+    verifiedSubtitle:
+      'JazakAllah Khair, {name}. Hussaini Langar (10 Muharram – Youm-e-Ashura) ke liye aapka tasdeeq-shuda taawun darj ho chuka hai aur live ledger mein shamil ho gaya hai.',
+    donationReceiptNoLabel: 'Official Receipt No.',
+    txnRefLabel: 'Payment / Transaction ID',
+    sendWhatsappBtn: 'WhatsApp par Tasdeeq Bhejein',
+    openWhatsappSummaryBtn: 'WhatsApp par Sponsorship Khulasa Kholein',
+    helplineHeading: 'Sponsor Raabta aur Helpline',
+    helplineDesc:
+      'Institutional transfers, NEFT/RTGS tasdeeq ya receipt madad ke liye humare official desk se seedha raabta karein.',
+    helplineWhatsappBtn: 'WhatsApp par Baat Karein',
+    securityBadgeNote: '256-bit SSL mehfooz · Tasdeeq-shuda Foundation payment channels · Audited ledger',
+    mobileStep1: 'Raqam',
+    mobileStep2: 'Tafseel',
+    mobileStep3: 'Payment',
+    mobileStepOf: 'Marhala {n} / 3',
+    mobileEdit: 'Badlein',
+    mobileCustomSub: '₹1 se shuru karke koi bhi raqam darj karein',
+    mobileQuickSelect: 'Fauri Intekhab',
+    mobileCeremonyToggle: 'Dua / Fatiha ke Naam aur Niyyat Shamil Karein',
+    mobileOptionalTag: 'Optional',
+    mobileNotesToggle: 'Khaas Note Shamil Karein (Optional)',
+    mobileOrScanQr: 'Ya QR Scan karein / UPI ID Copy karein',
+    mobileUpiSub: 'GPay · PhonePe',
+    mobileBankSub: 'NEFT · IMPS',
+    mobileOnlineSub: 'Card · NetBank',
+    mobileCashSub: 'Ajmer Office',
+    mobilePaymentSub: 'Koi bhi tariqa chunein · Fauri official receipt paayein',
+    mobileProceedWith: 'Aage Badhein · {amount}',
+    mobilePayNowWith: 'Payment Karein · {amount}',
+    mobileContactSection: 'Raabta Tafseelat',
+    mobileLocationSection: 'Maqam',
+    mobileConsentSection: 'Tasdeeq',
+    mobileCallNow: 'Call Karein',
+  },
 } as const;
 
 export function LangarRegistrationForm({
@@ -2155,6 +2256,14 @@ export function LangarRegistrationForm({
                       </span>{' '}
                       पर भेज दी गई है।
                     </>
+                  ) : language === 'ro' ? (
+                    <>
+                      Aapki official <strong>PDF Booking Tasdeeq Slip</strong> (jismein cash payment ki tareekh, Maulai Growh Foundation ka pata aur Google Maps QR code shamil hai) aapke email{' '}
+                      <span dir="ltr" className="font-mono text-white">
+                        {completedReceipt.sponsorEmail}
+                      </span>{' '}
+                      par bhej di gayi hai.
+                    </>
                   ) : (
                     <>
                       Your official <strong>PDF Booking Confirmation Slip</strong> (containing your
@@ -2289,6 +2398,14 @@ export function LangarRegistrationForm({
                     </span>{' '}
                     पर भेज दी गई है। फ़ाउंडेशन द्वारा भुगतान सत्यापन पूरा होते ही आपकी आधिकारिक सत्यापित रसीद स्वतः ईमेल कर दी जाएगी।
                   </>
+                ) : language === 'ro' ? (
+                  <>
+                    Aapki Hussaini Langar Sponsorship Tasdeeq Email (official Acknowledgement PDF ke saath){' '}
+                    <span dir="ltr" className="font-mono text-white">
+                      {completedReceipt.sponsorEmail}
+                    </span>{' '}
+                    par bhej di gayi hai. Foundation ki jaanib se payment tasdeeq mukammal hote hi aapki official receipt khud-ba-khud email kar di jayegi.
+                  </>
                 ) : (
                   <>
                     Your official Sponsorship Confirmation Email (with the Acknowledgement PDF
@@ -2327,6 +2444,14 @@ export function LangarRegistrationForm({
                       {completedReceipt.sponsorEmail}
                     </span>{' '}
                     पर ईमेल नहीं भेजा जा सका। कृपया नीचे दिए गए बटन से अपना आधिकारिक प्रायोजन पीडीएफ सीधे डाउनलोड कर लें।
+                  </>
+                ) : language === 'ro' ? (
+                  <>
+                    Aapki Hussaini Langar sponsorship mehfooz tarike se darj ho chuki hai, lekin is waqt{' '}
+                    <span dir="ltr" className="font-mono text-white">
+                      {completedReceipt.sponsorEmail}
+                    </span>{' '}
+                    par email nahi bheji ja saki. Barae karam neeche diye gaye button se apna official Sponsorship PDF seedha download kar lein aur Registration ID sambhal kar rakhein.
                   </>
                 ) : (
                   <>

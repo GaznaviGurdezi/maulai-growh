@@ -1426,6 +1426,8 @@ export function DonationPage() {
       ? 'اس رسید نمبر یا UTR / ٹرانزیکشن آئی ڈی کا کوئی ریکارڈ نہیں ملا۔ براہ کرم درست نمبر درج کریں۔'
       : isHindi
       ? 'इस रसीद नंबर या UTR / ट्रांज़ैक्शन आईडी का कोई रिकॉर्ड नहीं मिला। कृपया सही नंबर दर्ज करें।'
+      : language === 'ro'
+      ? 'Is Receipt No. ya UTR / Transaction ID ka koi record nahi mila. Barae karam sahih number darj karein.'
       : 'No donation or Deg booking record found for that Receipt No. or UTR / Transaction ID.';
 
     try {
@@ -3331,7 +3333,7 @@ export function DonationPage() {
                         : lookupResult.paymentMethod === 'bank_transfer'
                         ? dt.methodBank
                         : lookupResult.paymentMethod === 'desk_reservation'
-                        ? (isUrdu ? 'اجمیر ڈیسک بکنگ' : isHindi ? 'अजमेर डेस्क बुकिंग' : 'Ajmer Desk Reservation')
+                        ? (isUrdu ? 'اجمیر ڈیسک بکنگ' : isHindi ? 'अजमेर डेस्क बुकिंग' : language === 'ro' ? 'Ajmer Desk Booking' : 'Ajmer Desk Reservation')
                         : dt.methodGateway}
                     </p>
                   </div>

@@ -31,5 +31,16 @@ export const khuddamTranslations = {
     sec2Title: "खुद्दाम-ए-ख्वाजा का पवित्र वंश",
     sec2P1: "खादिम, जिन्हें सैयदजादगान के नाम से भी जाना जाता है, हज़रत ख्वाजा सैयद फखरुद्दीन गुर्देज़ी (र.अ.) के सीधे वंशज हैं। 850 से अधिक वर्षों तक, उन्होंने हज़रत ख्वाजा मोइनुद्दीन हसन चिश्ती (अ.स.) की दरगाह की सेवा करने की पवित्र जिम्मेदारी को ईमानदारी से संरक्षित किया है, इसकी सदियों पुरानी परंपराओं, अनुष्ठानों और आध्यात्मिक विरासत की रक्षा की है।",
     sec2P2: "पवित्र दरगाह के वंशानुगत संरक्षकों के रूप में, वे मज़ार-ए-पाक को खोलने और बंद करने, पवित्र तोशखाना की देखभाल करने, पारंपरिक धार्मिक अनुष्ठान करने, दुनिया भर के भक्तों का स्वागत करने और ख्वाजा गरीब नवाज़ (अ.स.) का आशीर्वाद चाहने वाले सभी लोगों के लिए प्रार्थना करने का काम जारी रखते हैं। हर पीढ़ी के माध्यम से, वे खिदमत, आस्था, करुणा और आतिथ्य की कालातीत विरासत को संरक्षित करने के लिए समर्पित रहे हैं।"
+  },
+  ro: {
+    heading: "Khuddam-e-Khwaja",
+    subheading: "Hazrat Khwaja Moinuddin Hasan Chishti (A.S.), Ajmer Sharif Ki Muqaddas Dargah Mein 850 Saal Se Zyada Ki Paak Khidmat",
+    sec1Title: "Hazrat Khwaja Syed Fakhruddin Gurdezi (R.A.)",
+    sec1P1: "Hazrat Khwaja Syed Fakhruddin Gurdezi (R.A.) 544 Hijri mein Gurdez mein paida hone wale ek muazziz Hussaini Syed the. Aap Hazrat Khwaja Moinuddin Hasan Chishti (A.S.) ke chachere bhai, roohani saathi aur Khadim-e-Khas the. Hazrat Khwaja Usman Harwani (A.S.) ki hidayat par aap Khwaja Garib Nawaz (A.S.) ke saath Hindustan tashreef laaye aur poori zindagi poore khuloos aur aqeedat ke saath unki khidmat mein rahe.",
+    sec1P2: "Hazrat Khwaja Syed Fakhruddin Gurdezi (R.A.) ko Khanqah aur Langar Khana ke rozmarra intezamat saunpe gaye the, taaki khidmat ka har kaam ajizi aur behtareen tareeqe se anjam diya jaye.",
+    sec1P3: "Hazrat Khwaja Moinuddin Hasan Chishti (A.S.) ke wisaal ke baad bhi Hazrat Khwaja Syed Fakhruddin Gurdezi (R.A.) 25 Rajab 642 Hijri (1245 CE) tak Dargah Sharif ki khidmat karte rahe. Aapko Mazar-e-Pak ke qareeb us hujre mein dafn kiya gaya jise aaj Toshkhana kaha jata hai, jahan aapka salana Urs bade adab aur aqeedat se manaya jata hai.",
+    sec2Title: "Khuddam-e-Khwaja Ka Muqaddas Silsila",
+    sec2P1: "Khadim hazrat, jinhein Syedzadgan bhi kaha jata hai, Hazrat Khwaja Syed Fakhruddin Gurdezi (R.A.) ki barah-e-rast aulad hain. 850 saal se zyada arse se woh Hazrat Khwaja Moinuddin Hasan Chishti (A.S.) ki Dargah Sharif ki khidmat ki muqaddas zimmedari bakhubi nibha rahe hain aur sadiyon purani riwayaat aur roohani virasat ki hifazat kar rahe hain.",
+    sec2P2: "Dargah Sharif ke maurusi khuddam hone ke naate woh Mazar-e-Pak kholne aur band karne, muqaddas Toshkhana ki dekhbhal, riwayati rasoomat ada karne, duniya bhar se aane wale zaireen ka istaqbal karne aur Khwaja Garib Nawaz (A.S.) ki bargah mein sabke liye dua karne ki khidmat jari rakhe hue hain."
   }
 };

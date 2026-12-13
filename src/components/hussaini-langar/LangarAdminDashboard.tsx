@@ -239,7 +239,8 @@ export const LangarAdminDashboard: React.FC<LangarAdminDashboardProps> = ({
   const [resendingOtp, setResendingOtp] = useState(false);
 
   const { language } = useLanguage();
-  const t = ADMIN_COPY[language] || ADMIN_COPY.en;
+  const adminLang: 'en' | 'ur' | 'hi' = language === 'ur' || language === 'hi' ? language : 'en';
+  const t = ADMIN_COPY[adminLang] || ADMIN_COPY.en;
 
   const [overview, setOverview] = useState<AdminOverviewResponse | null>(null);
   const [loadingOverview, setLoadingOverview] = useState(false);

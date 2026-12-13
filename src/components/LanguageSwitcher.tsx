@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "motion/react";
-import { useLanguage, Language } from "../context/LanguageContext";
+import { useLanguage, Language, ENABLE_ROMAN_LANGUAGE } from "../context/LanguageContext";
 import { Globe, Check } from "lucide-react";
 import React, { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
@@ -17,6 +17,7 @@ export function LanguageSwitcher({ inNavbar = false, mobile = false }: LanguageS
 
   const languages: { code: Language; label: string }[] = [
     { code: "en", label: "English" },
+    ...(ENABLE_ROMAN_LANGUAGE ? [{ code: "ro" as Language, label: "Roman" }] : []),
     { code: "ur", label: "اردو" },
     { code: "hi", label: "हिन्दी" },
   ];
@@ -103,16 +104,21 @@ export function LanguageSwitcher({ inNavbar = false, mobile = false }: LanguageS
         type="button"
         onClick={handleToggle}
         aria-label="Switch Language"
-        className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
+        className={`flex items-center gap-1 lg:gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
           mobile
             ? "h-8 px-2 sm:px-2.5 bg-black/80 border border-[#d4af37]/60 rounded-[3px] shadow-[0_0_12px_rgba(212,175,55,0.25)] active:scale-95 hover:border-[#d4af37]"
             : inNavbar
-            ? "px-3 py-2 bg-transparent border-none hover:bg-brand-white/5"
+            ? "px-1.5 sm:px-2 lg:px-3 py-1.5 lg:py-2 bg-transparent border-none hover:bg-brand-white/5"
             : "px-3 py-2 bg-brand-black/80 backdrop-blur-md border border-brand-gold/30 rounded-none hover:bg-brand-white/5"
         } transition-all duration-300 text-brand-gold`}
       >
-        <Globe size={mobile ? 15 : (inNavbar ? 24 : 18)} className="text-brand-gold shrink-0" />
-        <span className={`font-serif ${mobile ? "text-[11px] font-bold" : (inNavbar ? "text-[15px]" : "text-[13px]")} uppercase tracking-wider drop-shadow text-brand-gold`}>
+        <Globe
+          size={mobile ? 15 : 18}
+          className={`text-brand-gold shrink-0 ${
+            !mobile && inNavbar ? "w-4 h-4 sm:w-[18px] sm:h-[18px] lg:w-6 lg:h-6" : ""
+          }`}
+        />
+        <span className={`font-serif ${mobile ? "text-[11px] font-bold" : (inNavbar ? "text-[12px] sm:text-[13px] lg:text-[15px]" : "text-[13px]")} uppercase tracking-wider drop-shadow text-brand-gold`}>
           {languages.find(l => l.code === language)?.code}
         </span>
       </button>

@@ -106,7 +106,7 @@ export function HussainiLangar() {
                 {/* Image 1 */}
                 <div 
                   className="relative w-full cursor-pointer group lg:scale-[1.05]"
-                  onClick={() => setSelectedImage("/langar-fatimiyyah.png")}
+                  onClick={() => setSelectedImage("/langar-fatimiyyah.jpg")}
                 >
                   <div className="absolute inset-0 bg-[#ff0000]/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                   
@@ -118,14 +118,14 @@ export function HussainiLangar() {
                   
                   <div className="relative w-full overflow-hidden border border-[#550000] z-10 bg-[#050000]">
                     <div className="absolute inset-0 bg-[#ff0000]/20 mix-blend-color z-10 group-hover:opacity-0 transition-opacity duration-700 pointer-events-none"></div>
-                    <img src="/langar-fatimiyyah.png" alt="Hussaini Langar community gathering at Ajmer Sharif organised by Maulai Growh Foundation" loading="lazy" decoding="async" className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-1000 grayscale-[30%] group-hover:grayscale-0" />
+                    <img src="/langar-fatimiyyah.jpg" alt="Hussaini Langar community gathering at Ajmer Sharif organised by Maulai Growh Foundation" loading="lazy" decoding="async" className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-1000 grayscale-[30%] group-hover:grayscale-0" />
                   </div>
                 </div>
                 
                 {/* Image 2 */}
                 <div 
                   className="relative w-full cursor-pointer group mt-8 sm:mt-12 lg:scale-[1.05]"
-                  onClick={() => setSelectedImage("/langar.png")}
+                  onClick={() => setSelectedImage("/langar.jpg")}
                 >
                   <div className="absolute inset-0 bg-[#ff0000]/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
                   
@@ -137,7 +137,7 @@ export function HussainiLangar() {
                   
                   <div className="relative w-full overflow-hidden border border-[#550000] z-10 bg-[#050000]">
                     <div className="absolute inset-0 bg-[#ff0000]/20 mix-blend-color z-10 group-hover:opacity-0 transition-opacity duration-700 pointer-events-none"></div>
-                    <img src="/langar.png" alt="Hussaini Langar meal preparation at Jhalra Sharif, Ajmer Sharif" loading="lazy" decoding="async" className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-1000 grayscale-[30%] group-hover:grayscale-0" />
+                    <img src="/langar.jpg" alt="Hussaini Langar meal preparation at Jhalra Sharif, Ajmer Sharif" loading="lazy" decoding="async" className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-1000 grayscale-[30%] group-hover:grayscale-0" />
                   </div>
                 </div>
               </div>
@@ -309,7 +309,7 @@ export function HussainiLangar() {
            className="flex justify-center mb-32 md:mb-48 px-4"
         >
           <div className="inline-flex items-center justify-center border-y border-[#330000] py-6 px-2 sm:px-10 w-full md:w-auto mx-auto overflow-hidden">
-            <p className={`text-[#ff0000] ${language === 'en' ? 'text-[12px] min-[360px]:text-[13px] min-[400px]:text-[14.5px] md:text-[18px] text-center' : (language === 'ur' ? 'text-[12px] min-[360px]:text-[13px] min-[400px]:text-[14.5px] md:text-[30px] font-["Noto_Naskh_Arabic"]' : (language === 'hi' ? 'text-[12px] min-[360px]:text-[13px] min-[400px]:text-[14.5px] md:text-[28px] hi-font-asar font-bold' : 'text-[12px] md:text-[18px]'))} font-semibold tracking-normal min-[360px]:tracking-[0.03em] sm:tracking-[0.15em] uppercase text-center md:whitespace-nowrap ${language === 'ur' || language === 'hi' ? '' : t.fontClassSans}`}>
+            <p className={`text-[#ff0000] ${language === 'en' || language === 'ro' ? 'text-[12px] min-[360px]:text-[13px] min-[400px]:text-[14.5px] md:text-[18px] text-center' : (language === 'ur' ? 'text-[12px] min-[360px]:text-[13px] min-[400px]:text-[14.5px] md:text-[30px] font-["Noto_Naskh_Arabic"]' : (language === 'hi' ? 'text-[12px] min-[360px]:text-[13px] min-[400px]:text-[14.5px] md:text-[28px] hi-font-asar font-bold' : 'text-[12px] md:text-[18px]'))} font-semibold tracking-normal min-[360px]:tracking-[0.03em] sm:tracking-[0.15em] uppercase text-center md:whitespace-nowrap ${language === 'ur' || language === 'hi' ? '' : t.fontClassSans}`}>
               {language === 'en' ? (
                 <>
                   <span className="block whitespace-normal md:whitespace-nowrap">Due to unavoidable<br className="md:hidden" /> circumstances,</span>
@@ -361,7 +361,7 @@ export function HussainiLangar() {
                 
                 <div className="relative">
                   <span className="absolute -top-6 -left-6 text-[80px] text-[#ff0000]/10 font-serif leading-none select-none hidden lg:block">"</span>
-                  <p className={`text-[#e0e0e0] ${language === 'ur' ? 'font-["Noto_Nastaliq_Urdu"] text-[16px] md:text-[18px] lg:text-[24px] leading-[2] md:leading-[62px] not-italic' : (language === 'hi' ? 'text-[16px] md:text-[18px] lg:text-[23px] leading-[2] md:leading-[45px] hi-font-arial not-italic' : (language === 'en' ? 'text-[16px] md:text-[18px] lg:text-[20px] leading-[2.2] font-serif not-italic md:italic text-center' : 'text-[15px] md:text-[18px] lg:text-[20px] leading-[2.2] font-serif italic'))} no-underline relative z-10 text-justify lg:text-center max-w-4xl mx-auto langar-urdu-vision-quote`}>
+                  <p className={`text-[#e0e0e0] ${language === 'ur' ? 'font-["Noto_Nastaliq_Urdu"] text-[16px] md:text-[18px] lg:text-[24px] leading-[2] md:leading-[62px] not-italic' : (language === 'hi' ? 'text-[16px] md:text-[18px] lg:text-[23px] leading-[2] md:leading-[45px] hi-font-arial not-italic' : (language === 'en' || language === 'ro' ? 'text-[16px] md:text-[18px] lg:text-[20px] leading-[2.2] font-serif not-italic md:italic text-center' : 'text-[15px] md:text-[18px] lg:text-[20px] leading-[2.2] font-serif italic'))} no-underline relative z-10 text-justify lg:text-center max-w-4xl mx-auto langar-urdu-vision-quote`}>
                     {formatDarood(lt.vision1)}
                   </p>
                   <span className="absolute -bottom-10 -right-2 text-[80px] text-[#ff0000]/10 font-serif leading-none select-none rotate-180 hidden lg:block">"</span>

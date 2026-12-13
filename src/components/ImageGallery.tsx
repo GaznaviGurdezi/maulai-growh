@@ -9,7 +9,7 @@ export function ImageGallery() {
   const [activeFolderId, setActiveFolderId] = useState<string | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const langKey = (language === 'ur' || language === 'hi') ? language : 'en';
+  const langKey = (language === 'ur' || language === 'hi' || language === 'ro') ? language : 'en';
   const ui = galleryUI[langKey];
 
   const activeFolder = galleryFolders.find(f => f.id === activeFolderId);
@@ -69,7 +69,7 @@ export function ImageGallery() {
                   }
                 : language === 'hi'
                 ? { fontFamily: "'Amita', cursive, sans-serif", fontSize: "50px" }
-                : language === 'en'
+                : (language === 'en' || language === 'ro')
                 ? { fontSize: "55px" }
                 : undefined
             }
@@ -88,7 +88,7 @@ export function ImageGallery() {
                   }
                 : language === 'hi'
                 ? { fontFamily: "Arial, sans-serif", fontStyle: "normal", fontSize: "23px" }
-                : language === 'en'
+                : (language === 'en' || language === 'ro')
                 ? { fontStyle: "italic", fontSize: "20px" }
                 : { fontStyle: "italic" }
             }
@@ -192,13 +192,13 @@ export function ImageGallery() {
                   <div>
                     <h3 
                       className={`text-3xl md:text-4xl text-brand-gold mb-2 ${t.fontClassSerif}`}
-                      style={language === 'ur' ? { fontSize: "60px", fontFamily: "'Lateef', serif", fontWeight: "normal" } : (language === 'hi' ? { fontSize: "50px" } : (language === 'en' ? { fontSize: "40px" } : undefined))}
+                      style={language === 'ur' ? { fontSize: "60px", fontFamily: "'Lateef', serif", fontWeight: "normal" } : (language === 'hi' ? { fontSize: "50px" } : (language === 'en' || language === 'ro' ? { fontSize: "40px" } : undefined))}
                     >
                       {activeFolder?.name[langKey]}
                     </h3>
                     <p 
                       className={`text-gray-400 text-sm md:text-base max-w-2xl ${t.fontClassSans}`}
-                      style={language === 'ur' ? { fontSize: "21px", lineHeight: "1.8" } : (language === 'hi' ? { fontSize: "20px", fontFamily: "Arial, sans-serif" } : (language === 'en' ? { fontSize: "19px" } : undefined))}
+                      style={language === 'ur' ? { fontSize: "21px", lineHeight: "1.8" } : (language === 'hi' ? { fontSize: "20px", fontFamily: "Arial, sans-serif" } : (language === 'en' || language === 'ro' ? { fontSize: "19px" } : undefined))}
                     >
                       {activeFolder?.description[langKey]}
                     </p>
@@ -206,7 +206,7 @@ export function ImageGallery() {
                   <button 
                     onClick={() => setActiveFolderId(null)} 
                     className="shrink-0 inline-flex items-center text-brand-gold hover:text-black hover:bg-brand-gold transition-colors gap-2 text-xs uppercase tracking-widest font-bold px-5 py-2.5 rounded-full border border-brand-gold/50 cursor-pointer"
-                    style={language === 'ur' ? { fontSize: "20px" } : (language === 'hi' ? { fontSize: "20px" } : (language === 'en' ? { fontSize: "15px" } : undefined))}
+                    style={language === 'ur' ? { fontSize: "20px" } : (language === 'hi' ? { fontSize: "20px" } : (language === 'en' || language === 'ro' ? { fontSize: "15px" } : undefined))}
                   >
                     {language === 'ur' ? <ArrowRight size={16} /> : <ArrowLeft size={16} />}
                     {ui.backToAlbums}

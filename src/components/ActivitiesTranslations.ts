@@ -43,5 +43,20 @@ export const activitiesTranslations = {
     s5Title: "हुसैनी लंगर",
     s5Desc: "आगंतुकों और जरूरतमंदों के लिए मुफ्त भोजन तैयार करने और वितरण का समर्थन करें।",
     bookNow: "अभी बुक करें"
+  },
+  ro: {
+    title: "Khidmat",
+    subtitle: "Hamare roohani aur falahi programs ke zariye aqeedat aur khidmat ke nek kaamon mein hissa lein.",
+    s1Title: "Phool Peshgi",
+    s1Desc: "Adab aur aqeedat ke taur par taaza phool pesh karein.",
+    s2Title: "Chadar Peshgi",
+    s2Desc: "Muqaddas Dargah Sharif par pesh karne ke liye chadar ka intezam karein.",
+    s3Title: "Deg / Niyaz Ka Intezam",
+    s3Desc: "Zaireen aur aqeedatmand logon ke liye Deg, Niyaz ya Tabarruk ka intezam aur taqseem karein.",
+    s4Title: "Shamiana Khidmat",
+    s4Desc: "Mazhabi mehfilon aur taqreebat ke liye shamiana aur intezam mein hissa dalein.",
+    s5Title: "Hussaini Langar",
+    s5Desc: "Zaireen aur zarooratmand logon ke liye muft khane ki tayyari aur taqseem mein madad karein.",
+    bookNow: "Abhi Book Karein"
   }
 };

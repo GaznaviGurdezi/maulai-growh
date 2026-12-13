@@ -79,5 +79,32 @@ export const contactTranslations = {
     stayConnected: "हमसे जुड़े रहें",
     followUs: "सोशल मीडिया पर हमारी आध्यात्मिक यात्रा और अपडेट के लिए हमें फॉलो करें",
     supportOurMission: "हमारे मिशन का समर्थन करें"
+  },
+  ro: {
+    connectWithUs: "Hamare Saath Judein",
+    togetherDifference: "Mil Kar Hum Behtari La Sakte Hain",
+    supportQuote: "\"Aapka ta'awun humein Ahlul Bayt (A.S.) aur Hazrat Khwaja Moinuddin Hasan Chishti (A.S.) ki taaleemat ki roshni mein khidmat ki is azeem virasat ko jari rakhne ki taaqat deta hai. Aapka har hissa zarooratmand logon ke liye nayi umeed laata hai.\"",
+    title: "Rabta Karein",
+    subtitle: "Hum Aapki Khidmat, Madad aur Rahnumai Ke Liye Haazir Hain.",
+    getInTouch: "Rabta Karein",
+    officeAddress: "Daftar Ka Pata",
+    officeDetails: "381/6, Post box 102, Hotel Khawaja Mahal, Langar Khana Street, Near - Dargah Sarif Sufism, Ajmer - 305001, Rajasthan (India)",
+    phoneNumber: "Phone Number",
+    emailAddress: "Email Address",
+    visitUs: "Yahan Tashreef Layein",
+    getConnected: "Rabte Mein Rahein",
+    sendMessage: "Paigham Bhejein",
+    thankYou: "Shukriya!",
+    msgReceived: "Aapka paigham mil gaya hai. Hum jald hi khuloos ke saath aapse rabta karenge.",
+    formFullName: "Poora Naam",
+    formEmail: "Email Address",
+    formMobile: "Mobile Number",
+    formSubject: "Mauzoo (Subject)",
+    formMessage: "Aapka Paigham",
+    sendBtn: "Paigham Bhejein",
+    sendingBtn: "Bheja ja raha hai...",
+    stayConnected: "Hamare Saath Jude Rahein",
+    followUs: "Social media par hamare roohani safar aur taaza updates ke liye follow karein",
+    supportOurMission: "Hamare Maqsad Ka Saath Dein"
   }
 };

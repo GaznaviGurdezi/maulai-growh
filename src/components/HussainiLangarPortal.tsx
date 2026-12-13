@@ -357,6 +357,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
           ? 'براہ کرم ریفرنس آئی ڈی، رسید نمبر، موبائل نمبر یا ای میل درج کریں۔'
           : language === 'hi'
           ? 'कृपया रेफरेंस आईडी, रसीद नंबर, मोबाइल नंबर या ईमेल दर्ज करें।'
+          : language === 'ro'
+          ? 'Barae karam apna Reference ID, Receipt No., Mobile Number ya Email darj karein.'
           : 'Please enter your Reference ID, Receipt No., Mobile Number, or Email.'
       );
       return;
@@ -376,6 +378,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
               ? '₹5,000 یا اس سے زیادہ کی تصدیق شدہ (ادا) رقم کا ریکارڈ نہیں ملا۔'
               : language === 'hi'
               ? '₹5,000 या उससे अधिक का सत्यापित (भुगतान पूर्ण) दान रिकॉर्ड नहीं मिला।'
+              : language === 'ro'
+              ? 'In tafseelat par ₹5,000 ya is se zyada ka koi tasdeeq-shuda taawun record nahi mila.'
               : 'No verified paid donation of ₹5,000+ found for these details.')
         );
         return;
@@ -400,6 +404,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
           ? 'نیٹ ورک خرابی۔ براہ کرم دوبارہ کوشش کریں۔'
           : language === 'hi'
           ? 'नेटवर्क त्रुटि। कृपया पुनः प्रयास करें।'
+          : language === 'ro'
+          ? 'Network kharabi. Barae karam dobara koshish karein.'
           : 'Network error while verifying donor access. Please try again.'
       );
     } finally {
@@ -736,6 +742,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                             ? '₹5,000+ ادا شدہ ڈونر؟'
                             : language === 'hi'
                             ? '₹5,000+ भुगतान दानदाता?'
+                            : language === 'ro'
+                            ? '₹5,000+ Ada-shuda Donor?'
                             : 'Paid ₹5,000+ Donor?'}
                         </span>
                       </button>
@@ -752,6 +760,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                           ? 'تصدیق شدہ فنڈز دیکھنے کے لیے اپنی ₹5,000+ ادا شدہ رسید کی تصدیق کریں'
                           : language === 'hi'
                           ? 'सत्यापित फंड्स देखने के लिए अपनी ₹5,000+ भुगतान रसीद सत्यापित करें'
+                          : language === 'ro'
+                          ? 'Live Tasdeeq-shuda Funds dekhne ke liye apni ₹5,000+ Receipt tasdeeq karein'
                           : 'Verify your ₹5,000+ Paid Donation to view Live Verified Funds'}
                       </div>
                       <div className="flex flex-col sm:flex-row gap-2">
@@ -767,6 +777,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                               ? 'ریفرنس آئی ڈی، رسید نمبر، موبائل یا ای میل'
                               : language === 'hi'
                               ? 'रेफरेंस आईडी, रसीद नंबर, मोबाइल या ईमेल'
+                              : language === 'ro'
+                              ? 'Reference ID, Receipt No., Mobile ya Email'
                               : 'Reference ID, Receipt No., Mobile, or Email'
                           }
                           className="flex-1 min-h-[46px] lg:min-h-0 rounded-xl lg:rounded-none px-3.5 lg:px-3 py-2 text-base lg:text-xs bg-[#050000] border border-[#4a0c0c] lg:border-[#4a0000] text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-[#ff0000]"
@@ -781,11 +793,15 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                               ? 'تصدیق...'
                               : language === 'hi'
                               ? 'सत्यापन...'
+                              : language === 'ro'
+                              ? 'Tasdeeq ho rahi hai...'
                               : 'Verifying...'
                             : language === 'ur'
                             ? 'دیکھیں'
                             : language === 'hi'
                             ? 'अनलॉक करें'
+                            : language === 'ro'
+                            ? 'Unlock Karein'
                             : 'Unlock'}
                         </button>
                       </div>
@@ -885,6 +901,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                               ? `تصدیق شدہ ₹5,000+ ڈونر رسائی${summary.donorAccessName ? ` · ${summary.donorAccessName}` : ''}`
                               : language === 'hi'
                               ? `सत्यापित ₹5,000+ दानदाता एक्सेस${summary.donorAccessName ? ` · ${summary.donorAccessName}` : ''}`
+                              : language === 'ro'
+                              ? `Tasdeeq-shuda ₹5,000+ Donor Access${summary.donorAccessName ? ` · ${summary.donorAccessName}` : ''}`
                               : `Verified ₹5,000+ Paid Donor Access${summary.donorAccessName ? ` · ${summary.donorAccessName}` : ''}`}
                           </span>
                         </span>
@@ -893,7 +911,7 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                           onClick={handleLockVerifiedFunds}
                           className="text-[10px] uppercase tracking-wider text-stone-300 hover:text-white underline shrink-0 cursor-pointer"
                         >
-                          {language === 'ur' ? 'لاک کریں' : language === 'hi' ? 'लॉक' : 'Lock'}
+                          {language === 'ur' ? 'لاک کریں' : language === 'hi' ? 'लॉक' : language === 'ro' ? 'Lock Karein' : 'Lock'}
                         </button>
                       </div>
 
@@ -1183,7 +1201,7 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                   <div className="relative overflow-hidden rounded-xl lg:rounded-none">
                     <div className="absolute inset-0 bg-[#ff0000]/15 mix-blend-color z-10 group-hover:opacity-0 transition-opacity duration-500 pointer-events-none" />
                     <img
-                      src="/langar-fatimiyyah.png"
+                      src="/langar-fatimiyyah.jpg"
                       alt={lt.heritageCaption2}
                       loading="lazy"
                       decoding="async"
@@ -1199,7 +1217,7 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                     <div className="relative overflow-hidden rounded-xl lg:rounded-none">
                       <div className="absolute inset-0 bg-[#ff0000]/15 mix-blend-color z-10 group-hover:opacity-0 transition-opacity duration-500 pointer-events-none" />
                       <img
-                        src="/langar.png"
+                        src="/langar.jpg"
                         alt={lt.heritageCardTitle}
                         loading="lazy"
                         decoding="async"
@@ -1441,7 +1459,7 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                         alt: lt.hussainiLangar,
                       },
                       {
-                        src: '/langar-fatimiyyah.png',
+                        src: '/langar-fatimiyyah.jpg',
                         alt: lt.heritageCaption2,
                       },
                     ].map((photo, idx) => (
@@ -1471,7 +1489,7 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                   <div className="divide-y divide-[#2e0000] border-t border-b border-[#330000]">
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-xs text-stone-400">
-                        {isUrdu ? 'مہمانوں کی ضیافت' : language === 'hi' ? 'मेहमानों की ज़ियाफ़त' : 'Guests Served'}
+                        {isUrdu ? 'مہمانوں کی ضیافت' : language === 'hi' ? 'मेहमानों की ज़ियाफ़त' : language === 'ro' ? 'Mehmaanon ki Ziyafat' : 'Guests Served'}
                       </span>
                       <span
                         dir="ltr"
@@ -1767,6 +1785,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                     ? 'فاؤنڈیشن انتظامیہ: اسپانسرشپ تصدیق، آف لائن کیش قطار، پی ڈی ایف اور ای میل لاگز کے لیے ایڈمن ڈیش بورڈ کھولیں۔'
                     : language === 'hi'
                     ? 'फाउंडेशन प्रशासन: प्रायोजन सत्यापन, ऑफलाइन कैश कतार, PDF और ईमेल लॉग्स के लिए एडमिन डैशबोर्ड खोलें।'
+                    : language === 'ro'
+                    ? 'Foundation Intezamia: Sponsorship tasdeeq, offline cash queue, official PDFs aur email logs ke liye Admin Dashboard kholein.'
                     : 'Foundation Administration: Manage sponsor verifications, offline cash queue, official PDFs & email logs.'}
                 </span>
               </div>
@@ -1809,34 +1829,34 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
 
           const eventSpecs = [
             {
-              label: isUrdu ? 'کل مہمان' : language === 'hi' ? 'कुल मेहमान' : 'Total Guests',
+              label: isUrdu ? 'کل مہمان' : language === 'hi' ? 'कुल मेहमान' : language === 'ro' ? 'Kul Mehmaan' : 'Total Guests',
               value: '10,000',
               isNumeric: true,
-              note: isUrdu ? 'باوقار ضیافت' : language === 'hi' ? 'सम्मानपूर्वक भोजन' : 'Served with dignity',
+              note: isUrdu ? 'باوقار ضیافت' : language === 'hi' ? 'सम्मानपूर्वक भोजन' : language === 'ro' ? 'Ba-waqar ziyafat' : 'Served with dignity',
             },
             {
-              label: isUrdu ? 'مرکزی طعام · دیگیں' : language === 'hi' ? 'मुख्य भोजन · देग' : 'Main Food · Cauldrons',
-              value: isUrdu ? '30 دیگ نہاری' : language === 'hi' ? '30 देग नहारी' : '30 Degs · Nahari',
+              label: isUrdu ? 'مرکزی طعام · دیگیں' : language === 'hi' ? 'मुख्य भोजन · देग' : language === 'ro' ? 'Markazi Khana · Degein' : 'Main Food · Cauldrons',
+              value: isUrdu ? '30 دیگ نہاری' : language === 'hi' ? '30 देग नहारी' : language === 'ro' ? '30 Deg Nahari' : '30 Degs · Nahari',
               isNumeric: false,
-              note: isUrdu ? 'تازہ پکوائی' : language === 'hi' ? 'ताज़ा पाक-व्यवस्था' : 'Freshly slow-cooked',
+              note: isUrdu ? 'تازہ پکوائی' : language === 'hi' ? 'ताज़ा पाक-व्यवस्था' : language === 'ro' ? 'Taaza pakwai' : 'Freshly slow-cooked',
             },
             {
-              label: isUrdu ? 'تندور اور روٹی' : language === 'hi' ? 'तंदूर एवं रोटी' : 'Tandoor & Bread',
-              value: isUrdu ? 'تندوری روٹی' : language === 'hi' ? 'तंदूरी रोटी' : 'Tandoori Roti',
+              label: isUrdu ? 'تندور اور روٹی' : language === 'hi' ? 'तंदूर एवं रोटी' : language === 'ro' ? 'Tandoor aur Roti' : 'Tandoor & Bread',
+              value: isUrdu ? 'تندوری روٹی' : language === 'hi' ? 'तंदूरी रोटी' : language === 'ro' ? 'Tandoori Roti' : 'Tandoori Roti',
               isNumeric: false,
-              note: isUrdu ? 'لنگر گاہ پر تندور' : language === 'hi' ? 'स्थल पर ही तंदूर' : 'On-site venue tandoor',
+              note: isUrdu ? 'لنگر گاہ پر تندور' : language === 'hi' ? 'स्थल पर ही तंदूर' : language === 'ro' ? 'Langar maqam par tandoor' : 'On-site venue tandoor',
             },
             {
-              label: isUrdu ? 'خدمت گار عملہ' : language === 'hi' ? 'परोसने का स्टाफ' : 'Serving Staff',
-              value: isUrdu ? '50 افراد' : language === 'hi' ? '50 व्यक्ति' : '50 Persons',
+              label: isUrdu ? 'خدمت گار عملہ' : language === 'hi' ? 'परोसने का स्टाफ' : language === 'ro' ? 'Khidmatgar Amla' : 'Serving Staff',
+              value: isUrdu ? '50 افراد' : language === 'hi' ? '50 व्यक्ति' : language === 'ro' ? '50 Afraad' : '50 Persons',
               isNumeric: false,
-              note: isUrdu ? 'منظم خدمت' : language === 'hi' ? 'समर्पित सेवा दल' : 'Dedicated team',
+              note: isUrdu ? 'منظم خدمت' : language === 'hi' ? 'समर्पित सेवा दल' : language === 'ro' ? 'Munazzam khidmat team' : 'Dedicated team',
             },
             {
-              label: isUrdu ? 'خدمت کا انداز' : language === 'hi' ? 'परोसने की शैली' : 'Serving Arrangement',
-              value: isUrdu ? 'دسترخوان' : language === 'hi' ? 'पंगत बैठक' : 'Seated Dining Spread',
+              label: isUrdu ? 'خدمت کا انداز' : language === 'hi' ? 'परोसने की शैली' : language === 'ro' ? 'Khidmat ka Andaaz' : 'Serving Arrangement',
+              value: isUrdu ? 'دسترخوان' : language === 'hi' ? 'पंगत बैठक' : language === 'ro' ? 'Dastarkhwan' : 'Seated Dining Spread',
               isNumeric: false,
-              note: isUrdu ? 'پلیٹ اور کٹوریوں میں' : language === 'hi' ? 'प्लेट एवं कटोरियों में' : 'Plates & Bowls',
+              note: isUrdu ? 'پلیٹ اور کٹوریوں میں' : language === 'hi' ? 'प्लेट एवं कटोरियों में' : language === 'ro' ? 'Plates aur Katoriyon mein' : 'Plates & Bowls',
             },
           ];
 
@@ -1895,6 +1915,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                               ? 'تصدیق شدہ عطیہ کنندہ'
                               : language === 'hi'
                               ? 'सत्यापित दानदाता एक्सेस'
+                              : language === 'ro'
+                              ? 'Tasdeeq-shuda ₹5,000+ Donor'
                               : 'Verified ₹5,000+ Donor'}
                           </span>
                           <button
@@ -1902,7 +1924,7 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                             onClick={handleLockVerifiedFunds}
                             className={`text-stone-400 hover:text-white underline underline-offset-4 cursor-pointer ${isUrdu ? 'font-urdu text-xs' : 'text-[11px] uppercase tracking-wider'}`}
                           >
-                            {isUrdu ? 'چھپائیں' : language === 'hi' ? 'लॉक करें' : 'Lock'}
+                            {isUrdu ? 'چھپائیں' : language === 'hi' ? 'लॉक करें' : language === 'ro' ? 'Lock Karein' : 'Lock'}
                           </button>
                         </div>
                         {summary.donorAccessName && (
@@ -1915,6 +1937,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                             ? 'لائیو جمع شدہ فنڈز اور مد وار مصارف خودکار کھل چکے ہیں'
                             : language === 'hi'
                             ? 'लाइव संग्रह, वास्तविक व्यय एवं प्रगति स्वतः अनलॉक हैं'
+                            : language === 'ro'
+                            ? 'Live jama funds, kharch aur progress khud-ba-khud unlock hain'
                             : 'Live collections, expenses & progress unlocked automatically'}
                         </div>
                       </div>
@@ -1982,6 +2006,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                         ? 'حسینی لنگر کا باضابطہ انتظام · 10,000 مہمان'
                         : language === 'hi'
                         ? 'हुसैनी लंगर की आधिकारिक व्यवस्था · 10,000 मेहमान'
+                        : language === 'ro'
+                        ? 'Hussaini Langar ka Official Intezaam · 10,000 Mehmaan'
                         : 'Official Hussaini Langar Arrangement · 10,000 Guests'}
                     </div>
                   </div>
@@ -1990,6 +2016,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                       ? 'دسترخوان بچھا کر پلیٹوں اور کٹوریوں میں باوقار ضیافت'
                       : language === 'hi'
                       ? 'पंगत की चादरों पर प्लेट एवं कटोरियों में सम्मानपूर्वक भोजन'
+                      : language === 'ro'
+                      ? 'Dastarkhwan par plates aur katoriyon mein ba-waqar ziyafat'
                       : 'Seated floor dining spread with plates & bowls'}
                   </div>
                 </div>
@@ -2085,6 +2113,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                           ? 'انتباہ: مصارف جمع شدہ نذرانے سے زائد ہیں'
                           : language === 'hi'
                           ? 'चेतावनी: व्यय एकत्रित राशि से अधिक है'
+                          : language === 'ro'
+                          ? 'Itela: Kharch jama shuda raqam se zyada hai'
                           : 'Alert: Utilised exceeds collected'
                         : lt.transRemainingSub}
                     </div>
@@ -2092,7 +2122,7 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
 
                   <div className="p-4 sm:p-5 lg:p-6 bg-[#090000] lg:bg-transparent">
                     <div className={tLabel}>
-                      {isUrdu ? 'بجٹ کا استعمال' : language === 'hi' ? 'बजट उपयोग प्रतिशत' : 'Budget Utilisation'}
+                      {isUrdu ? 'بجٹ کا استعمال' : language === 'hi' ? 'बजट उपयोग प्रतिशत' : language === 'ro' ? 'Budget ka Istemaal' : 'Budget Utilisation'}
                     </div>
                     <div dir="ltr" className="text-xl sm:text-2xl font-serif font-bold text-red-100 mt-1.5 sm:mt-2 tabular-nums">
                       {(summary.transparency.budgetUtilisationPercent ?? 0).toFixed(1)}%
@@ -2117,6 +2147,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                           ? 'مقررہ 15 لاکھ بجٹ کی تقسیم'
                           : language === 'hi'
                           ? '₹15 लाख बजट की रूपरेखा'
+                          : language === 'ro'
+                          ? '₹15 Lakh Budget ki Taqseem'
                           : '₹15 Lakh Allocation Overview'}
                       </div>
                       <p className={`${tProse} text-stone-300`}>
@@ -2124,6 +2156,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                           ? 'پورے 15 لاکھ روپے کے بجٹ کو 10 شفاف اور متوازن مدات میں تقسیم کیا گیا ہے تاکہ ہر مہمان کو باوقار انداز میں لنگر پیش کیا جا سکے۔'
                           : language === 'hi'
                           ? 'संपूर्ण ₹15,00,000 के बजट को 10 स्पष्ट एवं संतुलित मदों में बाँटा गया है ताकि प्रत्येक मेहमान को सम्मानपूर्वक लंगर परोसा जा सके।'
+                          : language === 'ro'
+                          ? 'Poore ₹15,00,000 ke budget ko 10 saaf aur mutawazin hisson mein baanta gaya hai taake har mehmaan ko ba-waqar andaaz mein Langar pesh kiya ja sake.'
                           : 'The ₹15,00,000 budget is apportioned across 10 clearly defined operational heads covering food, kitchen, seating, hospitality, and reserve.'}
                       </p>
                     </div>
@@ -2133,7 +2167,7 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                           {foodPct}%
                         </div>
                         <div className={`text-stone-300 ${isUrdu ? 'font-urdu text-[11px] sm:text-xs leading-relaxed' : 'text-[11px] sm:text-xs'}`}>
-                          {isUrdu ? 'طعام و باورچی خانہ' : language === 'hi' ? 'भोजन व रसोई' : 'Food & Kitchen'}
+                          {isUrdu ? 'طعام و باورچی خانہ' : language === 'hi' ? 'भोजन व रसोई' : language === 'ro' ? 'Khana aur Kitchen' : 'Food & Kitchen'}
                         </div>
                       </div>
                       <div className="rounded-xl lg:rounded-none bg-[#120202] lg:bg-transparent border border-[#3a0808] lg:border-0 p-2.5 sm:p-3 lg:p-0 text-center lg:text-start">
@@ -2141,7 +2175,7 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                           {diningPct}%
                         </div>
                         <div className={`text-stone-300 ${isUrdu ? 'font-urdu text-[11px] sm:text-xs leading-relaxed' : 'text-[11px] sm:text-xs'}`}>
-                          {isUrdu ? 'دسترخوان و مشروبات' : language === 'hi' ? 'पंगत बैठक व पेय' : 'Dining & Drinks'}
+                          {isUrdu ? 'دسترخوان و مشروبات' : language === 'hi' ? 'पंगत बैठक व पेय' : language === 'ro' ? 'Dastarkhwan aur Paani' : 'Dining & Drinks'}
                         </div>
                       </div>
                       <div className="rounded-xl lg:rounded-none bg-[#120202] lg:bg-transparent border border-[#3a0808] lg:border-0 p-2.5 sm:p-3 lg:p-0 text-center lg:text-start">
@@ -2149,7 +2183,7 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                           {opsPct}%
                         </div>
                         <div className={`text-stone-300 ${isUrdu ? 'font-urdu text-[11px] sm:text-xs leading-relaxed' : 'text-[11px] sm:text-xs'}`}>
-                          {isUrdu ? 'ٹینٹ، عملہ و ریزرو' : language === 'hi' ? 'टेंट, स्टाफ व रिज़र्व' : 'Venue & Reserve'}
+                          {isUrdu ? 'ٹینٹ، عملہ و ریزرو' : language === 'hi' ? 'टेंट, स्टाफ व रिज़र्व' : language === 'ro' ? 'Tent, Amla aur Reserve' : 'Venue & Reserve'}
                         </div>
                       </div>
                     </div>
@@ -2178,6 +2212,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                         ? 'لائیو مصارف ان لاک'
                         : language === 'hi'
                         ? 'लाइव व्यय अनलॉक'
+                        : language === 'ro'
+                        ? 'Live Kharch Unlocked'
                         : 'Live Expenses Unlocked'
                       : lt.transLiveAudited}
                   </div>
@@ -2260,6 +2296,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                                   ? `انتباہ: مقررہ بجٹ سے زائد خرچ (+${formatInr(overrunAmount)})`
                                   : language === 'hi'
                                   ? `चेतावनी: निर्धारित बजट से अधिक व्यय (+${formatInr(overrunAmount)})`
+                                  : language === 'ro'
+                                  ? `Itela: Muqarrar budget se zyada kharch (+${formatInr(overrunAmount)})`
                                   : `Budget Overrun Alert (+${formatInr(overrunAmount)})`}
                               </span>
                             </div>
@@ -2275,6 +2313,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                                   ? 'مد کا حقیقی استعمال'
                                   : language === 'hi'
                                   ? 'मद की व्यय प्रगति'
+                                  : language === 'ro'
+                                  ? 'Hisse ka Haqeeqi Istemaal'
                                   : 'Category Utilisation'}
                               </span>
                               <span
@@ -2327,6 +2367,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                                   ? 'کل بجٹ میں حصہ'
                                   : language === 'hi'
                                   ? 'कुल बजट में हिस्सा'
+                                  : language === 'ro'
+                                  ? 'Kul ₹15 Lakh Budget mein Hissa'
                                   : 'Share of ₹15 Lakh plan'}
                               </span>
                               <span dir="ltr" className="font-mono tabular-nums text-red-300/80">
@@ -2354,6 +2396,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                         ? 'مجموعی باضابطہ بجٹ — دس مدات'
                         : language === 'hi'
                         ? 'कुल आधिकारिक बजट — 10 प्रमुख मदें'
+                        : language === 'ro'
+                        ? 'Kul Official Budget · 10 Buniyadi Hisse'
                         : 'Grand Total · 10 Official Budget Categories'}
                     </div>
                     <div className={`text-stone-400 mt-0.5 ${isUrdu ? 'font-urdu text-xs' : 'text-xs'}`}>
@@ -2361,6 +2405,8 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                         ? '10,000 مہمانوں کے حسینی لنگر کا مکمل متوازن میزان'
                         : language === 'hi'
                         ? '10,000 मेहमानों के हुसैनी लंगर का संपूर्ण संतुलित बजट'
+                        : language === 'ro'
+                        ? '10,000 Hussaini Langar mehmaanon ke liye mukammal mutawazin budget'
                         : 'Complete balanced allocation for 10,000 Hussaini Langar guests'}
                     </div>
                   </div>
@@ -2468,7 +2514,7 @@ export const HussainiLangarPortal: React.FC<HussainiLangarPortalProps> = ({
                     className="min-h-[44px] rounded-xl bg-[#1a0303] border border-[#5a0d0d] active:scale-[0.98] flex items-center justify-center gap-1.5 text-xs font-bold text-white transition-all"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#ff4d4d]" />
-                    <span>{isUrdu ? 'کال کریں' : language === 'hi' ? 'कॉल करें' : 'Call Now'}</span>
+                    <span>{isUrdu ? 'کال کریں' : language === 'hi' ? 'कॉल करें' : language === 'ro' ? 'Call Karein' : 'Call Now'}</span>
                   </a>
                   <a
                     href={`https://wa.me/${config.contact.phone.replace(/\D/g, '')}`}

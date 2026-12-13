@@ -1,3 +1,5 @@
+import { AJMER_GUIDES, AJMER_GUIDES_BY_SLUG } from "../data/ajmerGuidesData";
+
 export const SITE_URL = "https://maulaigrowhfoundation.com";
 export const SITE_NAME = "Maulai Growh Foundation";
 export const SITE_ALTERNATE_NAME = "Ajmer Sharif Markaz";
@@ -47,7 +49,7 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
     description:
       "Official website of Maulai Growh Foundation in Ajmer Sharif, Rajasthan. Dedicated to Khidmat-e-Khalq, Hussaini Langar, sacred Deg & Niyaz, and social welfare.",
     keywords:
-      "Maulai Growh Foundation, Ajmer Sharif, Ajmer Sharif Markaz, Khwaja Garib Nawaz, Dargah Ajmer, Hussaini Langar, Deg Ajmer Sharif, Niyaz, Khidmat, Social Welfare Ajmer",
+      "Maulai Growh Foundation, Ajmer Sharif Dargah, Ajmer Sharif, Khwaja Garib Nawaz, Khwaja Saab Ajmer, Dargah Ajmer timing, Hussaini Langar, Bari Deg Ajmer Sharif, Chhoti Deg, Niyaz, Khuddam-e-Khwaja",
     h1: "Maulai Growh Foundation – Ajmer Sharif Markaz",
     hasOwnH1: true,
     ogType: "website",
@@ -77,9 +79,9 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
       { name: "About", path: "/about" },
     ],
     relatedLinks: [
+      { label: "Ajmer Sharif Guides", path: "/ajmer-sharif-guides" },
+      { label: "Ajmer Sharif Dargah Guide", path: "/ajmer-sharif-dargah-guide" },
       { label: "Hussaini Langar Ajmer", path: "/langar" },
-      { label: "Ajmer Deg & Niyaz Services", path: "/activities" },
-      { label: "Social Welfare in Ajmer", path: "/mission" },
       { label: "Contact Ajmer Office", path: "/contact" },
     ],
   },
@@ -95,7 +97,7 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
     h1: "Hussaini Langar Ajmer – Jhalra Sharif, Ajmer Sharif Dargah",
     hasOwnH1: false,
     ogType: "article",
-    ogImage: `${SITE_URL}/langar-fatimiyyah.png`,
+    ogImage: `${SITE_URL}/langar-fatimiyyah.jpg`,
     ogImageAlt: "Hussaini Langar community meal service in Ajmer Sharif",
     robots: INDEX_ROBOTS,
     breadcrumbs: [
@@ -112,7 +114,7 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
       headline: "Hussaini Langar Ajmer at Jhalra Sharif, Ajmer Sharif Dargah",
       description:
         "Tradition and charitable meal service of Hussaini Langar organised by Maulai Growh Foundation in Ajmer Sharif in sacred remembrance of Imam Hussain (AS).",
-      image: `${SITE_URL}/langar-fatimiyyah.png`,
+      image: `${SITE_URL}/langar-fatimiyyah.jpg`,
       section: "Charitable Initiatives",
     },
   },
@@ -128,7 +130,7 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
     h1: "Hussaini Langar Sponsorship & Contribution Portal",
     hasOwnH1: true,
     ogType: "website",
-    ogImage: `${SITE_URL}/langar-fatimiyyah.png`,
+    ogImage: `${SITE_URL}/langar-fatimiyyah.jpg`,
     ogImageAlt: "Hussaini Langar sponsorship at Jhalra Sharif, Ajmer Sharif",
     robots: INDEX_ROBOTS,
     breadcrumbs: [
@@ -164,8 +166,8 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
     ],
     relatedLinks: [
       { label: "Book Sacred Deg Niyaz", path: "/deg-booking" },
-      { label: "Hussaini Langar Ajmer", path: "/langar" },
-      { label: "Khwaja Garib Nawaz Heritage", path: "/chishty" },
+      { label: "Bari & Chhoti Deg Guide", path: "/bari-deg-chhoti-deg-ajmer" },
+      { label: "Ajmer Sharif Dargah Guide", path: "/ajmer-sharif-dargah-guide" },
       { label: "Contact Ajmer Office", path: "/contact" },
     ],
   },
@@ -295,10 +297,10 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
       { name: "Khwaja Garib Nawaz Heritage", path: "/chishty" },
     ],
     relatedLinks: [
-      { label: "About Maulai Growh Foundation", path: "/about" },
-      { label: "Leadership & Heritage", path: "/leadership" },
-      { label: "Ajmer Deg & Niyaz Services", path: "/activities" },
-      { label: "Hussaini Langar Ajmer", path: "/langar" },
+      { label: "Khwaja Garib Nawaz & Urs Guide", path: "/khwaja-garib-nawaz-ajmer" },
+      { label: "Ajmer Sharif Dargah Guide", path: "/ajmer-sharif-dargah-guide" },
+      { label: "Bari & Chhoti Deg Guide", path: "/bari-deg-chhoti-deg-ajmer" },
+      { label: "Khuddam-e-Khwaja Contact", path: "/khuddam-e-khwaja-ajmer-contact" },
     ],
     articleMeta: {
       headline: "Hazrat Khwaja Moinuddin Hasan Chishti (AS) and the Ajmer Sharif Tradition",
@@ -320,7 +322,7 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
     h1: "Leadership & Spiritual Heritage – Maulai Growh Foundation",
     hasOwnH1: false,
     ogType: "website",
-    ogImage: `${SITE_URL}/chairman.png`,
+    ogImage: `${SITE_URL}/chairman.jpg`,
     ogImageAlt: "Leadership of Maulai Growh Foundation in Ajmer Sharif",
     robots: INDEX_ROBOTS,
     breadcrumbs: [
@@ -347,7 +349,7 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
     h1: "Chairman Message – Maulai Growh Foundation Ajmer Sharif",
     hasOwnH1: false,
     ogType: "website",
-    ogImage: `${SITE_URL}/chairman.png`,
+    ogImage: `${SITE_URL}/chairman.jpg`,
     ogImageAlt: "Chairman of Maulai Growh Foundation, Ajmer Sharif",
     robots: INDEX_ROBOTS,
     breadcrumbs: [
@@ -513,9 +515,206 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoConfig> = {
     ],
     relatedLinks: [
       { label: "Privacy Policy", path: "/privacy-policy" },
+      { label: "Ajmer Sharif Guides", path: "/ajmer-sharif-guides" },
       { label: "Contact Ajmer Office", path: "/contact" },
       { label: "Donate Now", path: "/donate" },
     ],
+  },
+
+  "/ajmer-sharif-guides": {
+    path: "/ajmer-sharif-guides",
+    canonicalPath: "/ajmer-sharif-guides",
+    title: "Ajmer Sharif Dargah & Khwaja Garib Nawaz Guides",
+    description:
+      "Complete Ajmer Sharif Dargah guides covering ziarat timings, Khwaja Garib Nawaz Urs, Bari & Chhoti Deg booking, Hussaini Langar, and Khuddam contact.",
+    keywords:
+      "Ajmer Sharif Dargah guide, Khwaja Garib Nawaz Ajmer, Khwaja Saab Ajmer, Ajmer Sharif timing, Ajmer Sharif Urs, Bari Deg Chhoti Deg Ajmer, Hussaini Langar Ajmer, Khuddam-e-Khwaja Ajmer",
+    h1: "Ajmer Sharif Dargah & Khwaja Garib Nawaz Guides",
+    hasOwnH1: true,
+    ogType: "website",
+    ogImage: `${SITE_URL}/ajmer-new-1.jpeg`,
+    ogImageAlt: "Ajmer Sharif Dargah and Khwaja Garib Nawaz Guides by Maulai Growh Foundation",
+    robots: INDEX_ROBOTS,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Ajmer Sharif Guides", path: "/ajmer-sharif-guides" },
+    ],
+    relatedLinks: [
+      { label: "Ajmer Sharif Dargah Guide", path: "/ajmer-sharif-dargah-guide" },
+      { label: "Khwaja Garib Nawaz & Urs Guide", path: "/khwaja-garib-nawaz-ajmer" },
+      { label: "Bari & Chhoti Deg Guide", path: "/bari-deg-chhoti-deg-ajmer" },
+      { label: "Khuddam-e-Khwaja Contact", path: "/khuddam-e-khwaja-ajmer-contact" },
+    ],
+  },
+
+  "/ajmer-sharif-dargah-guide": {
+    path: "/ajmer-sharif-dargah-guide",
+    canonicalPath: "/ajmer-sharif-dargah-guide",
+    title: "Ajmer Sharif Dargah Timings, Ziarat & Visitor Guide",
+    description:
+      "Plan your Ajmer Sharif Dargah ziarat with summer & winter timings, Roshni ritual, Jannati Darwaza, how to reach Ajmer, etiquette, and verified FAQs.",
+    keywords:
+      "Ajmer Sharif Dargah, Ajmer Sharif Dargah timings, Ajmer Sharif ziarat guide, Ajmer Sharif Roshni timing, Jannati Darwaza Ajmer, Ajmer kaise jaye, Khwaja Saab Dargah Ajmer",
+    h1: "Ajmer Sharif Dargah Visitor Guide: Timings, Gates, Rituals & Ziarat",
+    hasOwnH1: true,
+    ogType: "article",
+    ogImage: `${SITE_URL}/ajmer-new-1.jpeg`,
+    ogImageAlt: "Ajmer Sharif Dargah courtyard and ziarat visitor guide in Rajasthan",
+    robots: INDEX_ROBOTS,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Ajmer Sharif Guides", path: "/ajmer-sharif-guides" },
+      { name: "Ajmer Sharif Dargah Guide", path: "/ajmer-sharif-dargah-guide" },
+    ],
+    relatedLinks: [
+      { label: "Khwaja Garib Nawaz & Urs Guide", path: "/khwaja-garib-nawaz-ajmer" },
+      { label: "Bari & Chhoti Deg Guide", path: "/bari-deg-chhoti-deg-ajmer" },
+      { label: "Khuddam-e-Khwaja Contact", path: "/khuddam-e-khwaja-ajmer-contact" },
+      { label: "Contact Ajmer Office", path: "/contact" },
+    ],
+    articleMeta: {
+      headline: "Ajmer Sharif Dargah Visitor Guide: Timings, Gates, Rituals & Ziarat",
+      description:
+        "Complete Zaireen handbook covering Ajmer Sharif Dargah summer and winter timings, Roshni ceremony, Jannati Darwaza, travel directions, and sacred etiquette.",
+      image: `${SITE_URL}/ajmer-new-1.jpeg`,
+      section: "Ajmer Sharif Ziarat Guide",
+    },
+  },
+
+  "/khwaja-garib-nawaz-ajmer": {
+    path: "/khwaja-garib-nawaz-ajmer",
+    canonicalPath: "/khwaja-garib-nawaz-ajmer",
+    title: "Khwaja Garib Nawaz (AS): History, Urs & Teachings",
+    description:
+      "Read the biography of Hazrat Khwaja Moinuddin Chishti (Khwaja Saab) in Ajmer Sharif, Chishti Sufi teachings, annual Urs Sharif (1–6 Rajab), and FAQs.",
+    keywords:
+      "Khwaja Garib Nawaz, Khwaja Saab Ajmer, Khwaja Moinuddin Chishti biography, Ajmer Sharif Urs, Chhati Sharif Ajmer, Chishti Silsila teachings, Sultan ul Hind Ajmer",
+    h1: "Khwaja Garib Nawaz (AS): Biography, Teachings & Annual Urs of Ajmer Sharif",
+    hasOwnH1: true,
+    ogType: "article",
+    ogImage: `${SITE_URL}/lineage.jpg`,
+    ogImageAlt: "Spiritual heritage and sacred lineage of Hazrat Khwaja Garib Nawaz in Ajmer Sharif",
+    robots: INDEX_ROBOTS,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Ajmer Sharif Guides", path: "/ajmer-sharif-guides" },
+      { name: "Khwaja Garib Nawaz & Urs Guide", path: "/khwaja-garib-nawaz-ajmer" },
+    ],
+    relatedLinks: [
+      { label: "Khwaja Garib Nawaz Heritage", path: "/chishty" },
+      { label: "Ajmer Sharif Dargah Guide", path: "/ajmer-sharif-dargah-guide" },
+      { label: "Bari & Chhoti Deg Guide", path: "/bari-deg-chhoti-deg-ajmer" },
+      { label: "Langar & Niyaz Guide", path: "/ajmer-sharif-langar-niyaz" },
+    ],
+    articleMeta: {
+      headline: "Khwaja Garib Nawaz (AS): Biography, Teachings & Annual Urs of Ajmer Sharif",
+      description:
+        "Historical monograph on Hazrat Khwaja Moinuddin Chishti (AS), his arrival in Ajmer, core teachings of love and humanity, and the annual Urs Sharif schedule.",
+      image: `${SITE_URL}/lineage.jpg`,
+      section: "Spiritual Biography & Urs",
+    },
+  },
+
+  "/bari-deg-chhoti-deg-ajmer": {
+    path: "/bari-deg-chhoti-deg-ajmer",
+    canonicalPath: "/bari-deg-chhoti-deg-ajmer",
+    title: "Bari Deg & Chhoti Deg Ajmer: Niyaz & Booking Guide",
+    description:
+      "Complete guide to Bari Deg and Chhoti Deg at Ajmer Sharif Dargah—history, vegetarian saffron Niyaz ingredients, sponsorship tiers, and online booking.",
+    keywords:
+      "Bari Deg Ajmer Sharif, Chhoti Deg Ajmer, Ajmer Sharif Deg booking online, Mannati Deg price Ajmer, Ajmer Sharif Niyaz vegetarian, Shahi Deg Ajmer Dargah",
+    h1: "Bari Deg & Chhoti Deg at Ajmer Sharif: History, Niyaz & Online Booking Guide",
+    hasOwnH1: true,
+    ogType: "article",
+    ogImage: `${SITE_URL}/ajmer-new-2.jpeg`,
+    ogImageAlt: "Sacred Bari Deg and Chhoti Deg cauldrons at Ajmer Sharif Dargah",
+    robots: INDEX_ROBOTS,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Ajmer Sharif Guides", path: "/ajmer-sharif-guides" },
+      { name: "Bari & Chhoti Deg Guide", path: "/bari-deg-chhoti-deg-ajmer" },
+    ],
+    relatedLinks: [
+      { label: "Book Sacred Deg Niyaz", path: "/deg-booking" },
+      { label: "Ajmer Deg & Niyaz Services", path: "/activities" },
+      { label: "Ajmer Sharif Dargah Guide", path: "/ajmer-sharif-dargah-guide" },
+      { label: "Langar & Niyaz Guide", path: "/ajmer-sharif-langar-niyaz" },
+    ],
+    articleMeta: {
+      headline: "Bari Deg & Chhoti Deg at Ajmer Sharif: History, Niyaz & Online Booking Guide",
+      description:
+        "Detailed guide to Ajmer Sharif's historic Bari Deg and Chhoti Deg, pure vegetarian saffron sweet rice Niyaz, sponsorship options, and online booking.",
+      image: `${SITE_URL}/ajmer-new-2.jpeg`,
+      section: "Sacred Deg & Niyaz",
+    },
+  },
+
+  "/ajmer-sharif-langar-niyaz": {
+    path: "/ajmer-sharif-langar-niyaz",
+    canonicalPath: "/ajmer-sharif-langar-niyaz",
+    title: "Ajmer Sharif Langar, Niyaz & Online Donation Guide",
+    description:
+      "Learn about Hussaini Langar at Jhalra Sharif, daily Niyaz and Sadqah traditions in Ajmer Sharif, and how to sponsor meals with Maulai Growh Foundation.",
+    keywords:
+      "Ajmer Sharif Langar, Hussaini Langar Ajmer, Jhalra Sharif Langar, Ajmer Sharif Niyaz donation, Ajmer Sharif online donation, 10th Muharram Ashura Ajmer",
+    h1: "Hussaini Langar, Daily Niyaz & Ajmer Sharif Donation Guide",
+    hasOwnH1: true,
+    ogType: "article",
+    ogImage: `${SITE_URL}/langar-fatimiyyah.jpg`,
+    ogImageAlt: "Hussaini Langar and Niyaz meal service at Jhalra Sharif in Ajmer Sharif",
+    robots: INDEX_ROBOTS,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Ajmer Sharif Guides", path: "/ajmer-sharif-guides" },
+      { name: "Langar & Niyaz Guide", path: "/ajmer-sharif-langar-niyaz" },
+    ],
+    relatedLinks: [
+      { label: "Hussaini Langar Sponsorship Form", path: "/hussaini-langar-portal" },
+      { label: "Hussaini Langar Ajmer", path: "/langar" },
+      { label: "Donate Now", path: "/donate" },
+      { label: "Bari & Chhoti Deg Guide", path: "/bari-deg-chhoti-deg-ajmer" },
+    ],
+    articleMeta: {
+      headline: "Hussaini Langar, Daily Niyaz & Ajmer Sharif Donation Guide",
+      description:
+        "Guide to Hussaini Langar at Jhalra Sharif on 10th Muharram Ashura, daily Niyaz and Sadqah feeding in Ajmer Sharif, and online meal sponsorship.",
+      image: `${SITE_URL}/langar-fatimiyyah.jpg`,
+      section: "Hussaini Langar & Charity",
+    },
+  },
+
+  "/khuddam-e-khwaja-ajmer-contact": {
+    path: "/khuddam-e-khwaja-ajmer-contact",
+    canonicalPath: "/khuddam-e-khwaja-ajmer-contact",
+    title: "Khuddam-e-Khwaja Ajmer & Official Contact Guide",
+    description:
+      "Connect with Khuddam-e-Khwaja at Maulai Growh Foundation near Ajmer Sharif Dargah for Ziarat guidance, Dua, Deg Niyaz, and official Ajmer office help.",
+    keywords:
+      "Khuddam-e-Khwaja Ajmer, Ajmer Sharif Khadim contact, Ajmer Sharif Dargah contact number, Langar Khana Street Ajmer, Maulai Growh Foundation Ajmer WhatsApp",
+    h1: "Khuddam-e-Khwaja Ajmer Sharif: Heritage, Guidance & Official Contact",
+    hasOwnH1: true,
+    ogType: "article",
+    ogImage: `${SITE_URL}/chairman.jpg`,
+    ogImageAlt: "Khuddam-e-Khwaja heritage and Maulai Growh Foundation leadership in Ajmer Sharif",
+    robots: INDEX_ROBOTS,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Ajmer Sharif Guides", path: "/ajmer-sharif-guides" },
+      { name: "Khuddam-e-Khwaja Contact", path: "/khuddam-e-khwaja-ajmer-contact" },
+    ],
+    relatedLinks: [
+      { label: "Contact Ajmer Office", path: "/contact" },
+      { label: "Leadership & Heritage", path: "/leadership" },
+      { label: "Ajmer Sharif Dargah Guide", path: "/ajmer-sharif-dargah-guide" },
+      { label: "Bari & Chhoti Deg Guide", path: "/bari-deg-chhoti-deg-ajmer" },
+    ],
+    articleMeta: {
+      headline: "Khuddam-e-Khwaja Ajmer Sharif: Heritage, Guidance & Official Contact",
+      description:
+        "Understand the hereditary Khuddam-e-Khwaja lineage at Ajmer Sharif Dargah and connect directly with Maulai Growh Foundation's verified Ajmer Markaz desk.",
+      image: `${SITE_URL}/chairman.jpg`,
+      section: "Khuddam-e-Khwaja & Guidance",
+    },
   },
 };
 
@@ -654,10 +853,14 @@ export function buildJsonLdGraph(pathname: string): Record<string, unknown> {
   const normalized = normalizePathname(pathname);
 
   const organizationNode = {
-    "@type": ["Organization", "NGO"],
+    "@type": ["Organization", "NGO", "LocalBusiness"],
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
-    alternateName: SITE_ALTERNATE_NAME,
+    alternateName: [
+      SITE_ALTERNATE_NAME,
+      "Maulai Growh Foundation Ajmer Sharif",
+      "Khuddam-e-Khwaja Ajmer",
+    ],
     url: `${SITE_URL}/`,
     logo: {
       "@type": "ImageObject",
@@ -688,6 +891,27 @@ export function buildJsonLdGraph(pathname: string): Record<string, unknown> {
       postalCode: "305001",
       addressCountry: "IN",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 26.4563,
+      longitude: 74.6283,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "08:00",
+        closes: "21:00",
+      },
+    ],
     areaServed: [
       { "@type": "City", name: "Ajmer" },
       { "@type": "State", name: "Rajasthan" },
@@ -729,7 +953,14 @@ export function buildJsonLdGraph(pathname: string): Record<string, unknown> {
   }
 
   const webPageNode: Record<string, unknown> = {
-    "@type": normalized === "/contact" ? "ContactPage" : normalized === "/about" ? "AboutPage" : "WebPage",
+    "@type":
+      normalized === "/contact"
+        ? "ContactPage"
+        : normalized === "/about"
+          ? "AboutPage"
+          : normalized === "/ajmer-sharif-guides"
+            ? "CollectionPage"
+            : "WebPage",
     "@id": `${canonicalUrl}#webpage`,
     url: canonicalUrl,
     name: seo.title,
@@ -748,6 +979,21 @@ export function buildJsonLdGraph(pathname: string): Record<string, unknown> {
   }
 
   graph.push(webPageNode);
+
+  if (normalized === "/ajmer-sharif-guides") {
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${canonicalUrl}#guides-list`,
+      name: "Ajmer Sharif Dargah & Khwaja Garib Nawaz Guides",
+      numberOfItems: AJMER_GUIDES.length,
+      itemListElement: AJMER_GUIDES.map((guide, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: guide.en.title,
+        url: getCanonicalUrl(guide.slug),
+      })),
+    });
+  }
 
   if (seo.articleMeta) {
     graph.push({
@@ -769,6 +1015,22 @@ export function buildJsonLdGraph(pathname: string): Record<string, unknown> {
       "@type": "FAQPage",
       "@id": `${canonicalUrl}#faq`,
       mainEntity: VERIFIED_DEG_FAQS.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  const matchedGuide = AJMER_GUIDES_BY_SLUG[normalized];
+  if (matchedGuide && matchedGuide.en.faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
+      mainEntity: matchedGuide.en.faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: {

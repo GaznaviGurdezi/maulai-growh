@@ -10,21 +10,24 @@ export function ContactFooter() {
   const ft = footerTranslations[language];
   const isHindi = language === 'hi';
   const isUrdu = language === 'ur';
+  const isRoman = language === 'ro';
   const termsLabel = isUrdu
     ? 'شرائط و ریفنڈ پالیسی'
     : isHindi
       ? 'नियम एवं रिफंड नीति'
-      : 'Terms & Refund Policy';
+      : isRoman
+        ? 'Sharaait aur Refund Policy'
+        : 'Terms & Refund Policy';
 
   const quickLinks = [
     { name: ft.linkHome, path: '/' },
     { name: ft.linkAbout, path: '/about' },
     { name: ft.linkMission, path: '/mission' },
     { name: isUrdu ? 'حسینی لنگر' : isHindi ? 'हुसैनी लंगर' : 'Hussaini Langar', path: '/langar' },
-    { name: isUrdu ? 'مقدس دیگیں' : isHindi ? 'पवित्र देग व नियाज़' : 'Deg & Niyaz Services', path: '/activities' },
+    { name: isUrdu ? 'مقدس دیگیں' : isHindi ? 'पवित्र देग व नियाज़' : isRoman ? 'Shahi Deg aur Niyaz' : 'Deg & Niyaz Services', path: '/activities' },
     { name: ft.linkLeadership, path: '/leadership' },
     { name: ft.linkGallery, path: '/gallery' },
-    { name: isUrdu ? 'رابطہ کریں' : isHindi ? 'संपर्क करें' : 'Contact Us', path: '/contact' },
+    { name: isUrdu ? 'رابطہ کریں' : isHindi ? 'संपर्क करें' : isRoman ? 'Rabta Karein' : 'Contact Us', path: '/contact' },
   ];
 
   return (
@@ -81,7 +84,7 @@ export function ContactFooter() {
                   : 'font-serif text-[10.5px] sm:text-[11.5px] lg:text-[12px] uppercase tracking-[0.26em]'
               }`}
             >
-              {isUrdu ? "ہمارا مقدس عہد" : isHindi ? "हमारा पावन संकल्प" : "Our Sacred Pledge"}
+              {isUrdu ? "ہمارا مقدس عہد" : isHindi ? "हमारा पावन संकल्प" : isRoman ? "Humara Muqaddas Ahd" : "Our Sacred Pledge"}
             </p>
           </div>
 
@@ -246,7 +249,7 @@ export function ContactFooter() {
 
             <div className="mt-6 pt-5 border-t border-brand-gold/20">
               <p className={`text-[11px] text-brand-gold/80 uppercase tracking-[0.2em] font-semibold mb-3 ${isUrdu ? 'font-["Noto_Naskh_Arabic"] tracking-normal text-sm' : isHindi ? 'hi-font-arial tracking-normal text-xs' : 'font-serif'}`}>
-                {isUrdu ? 'ہم سے جڑیں' : isHindi ? 'हमसे जुड़ें' : 'Follow Us'}
+                {isUrdu ? 'ہم سے جڑیں' : isHindi ? 'हमसे जुड़ें' : isRoman ? 'Humse Judein' : 'Follow Us'}
               </p>
               <div className="flex flex-col gap-2.5">
                 <a
@@ -288,6 +291,62 @@ export function ContactFooter() {
             </div>
           </motion.div>
 
+        </div>
+
+        {/* Ajmer Sharif Guides & Ziarat Reference Strip */}
+        <div
+          dir={isUrdu ? "rtl" : "ltr"}
+          className="pt-8 pb-10 border-t border-brand-gold/15"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <span className={`text-brand-gold/90 font-serif font-semibold shrink-0 ${isUrdu ? 'font-["Noto_Naskh_Arabic"] text-sm tracking-normal' : isHindi ? 'text-xs tracking-normal' : 'text-xs uppercase tracking-[0.2em]'}`}>
+              {isUrdu
+                ? 'اجمیر شریف رہنمائی'
+                : isHindi
+                  ? 'अजमेर शरीफ़ मार्गदर्शिका'
+                  : 'Ajmer Sharif Guides'}
+            </span>
+            <nav
+              aria-label="Ajmer Sharif Guides"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] sm:text-[13px]"
+            >
+              {[
+                {
+                  path: '/ajmer-sharif-guides',
+                  label: isUrdu ? 'تمام گائیڈز' : isHindi ? 'सभी गाइड' : 'All Guides',
+                },
+                {
+                  path: '/ajmer-sharif-dargah-guide',
+                  label: isUrdu ? 'درگاہ زیارت و اوقات' : isHindi ? 'दरगाह ज़ियारत व समय' : 'Dargah Timings & Ziarat',
+                },
+                {
+                  path: '/khwaja-garib-nawaz-ajmer',
+                  label: isUrdu ? 'خواجہ غریب نوازؒ و عرس' : isHindi ? 'ख्वाजा ग़रीब नवाज़ व उर्स' : 'Khwaja Garib Nawaz & Urs',
+                },
+                {
+                  path: '/bari-deg-chhoti-deg-ajmer',
+                  label: isUrdu ? 'بڑی و چھوٹی دیگ' : isHindi ? 'बड़ी व छोटी देग' : 'Bari & Chhoti Deg',
+                },
+                {
+                  path: '/ajmer-sharif-langar-niyaz',
+                  label: isUrdu ? 'حسینی لنگر و نیاز' : isHindi ? 'हुसैनी लंगर व नियाज़' : 'Langar & Niyaz',
+                },
+                {
+                  path: '/khuddam-e-khwaja-ajmer-contact',
+                  label: isUrdu ? 'خدامِ خواجہ رابطہ' : isHindi ? 'खुद्दाम-ए-ख्वाजा संपर्क' : 'Khuddam-e-Khwaja Contact',
+                },
+              ].map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => window.scrollTo(0, 0)}
+                  className="text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
 
       </div>
